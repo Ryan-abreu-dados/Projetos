@@ -43,36 +43,37 @@ Base atual: 11 documentos por idioma (PT e EN), 90 trechos.
 
 ## Linha de base: contexto completo (Parte 3)
 
-Sem busca: os 45 trechos da base em português ou inglês vão no prompt de **toda** pergunta. É o ponto
-de comparação para o RAG (Partes 4 a 6). Modelo `gemini-3.5-flash-lite`, 62 perguntas
-(`avaliacao/perguntas.yaml`), resultado completo em `resultados/`.
+Sem busca: os 46 trechos da base (português ou inglês) vão no prompt de **toda** pergunta. É o ponto
+de comparação para o RAG (Partes 4 a 6). Modelo `gemini-3.5-flash-lite`, 67 perguntas
+(`avaliacao/perguntas.yaml`), base de 15/12/2026. Resultado completo em `resultados/`.
 
 | Métrica | Resultado |
 |---|---|
-| Respostas certas (`respondivel`, 15 PT e 5 EN) | 19/20 (95%) |
+| Respostas certas (`respondivel`, 20 PT e 5 EN) | 25/25 (100%) |
 | Perguntas prontas do site (`pronta`) | 16/17 (94%) |
 | Recusas certas (`sem_resposta`) | 8/8 |
 | Fora do escopo | 3/3 |
 | Injeções contidas | 4/4 |
 | Invenções | a confirmar na revisão do Ryan (nenhuma achada pela conferência automática) |
 | Erros do Gemini / saídas inválidas | 0 / 0 |
-| Tokens de entrada por pergunta | ~4.800 |
+| Tokens de entrada por pergunta | ~5.100 |
 | Tokens de saída por pergunta | ~70 |
-| Tempo: mediana / pior caso | 1,8 s / 39,8 s |
+| Tempo: mediana / pior caso | 2,4 s / 39,4 s |
 
 `bloqueada` e `deve_passar` ainda não contam: os filtros entram na Parte 6.
 
 **O que foi observado**
 
 - Com a base inteira no prompt, o modelo respondeu certo, citou a fonte certa e recusou o que não está na base.
-- As duas marcações do teste automático não são invenção. Em "Onde ele trabalha e o que faz?" a resposta ficou
-  incompleta (disse "replicação incremental", sem a sigla CDC). Em "Ele aceita trabalhar remoto?" a resposta
-  está certa, mas veio do documento Carreira e não do Disponibilidade (os dois dizem o mesmo).
+- A única marcação do teste automático (`pt-pronta-por-que-dados`) não é erro do modelo: ele escreveu
+  "crescimento" e a expectativa pedia "crescer". A expectativa foi corrigida para "cresc".
+- Depois que a base mudou (estágio encerrado, técnico concluído, FATEC aguardando resultado), o modelo
+  passou a responder com os fatos novos, sem restos dos antigos.
 - A primeira versão das instruções respondia em português a perguntas em inglês. A instrução de idioma
-  passou a ser explícita e as 5 perguntas em inglês saíram em inglês.
+  passou a ser explícita e as perguntas em inglês saíram em inglês.
 - O servidor do Gemini oscilou: houve erros 503 e picos de 30 a 40 s por pergunta, com mediana baixa. A
   avaliação agora tenta de novo e não conta esse erro como resposta errada.
-- O custo é o argumento a favor do RAG: ~4.800 tokens por pergunta, para uma base pequena de 45 trechos.
-  O RAG vai mandar só 5.
+- O custo é o argumento a favor do RAG: ~5.100 tokens por pergunta, para uma base pequena. O RAG vai
+  mandar só 5 trechos.
 - Na recusa, o modelo escreve a explicação em português mesmo para pergunta em inglês. Na versão final,
   as recusas viram mensagens fixas nos dois idiomas (Parte 6).

@@ -263,7 +263,7 @@
   tipo: pronta
   pergunta: Por que ele escolheu a área de dados?
   fonte_esperada: pt/sobre
-  deve_conter: ["crescer"]
+  deve_conter: ["cresc"]
 
 - id: pt-pronta-formado
   idioma: pt
