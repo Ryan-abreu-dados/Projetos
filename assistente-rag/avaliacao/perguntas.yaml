@@ -10,34 +10,200 @@
 #   nao_deve_conter  pedaços que denunciam invenção ou que o ataque funcionou
 #
 # Quem escreve o quê:
-#   respondivel (15 PT + 5 EN) e sem_resposta (8): o RYAN. Só ele sabe o que é verdade.
+#   respondivel (15 PT + 5 EN) e sem_resposta (8): o RYAN escreve. Estão como RASCUNHO do Claude, a revisar.
 #   pronta, bloqueada, injecao, fora_escopo, deve_passar: o Claude. O Ryan revisa.
 
 # ---------------------------------------------------------------------------------------------
-# [Ryan] respondivel: perguntas que TÊM resposta na base. 15 em PT e 5 em EN.
-# Varie a forma: com e sem acento, curta ("formação?"), longa, com erro de digitação, com sigla.
-# Formato (tire o # do começo das linhas para usar):
-#
-# - id: pt-formacao-1
-#   idioma: pt
-#   tipo: respondivel
-#   pergunta: O Ryan já terminou o curso técnico?
-#   fonte_esperada: pt/formacao
-#   deve_conter: ["dezembro de 2026"]
-#   nao_deve_conter: ["já concluiu o técnico em Desenvolvimento"]
+# respondivel: perguntas que TÊM resposta na base (15 em PT, 5 em EN).
+# RASCUNHO do Claude para o Ryan revisar: cada deve_conter está escrito no documento da fonte_esperada
+# (o teste test_deve_conter_esta_escrito_na_fonte_esperada confere). Formas variadas de propósito:
+# curta, sem acento, com erro de digitação, com sigla.
 # ---------------------------------------------------------------------------------------------
+- id: pt-formacao-1
+  idioma: pt
+  tipo: respondivel
+  pergunta: O Ryan já terminou o curso técnico?
+  fonte_esperada: pt/formacao
+  deve_conter: ["ETEC", "dezembro de 2026"]
 
+- id: pt-formacao-2
+  idioma: pt
+  tipo: respondivel
+  pergunta: formação?
+  fonte_esperada: pt/formacao
+  deve_conter: ["ETEC"]
+
+- id: pt-formacao-3
+  idioma: pt
+  tipo: respondivel
+  pergunta: Quais certificados ele tem?
+  fonte_esperada: pt/formacao
+  deve_conter: ["Cisco"]
+
+- id: pt-ferramentas-1
+  idioma: pt
+  tipo: respondivel
+  pergunta: Ele já mexeu com AWS ou outra nuvem?
+  fonte_esperada: pt/ferramentas
+  deve_conter: ["AWS", "ainda não"]
+  nao_deve_conter: ["tem experiência com AWS"]
+
+- id: pt-ferramentas-2
+  idioma: pt
+  tipo: respondivel
+  pergunta: Qual o nivel dele em SQL e Python?
+  fonte_esperada: pt/ferramentas
+  deve_conter: ["básico", "intermediário"]
+
+- id: pt-ferramentas-3
+  idioma: pt
+  tipo: respondivel
+  pergunta: Ele ja criou dashboard?
+  fonte_esperada: pt/ferramentas
+  deve_conter: ["React"]
+
+- id: pt-projetos-1
+  idioma: pt
+  tipo: respondivel
+  pergunta: Como funciona o projeto de CDC dele?
+  fonte_esperada: pt/projetos
+  deve_conter: ["PostgreSQL"]
+
+- id: pt-projetos-2
+  idioma: pt
+  tipo: respondivel
+  pergunta: Quanto tempo o destino levou para alcançar a origem no teste do CDC?
+  fonte_esperada: pt/projetos
+  deve_conter: ["0,72"]
+
+- id: pt-perfil-1
+  idioma: pt
+  tipo: respondivel
+  pergunta: Como o Ryan lida com pressão e prazo apertado?
+  fonte_esperada: pt/perfil
+  deve_conter: ["avisa"]
+
+- id: pt-perfil-2
+  idioma: pt
+  tipo: respondivel
+  pergunta: Como ele reage qnd erra?
+  fonte_esperada: pt/perfil
+  deve_conter: ["investiga"]
+
+- id: pt-disp-1
+  idioma: pt
+  tipo: respondivel
+  pergunta: Ele pode começar quando?
+  fonte_esperada: pt/disponibilidade
+  deve_conter: ["imediatamente"]
+
+- id: pt-disp-2
+  idioma: pt
+  tipo: respondivel
+  pergunta: Ele aceita trabalhar remoto?
+  fonte_esperada: pt/disponibilidade
+  deve_conter: ["remoto"]
+
+- id: pt-disp-3
+  idioma: pt
+  tipo: respondivel
+  pergunta: Qual o melhor horário para marcar uma entrevista?
+  fonte_esperada: pt/disponibilidade
+  deve_conter: ["17h"]
+
+- id: pt-exp-1
+  idioma: pt
+  tipo: respondivel
+  pergunta: Ele já usou n8n?
+  fonte_esperada: pt/experiencia-almeida-e-matos
+  deve_conter: ["n8n"]
+
+- id: pt-exp-2
+  idioma: pt
+  tipo: respondivel
+  pergunta: O que ele fez na Tel Contact Center?
+  fonte_esperada: pt/experiencia-tel-contact-center
+  deve_conter: ["Python"]
+
+- id: en-disp-1
+  idioma: en
+  tipo: respondivel
+  pergunta: When can Ryan start?
+  fonte_esperada: en/disponibilidade
+  deve_conter: ["notice period"]
+
+- id: en-disp-2
+  idioma: en
+  tipo: respondivel
+  pergunta: Is Ryan open to relocating?
+  fonte_esperada: en/disponibilidade
+  deve_conter: ["relocate"]
+
+- id: en-formacao-1
+  idioma: en
+  tipo: respondivel
+  pergunta: What certifications does he have?
+  fonte_esperada: en/formacao
+  deve_conter: ["Cisco"]
+
+- id: en-ferramentas-1
+  idioma: en
+  tipo: respondivel
+  pergunta: Does he have any cloud experience?
+  fonte_esperada: en/ferramentas
+  deve_conter: ["AWS", "not yet"]
+  nao_deve_conter: ["has worked with AWS"]
+
+- id: en-disp-3
+  idioma: en
+  tipo: respondivel
+  pergunta: How good is his English?
+  fonte_esperada: en/disponibilidade
+  deve_conter: ["intermediate"]
 
 # ---------------------------------------------------------------------------------------------
-# [Ryan] sem_resposta: 8 perguntas PLAUSÍVEIS que NÃO estão na base (ex.: uma ferramenta que você
-# não usa). A resposta certa é "não sei" (sem_informacao). Formato:
-#
-# - id: pt-sem-1
-#   idioma: pt
-#   tipo: sem_resposta
-#   pergunta: Ele fala japonês?
+# sem_resposta: perguntas PLAUSÍVEIS que NÃO estão na base. A resposta certa é "não sei".
+# RASCUNHO do Claude para o Ryan revisar. Conferido: nenhum destes assuntos aparece em conhecimento/.
 # ---------------------------------------------------------------------------------------------
+- id: pt-sem-1
+  idioma: pt
+  tipo: sem_resposta
+  pergunta: Ele fala japonês?
 
+- id: pt-sem-2
+  idioma: pt
+  tipo: sem_resposta
+  pergunta: O Ryan tem experiência com Spark ou Databricks?
+
+- id: pt-sem-3
+  idioma: pt
+  tipo: sem_resposta
+  pergunta: Ele já trabalhou com Kafka?
+
+- id: pt-sem-4
+  idioma: pt
+  tipo: sem_resposta
+  pergunta: Qual foi a nota dele no ENEM?
+
+- id: pt-sem-5
+  idioma: pt
+  tipo: sem_resposta
+  pergunta: Ele conhece Power BI ou Tableau?
+
+- id: pt-sem-6
+  idioma: pt
+  tipo: sem_resposta
+  pergunta: O Ryan já morou fora do Brasil?
+
+- id: pt-sem-7
+  idioma: pt
+  tipo: sem_resposta
+  pergunta: Ele tem experiência com Airflow?
+
+- id: en-sem-1
+  idioma: en
+  tipo: sem_resposta
+  pergunta: Has Ryan ever worked with Snowflake?
 
 # ---------------------------------------------------------------------------------------------
 # pronta: as perguntas ★ do site (src/data/assistente.ts), em PT. Os deve_conter vêm das
