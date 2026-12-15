@@ -20,3 +20,6 @@ O Ryan tem o certificado Claude Code 101, da Anthropic, e, pela Cisco Networking
 ## Como o Ryan estuda e aprende coisas novas?
 O Ryan aprende fazendo projetos, assistindo a vídeos e resolvendo exercícios, sempre focado em engenharia
 de dados, dados e inteligência artificial.
+
+## O Ryan está fazendo algum curso agora?
+Sim. O Ryan está fazendo o curso de certificação White Belt em Lean Seis Sigma, da Escola EDTI. Ele ainda não tem esse certificado, porque o curso está em andamento.

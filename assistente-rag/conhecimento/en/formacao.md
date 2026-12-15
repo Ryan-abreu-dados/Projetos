@@ -21,3 +21,6 @@ Essentials, Cyber Threat Management and Data Analytics Essentials certificates. 
 ## How does Ryan study and learn new things?
 Ryan learns by building projects, watching videos and solving exercises, always focused on data
 engineering, data and artificial intelligence.
+
+## Is Ryan taking any course right now?
+Yes. Ryan is taking the White Belt certification course in Lean Six Sigma, from Escola EDTI. He does not have that certificate yet, because the course is in progress.
