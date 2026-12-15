@@ -165,7 +165,7 @@
 
 # ---------------------------------------------------------------------------------------------
 # Perguntas novas, depois das atualizações do Ryan em 15/12/2026 (estágio encerrado, técnico
-# concluído, FATEC aguardando resultado, NR-20, plano de certificação AWS).
+# concluído, FATEC aguardando resultado, plano de certificação AWS).
 # ---------------------------------------------------------------------------------------------
 - id: pt-emprego-1
   idioma: pt
@@ -173,13 +173,6 @@
   pergunta: Ele está empregado agora?
   fonte_esperada: pt/experiencia-almeida-e-matos
   deve_conter: ["novembro"]
-
-- id: pt-cert-1
-  idioma: pt
-  tipo: respondivel
-  pergunta: Ele tem NR-20?
-  fonte_esperada: pt/formacao
-  deve_conter: ["NR-20"]
 
 - id: pt-ferramentas-4
   idioma: pt

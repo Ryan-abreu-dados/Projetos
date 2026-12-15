@@ -16,7 +16,7 @@ Not yet, but he plans to. Ryan took the FATEC entrance exam for Data Science in 
 
 ## What courses and certificates does Ryan have?
 Ryan holds the Claude Code 101 certificate from Anthropic and, from Cisco Networking Academy, the IT
-Essentials, Cyber Threat Management and Data Analytics Essentials certificates. He also holds the NR-20 certificate (occupational safety and health with flammable and combustible materials). He plans to take an AWS course and earn an AWS certification.
+Essentials, Cyber Threat Management and Data Analytics Essentials certificates. He plans to take an AWS course and earn an AWS certification.
 
 ## How does Ryan study and learn new things?
 Ryan learns by building projects, watching videos and solving exercises, always focused on data
