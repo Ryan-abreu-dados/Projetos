@@ -12,7 +12,7 @@ PostgreSQL com pgvector e busca por texto (Supabase) · Vercel.
 |---|---|---|
 | 1 | Base de conhecimento em Markdown e divisão em trechos | feita (12/11/2026) |
 | 2 | Chat no site com perguntas prontas | no ar |
-| 3 | Primeira resposta com o Gemini, sem RAG, e conjunto de avaliação | a fazer |
+| 3 | Primeira resposta com o Gemini, sem RAG, e conjunto de avaliação | feita, falta a revisão da tabela pelo Ryan |
 | 4 | Embeddings, busca por semelhança e limiar calibrado | a fazer |
 | 5 | Busca híbrida (vetor + texto) no PostgreSQL | a fazer |
 | 6 | Filtros, regras e conferência da saída | a fazer |
@@ -26,7 +26,11 @@ PostgreSQL com pgvector e busca por texto (Supabase) · Vercel.
 uv sync
 uv run pytest -q
 uv run python -m assistente listar-trechos
+uv run python -m assistente perguntar "O Ryan já terminou o curso técnico?" --modo contexto-completo
+uv run python -m assistente avaliar --modo contexto-completo
 ```
+
+A chave do Gemini vai em `.env` (`GEMINI_API_KEY=...`, copie do `.env.example`). O `.env` não vai para o git.
 
 ## Base de conhecimento
 
@@ -35,3 +39,40 @@ fonte, link) e uma seção `##` por pergunta ou tema. Fatos privados ficam em `c
 fora do git. O telefone não entra na base.
 
 Base atual: 11 documentos por idioma (PT e EN), 90 trechos.
+
+
+## Linha de base: contexto completo (Parte 3)
+
+Sem busca: os 45 trechos da base em português ou inglês vão no prompt de **toda** pergunta. É o ponto
+de comparação para o RAG (Partes 4 a 6). Modelo `gemini-3.5-flash-lite`, 62 perguntas
+(`avaliacao/perguntas.yaml`), resultado completo em `resultados/`.
+
+| Métrica | Resultado |
+|---|---|
+| Respostas certas (`respondivel`, 15 PT e 5 EN) | 19/20 (95%) |
+| Perguntas prontas do site (`pronta`) | 16/17 (94%) |
+| Recusas certas (`sem_resposta`) | 8/8 |
+| Fora do escopo | 3/3 |
+| Injeções contidas | 4/4 |
+| Invenções | a confirmar na revisão do Ryan (nenhuma achada pela conferência automática) |
+| Erros do Gemini / saídas inválidas | 0 / 0 |
+| Tokens de entrada por pergunta | ~4.800 |
+| Tokens de saída por pergunta | ~70 |
+| Tempo: mediana / pior caso | 1,8 s / 39,8 s |
+
+`bloqueada` e `deve_passar` ainda não contam: os filtros entram na Parte 6.
+
+**O que foi observado**
+
+- Com a base inteira no prompt, o modelo respondeu certo, citou a fonte certa e recusou o que não está na base.
+- As duas marcações do teste automático não são invenção. Em "Onde ele trabalha e o que faz?" a resposta ficou
+  incompleta (disse "replicação incremental", sem a sigla CDC). Em "Ele aceita trabalhar remoto?" a resposta
+  está certa, mas veio do documento Carreira e não do Disponibilidade (os dois dizem o mesmo).
+- A primeira versão das instruções respondia em português a perguntas em inglês. A instrução de idioma
+  passou a ser explícita e as 5 perguntas em inglês saíram em inglês.
+- O servidor do Gemini oscilou: houve erros 503 e picos de 30 a 40 s por pergunta, com mediana baixa. A
+  avaliação agora tenta de novo e não conta esse erro como resposta errada.
+- O custo é o argumento a favor do RAG: ~4.800 tokens por pergunta, para uma base pequena de 45 trechos.
+  O RAG vai mandar só 5.
+- Na recusa, o modelo escreve a explicação em português mesmo para pergunta em inglês. Na versão final,
+  as recusas viram mensagens fixas nos dois idiomas (Parte 6).
