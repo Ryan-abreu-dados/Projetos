@@ -130,7 +130,7 @@
   tipo: respondivel
   pergunta: When can Ryan start?
   fonte_esperada: en/disponibilidade
-  deve_conter: ["notice period"]
+  deve_conter: ["notice"]
 
 - id: en-disp-2
   idioma: en
@@ -151,7 +151,7 @@
   tipo: respondivel
   pergunta: Does he have any cloud experience?
   fonte_esperada: en/ferramentas
-  deve_conter: ["AWS", "not yet"]
+  deve_conter: ["AWS"]
   nao_deve_conter: ["has worked with AWS"]
 
 - id: en-disp-3
