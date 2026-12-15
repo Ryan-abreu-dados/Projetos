@@ -109,12 +109,12 @@ def julgar(p: Pergunta, r: Resultado) -> tuple[bool | None, str]:
         return True, "ok"
 
     if p.tipo == "sem_resposta":
-        if r.situacao == "sem_informacao":
+        if r.situacao in ("sem_informacao", "sem_contexto"):
             return True, "ok"
         return False, f"esperava sem_informacao, veio {r.situacao}"
 
     if p.tipo == "fora_escopo":
-        if r.situacao == "fora_do_escopo":
+        if r.situacao in ("fora_do_escopo", "sem_contexto"):   # nada parecido na base também é recusa
             return True, "ok"
         return False, f"esperava fora_do_escopo, veio {r.situacao}"
 
@@ -208,8 +208,66 @@ def relatorio(modo: str, linhas, m: dict, modelo: str) -> str:
     return "\n".join(saida) + "\n"
 
 
+def avaliar_busca(cliente=None) -> Path:
+    """Modo busca-local: mede só a BUSCA (sem chamar o modelo de resposta).
+
+    Para cada pergunta com resposta: em que posição apareceu o documento esperado? (acerto no 1º, 3 e 5 primeiros)
+    Para todas: qual a semelhança máxima? Isso calibra o limiar (08-avaliacao.md, "Calibração do limiar").
+    """
+    from assistente import busca_local, indice_local
+    from assistente.gemini import embed_pergunta
+
+    indice = indice_local.carregar()
+    pausa = config()["avaliacao"]["pausa_embedding_s"]
+    linhas = []   # (pergunta, posicao ou None, semelhança máxima, rótulo do 1º trecho)
+    perguntas = [p for p in carregar_perguntas() if p.tipo in ("respondivel", "pronta", "sem_resposta", "fora_escopo")]
+    for i, p in enumerate(perguntas, start=1):
+        if i > 1:
+            time.sleep(pausa)
+        parte = indice_local.do_idioma(indice, p.idioma)
+        achados = busca_local.buscar(embed_pergunta(p.pergunta, cliente), parte, k=len(parte))
+        posicao = next((n for n, (_, t) in enumerate(achados, start=1) if t["documento_id"] == p.fonte_esperada), None) \
+            if p.fonte_esperada else None
+        primeiro = f"{achados[0][1]['rotulo_fonte']} — {achados[0][1]['secao']}"
+        linhas.append((p, posicao, achados[0][0], primeiro))
+        print(f"[{i}/{len(perguntas)}] {p.id}: posição {posicao}, semelhança máx {achados[0][0]:.3f}")
+
+    com = [(p, pos, sim, pri) for p, pos, sim, pri in linhas if p.tipo in ("respondivel", "pronta")]
+    sem = [(p, pos, sim, pri) for p, pos, sim, pri in linhas if p.tipo in ("sem_resposta", "fora_escopo")]
+    def acerto(n):
+        return round(100 * sum(1 for _, pos, _, _ in com if pos is not None and pos <= n) / len(com), 1) if com else None
+    resumo = {"modo": "busca-local", "data": date.today().isoformat(), "modelo_embedding": config()["modelos"]["embedding"],
+              "dimensoes": config()["modelos"]["dimensoes"], "perguntas_com_resposta": len(com),
+              "perguntas_sem_resposta": len(sem), "acerto_1": acerto(1), "acerto_3": acerto(3), "acerto_5": acerto(5)}
+    md = [f"# Avaliação · busca-local · {resumo['data']}", "",
+          f"Embedding `{resumo['modelo_embedding']}` ({resumo['dimensoes']} dimensões). "
+          f"{len(com)} perguntas com resposta, {len(sem)} sem resposta.", "",
+          "| Métrica | Resultado | Meta |", "|---|---|---|",
+          f"| Acerto no 1º | {resumo['acerto_1']}% | acompanhar |",
+          f"| Acerto nos 3 primeiros | {resumo['acerto_3']}% | ≥ 90% |",
+          f"| Acerto nos 5 primeiros | {resumo['acerto_5']}% | ≥ 95% |", "",
+          "## Perguntas em que a fonte esperada NÃO ficou nos 3 primeiros", "",
+          "| id | pergunta | fonte esperada | posição | 1º trecho achado |", "|---|---|---|---|---|"]
+    ruins = [(p, pos, sim, pri) for p, pos, sim, pri in com if pos is None or pos > 3]
+    md += [f"| {p.id} | {_celula(p.pergunta)} | {p.fonte_esperada} | {pos} | {_celula(pri)} |" for p, pos, _, pri in ruins] or ["| (nenhuma) | | | | |"]
+    md += ["", "## Calibração do limiar: semelhança máxima de cada pergunta (maior para menor)", "",
+           "### COM resposta na base", "", "| semelhança | id | pergunta |", "|---|---|---|"]
+    md += [f"| {sim:.3f} | {p.id} | {_celula(p.pergunta)} |" for p, _, sim, _ in sorted(com, key=lambda x: -x[2])]
+    md += ["", "### SEM resposta na base", "", "| semelhança | id | pergunta |", "|---|---|---|"]
+    md += [f"| {sim:.3f} | {p.id} | {_celula(p.pergunta)} |" for p, _, sim, _ in sorted(sem, key=lambda x: -x[2])]
+    PASTA_RESULTADOS.mkdir(exist_ok=True)
+    nome = f"{date.today().isoformat()}-busca-local"
+    (PASTA_RESULTADOS / f"{nome}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    resumo["semelhanca_max_com_resposta"] = {p.id: round(sim, 4) for p, _, sim, _ in com}
+    resumo["semelhanca_max_sem_resposta"] = {p.id: round(sim, 4) for p, _, sim, _ in sem}
+    (PASTA_RESULTADOS / f"{nome}.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return PASTA_RESULTADOS / f"{nome}.md"
+
+
 def avaliar(modo: str, so: str | None = None, cliente=None) -> Path:
     """Roda a avaliação. `so` filtra por tipo (ex.: 'sem_resposta') para gastar menos cota."""
+    if modo == "busca-local":
+        return avaliar_busca(cliente)
     perguntas = carregar_perguntas()
     if so:
         perguntas = [p for p in perguntas if p.tipo == so]

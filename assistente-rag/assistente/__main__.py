@@ -1,10 +1,13 @@
 """Comandos:  uv run python -m assistente <comando>
 
   listar-trechos   mostra os trechos da base, com documento, seção e tamanho
-  perguntar "..." [--modo contexto-completo] [--idioma pt|en]
+  perguntar "..." [--modo contexto-completo|busca-local] [--idioma pt|en]
                    faz uma pergunta ao Gemini e mostra situação, resposta, fontes e tokens
-  avaliar [--modo contexto-completo] [--so <tipo>]
+  avaliar [--modo contexto-completo|busca-local] [--so <tipo>]
                    roda avaliacao/perguntas.yaml e grava o resultado em resultados/
+  indexar-local    gera o vetor (embedding) de cada trecho e grava indice_local.json
+  buscar "..." [--idioma pt|en]
+                   mostra os 5 trechos mais parecidos com a pergunta, com a semelhança de cada um
 """
 
 import argparse
@@ -60,11 +63,40 @@ def avaliar(args: list[str]) -> None:
     print(f"\nResultado em {rodar(a.modo, a.so)}")
 
 
+def indexar_local(args: list[str]) -> None:
+    from assistente import indice_local
+
+    print("Gerando os vetores (um pedido por trecho novo)...")
+    r = indice_local.gerar()
+    print(f"{r['trechos']} trechos: {r['refeitos']} refeitos, {r['reaproveitados']} reaproveitados.")
+    print(f"Gravado em {indice_local.ARQUIVO.name} (fora do git).")
+
+
+def buscar_cmd(args: list[str]) -> None:
+    from assistente import busca_local, indice_local
+    from assistente.config import config
+    from assistente.gemini import embed_pergunta
+
+    leitor = argparse.ArgumentParser(prog="python -m assistente buscar")
+    leitor.add_argument("pergunta")
+    leitor.add_argument("--idioma", choices=("pt", "en"), default="pt")
+    a = leitor.parse_args(args)
+
+    indice = indice_local.do_idioma(indice_local.carregar(), a.idioma)
+    achados = busca_local.buscar(embed_pergunta(a.pergunta), indice, k=config()["busca"]["trechos"])
+    print(f"Pergunta: {a.pergunta}\n")
+    for n, (semelhanca, t) in enumerate(achados, start=1):
+        inicio = t["texto"][:90].replace("\n", " ")
+        print(f"{n}. [{semelhanca:.3f}] {t['rotulo_fonte']} — {t['secao']}\n      {inicio}...")
+
+
 def main() -> None:
     comandos = {
         "listar-trechos": lambda _: listar_trechos(),
         "perguntar": perguntar,
         "avaliar": avaliar,
+        "indexar-local": indexar_local,
+        "buscar": buscar_cmd,
     }
     if len(sys.argv) < 2 or sys.argv[1] not in comandos:
         print(__doc__)

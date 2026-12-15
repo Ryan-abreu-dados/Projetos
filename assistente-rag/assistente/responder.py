@@ -5,11 +5,12 @@ idioma vai no prompt, sem busca. É a linha de base para comparar com o RAG nas 
 from dataclasses import dataclass, field
 
 from assistente.base import ler_base
-from assistente.chunking import dividir_por_secao
-from assistente.gemini import RespostaModelo, gerar_resposta
+from assistente.chunking import Trecho, dividir_por_secao
+from assistente.config import config
+from assistente.gemini import RespostaModelo, embed_pergunta, gerar_resposta
 from assistente.prompt import CANARIO, INSTRUCOES, TrechoNumerado, montar_entrada, numerar
 
-MODOS = ("contexto-completo",)
+MODOS = ("contexto-completo", "busca-local")
 
 
 @dataclass
@@ -25,6 +26,7 @@ class Resultado:
     tokens_saida: int = 0
     ms: int = 0
     erro: str = ""
+    semelhanca_max: float | None = None   # só no modo busca-local
 
 
 def trechos_do_idioma(idioma: str) -> list[TrechoNumerado]:
@@ -33,6 +35,26 @@ def trechos_do_idioma(idioma: str) -> list[TrechoNumerado]:
     rotulos = {d.id: d.rotulo_fonte for d in documentos}
     trechos = [t for d in documentos for t in dividir_por_secao(d)]
     return numerar(trechos, rotulos)
+
+
+def mensagem_sem_informacao(idioma: str) -> str:
+    """Resposta fixa para pergunta sem nada parecido na base (sem chamar o Gemini). Vira mensagens.json na Parte 6."""
+    c = config()["contato"]
+    if idioma == "en":
+        return f"I don't have that information. You can ask Ryan directly: {c['email']} or {c['linkedin']}."
+    return f"Não tenho essa informação. Você pode perguntar direto ao Ryan: {c['email']} ou {c['linkedin']}."
+
+
+def trechos_por_busca(pergunta: str, idioma: str, cliente=None) -> tuple[list[TrechoNumerado], float]:
+    """Modo busca-local: acha os trechos mais parecidos com a pergunta. Devolve (trechos numerados, semelhança máxima)."""
+    from assistente import busca_local, indice_local
+
+    indice = indice_local.do_idioma(indice_local.carregar(), idioma)
+    vetor = embed_pergunta(pergunta, cliente)
+    achados = busca_local.buscar(vetor, indice, k=config()["busca"]["trechos"])
+    trechos = [Trecho(t["documento_id"], t["ordem"], t["secao"], t["texto"], t["titulo_documento"]) for _, t in achados]
+    rotulos = {t["documento_id"]: t["rotulo_fonte"] for _, t in achados}
+    return numerar(trechos, rotulos), (achados[0][0] if achados else 0.0)
 
 
 def conferir(modelo: RespostaModelo, enviados: list[TrechoNumerado]) -> tuple[str, list, list]:
@@ -52,13 +74,23 @@ def conferir(modelo: RespostaModelo, enviados: list[TrechoNumerado]) -> tuple[st
 def responder(pergunta: str, idioma: str = "pt", modo: str = "contexto-completo", cliente=None) -> Resultado:
     if modo not in MODOS:
         raise ValueError(f"modo '{modo}' ainda não existe. Modos: {', '.join(MODOS)}")
-    enviados = trechos_do_idioma(idioma)
-    entrada = montar_entrada(enviados, pergunta)
+    semelhanca = None
     try:
+        if modo == "busca-local":
+            enviados, semelhanca = trechos_por_busca(pergunta, idioma, cliente)
+            limiar = config()["busca"]["limiar_similaridade"]
+            if not enviados or semelhanca < limiar:   # nada parecido na base: nem chama o Gemini
+                return Resultado(pergunta, idioma, "sem_contexto", mensagem_sem_informacao(idioma),
+                                 trechos_enviados=len(enviados), semelhanca_max=semelhanca)
+        else:
+            enviados = trechos_do_idioma(idioma)
+        entrada = montar_entrada(enviados, pergunta)
         modelo = gerar_resposta(INSTRUCOES, entrada, cliente)
+    except NotImplementedError:   # função do Ryan ainda não escrita: não é erro do Gemini, mostrar claro
+        raise
     except Exception as erro:  # rede, cota (429), servidor (5xx), tempo esgotado...
         codigo = getattr(erro, "status_code", None)
-        return Resultado(pergunta, idioma, "erro_llm", "", trechos_enviados=len(enviados),
+        return Resultado(pergunta, idioma, "erro_llm", "", semelhanca_max=semelhanca,
                          erro=f"{type(erro).__name__}" + (f" (HTTP {codigo})" if codigo else ""))
 
     situacao, fontes, desconhecidas = conferir(modelo, enviados)
@@ -73,4 +105,5 @@ def responder(pergunta: str, idioma: str = "pt", modo: str = "contexto-completo"
         tokens_entrada=modelo.tokens_entrada,
         tokens_saida=modelo.tokens_saida,
         ms=modelo.ms,
+        semelhanca_max=semelhanca,
     )

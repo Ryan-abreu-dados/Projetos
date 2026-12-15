@@ -13,7 +13,7 @@ PostgreSQL com pgvector e busca por texto (Supabase) · Vercel.
 | 1 | Base de conhecimento em Markdown e divisão em trechos | feita (12/11/2026) |
 | 2 | Chat no site com perguntas prontas | no ar |
 | 3 | Primeira resposta com o Gemini, sem RAG, e conjunto de avaliação | feita, falta a revisão da tabela pelo Ryan |
-| 4 | Embeddings, busca por semelhança e limiar calibrado | a fazer |
+| 4 | Embeddings, busca por semelhança e limiar calibrado | em andamento: índice e comandos prontos; faltam as 2 funções do Ryan e o limiar |
 | 5 | Busca híbrida (vetor + texto) no PostgreSQL | a fazer |
 | 6 | Filtros, regras e conferência da saída | a fazer |
 | 7 | API no ar | a fazer |

@@ -37,3 +37,4 @@ linkedin = "https://www.linkedin.com/in/ryan-abreu-da-silva"
 
 [avaliacao]
 pausa_s = 4                     # pausa entre perguntas, para não estourar a cota gratuita
+pausa_embedding_s = 1           # pausa entre pedidos de embedding

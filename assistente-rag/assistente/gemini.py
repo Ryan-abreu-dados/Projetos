@@ -106,3 +106,43 @@ def gerar_resposta(instrucoes: str, entrada: str, cliente: genai.Client | None =
         ms=ms,
         bruto=texto,
     )
+
+
+# ------------------------------------------------------------------------------------------------
+# Embeddings (Parte 4). Conferido em aistudio.google.com/docs/embeddings e no SDK (15/12/2026):
+# - client.models.embed_content(model=, contents=, config=EmbedContentConfig(output_dimensionality=))
+# - o vetor fica em resposta.embeddings[0].values
+# - gemini-embedding-2 não aceita task_type: a tarefa vai num prefixo no próprio texto
+# - UM texto por pedido (vários textos viram um vetor só)
+# ------------------------------------------------------------------------------------------------
+import numpy as np
+
+
+def formatar_documento(titulo: str, secao: str, texto: str) -> str:
+    """O texto do trecho, no formato que o modelo de embedding pede para documentos."""
+    return f"title: {titulo} — {secao} | text: {texto}"
+
+
+def formatar_pergunta(pergunta: str) -> str:
+    """A pergunta, no formato que o modelo de embedding pede para consultas de pergunta e resposta."""
+    return f"task: question answering | query: {pergunta}"
+
+
+def _embed(texto: str, cliente: genai.Client | None) -> list[float]:
+    cfg = config()["modelos"]
+    cliente = cliente or criar_cliente()
+    resposta = cliente.models.embed_content(
+        model=cfg["embedding"],
+        contents=texto,
+        config=types.EmbedContentConfig(output_dimensionality=cfg["dimensoes"]),
+    )
+    vetor = np.array(resposta.embeddings[0].values, dtype=float)
+    return (vetor / np.linalg.norm(vetor)).tolist()   # tamanho 1: garante que a conta de semelhança é limpa
+
+
+def embed_documento(titulo: str, secao: str, texto: str, cliente: genai.Client | None = None) -> list[float]:
+    return _embed(formatar_documento(titulo, secao, texto), cliente)
+
+
+def embed_pergunta(pergunta: str, cliente: genai.Client | None = None) -> list[float]:
+    return _embed(formatar_pergunta(pergunta), cliente)
