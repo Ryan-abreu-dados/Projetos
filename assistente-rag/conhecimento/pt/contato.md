@@ -3,7 +3,7 @@ fonte: site
 titulo: Contato
 rotulo_fonte: Contato
 url: /
-atualizado: 2026-11-10
+atualizado: 2026-12-15
 ---
 
 ## Como entrar em contato com o Ryan?

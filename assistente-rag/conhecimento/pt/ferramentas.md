@@ -3,7 +3,7 @@ fonte: site
 titulo: Ferramentas e conhecimento técnico
 rotulo_fonte: Ferramentas
 url: /sobre/
-atualizado: 2026-11-10
+atualizado: 2026-12-15
 ---
 
 ## Quais ferramentas e linguagens o Ryan usa?
@@ -17,13 +17,13 @@ Entre básico e intermediário, nas duas. O Ryan ainda não é especialista, mas
 para resolver problemas reais no trabalho.
 
 ## O Ryan já trabalhou com nuvem (AWS, Azure, GCP)?
-Ainda não. O Ryan pretende estudar AWS.
+Ainda não. O Ryan pretende fazer um curso da AWS e tirar uma certificação AWS.
 
 ## O Ryan já fez dashboards?
 Sim. O Ryan faz dashboards direto no front-end, com React, Vite e uma biblioteca de gráficos, com os
 dados vindo do Supabase. Um exemplo é a visão de contatos desqualificados para o time comercial.
 
 ## O que o Ryan ainda não sabe e está aprendendo agora?
-O Ryan está começando a estudar nuvem (AWS). Ele quer se aprofundar em modelagem de dados e em
+O Ryan pretende estudar nuvem (AWS), com um curso e uma certificação AWS. Ele quer se aprofundar em modelagem de dados e em
 arquitetura: como projetar bem uma tabela, um login, um sistema completo como um CRM, e o que é
 considerado boa prática em cada parte.

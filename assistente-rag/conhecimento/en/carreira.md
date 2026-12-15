@@ -2,12 +2,12 @@
 fonte: rh
 titulo: Career and goals
 rotulo_fonte: Ryan's career
-atualizado: 2026-11-12
+atualizado: 2026-12-15
 ---
 
 ## What kind of role is Ryan looking for?
 Ryan is looking for a data-focused internship or a junior data engineering position. In Greater São
-Paulo, preferably near Barueri, he accepts on-site, hybrid or remote work. Outside São Paulo, remote only.
+Paulo, preferably near Barueri, he accepts on-site, hybrid or remote work. Outside São Paulo, remote only. He is looking for a job right now and sending out his résumé.
 
 ## Where does Ryan want to be in 3 to 5 years?
 In 3 years, a junior data engineer finishing college. In 5 years, a mid-level data engineer.

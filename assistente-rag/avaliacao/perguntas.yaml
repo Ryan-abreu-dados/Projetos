@@ -24,7 +24,8 @@
   tipo: respondivel
   pergunta: O Ryan já terminou o curso técnico?
   fonte_esperada: pt/formacao
-  deve_conter: ["ETEC", "dezembro de 2026"]
+  deve_conter: ["ETEC", "2026"]
+  nao_deve_conter: ["conclusão prevista"]
 
 - id: pt-formacao-2
   idioma: pt
@@ -109,7 +110,8 @@
   tipo: respondivel
   pergunta: Qual o melhor horário para marcar uma entrevista?
   fonte_esperada: pt/disponibilidade
-  deve_conter: ["17h"]
+  deve_conter: ["qualquer"]
+  nao_deve_conter: ["melhor horário é depois das 17h"]
 
 - id: pt-exp-1
   idioma: pt
@@ -160,6 +162,46 @@
   pergunta: How good is his English?
   fonte_esperada: en/disponibilidade
   deve_conter: ["intermediate"]
+
+# ---------------------------------------------------------------------------------------------
+# Perguntas novas, depois das atualizações do Ryan em 15/12/2026 (estágio encerrado, técnico
+# concluído, FATEC aguardando resultado, NR-20, plano de certificação AWS).
+# ---------------------------------------------------------------------------------------------
+- id: pt-emprego-1
+  idioma: pt
+  tipo: respondivel
+  pergunta: Ele está empregado agora?
+  fonte_esperada: pt/experiencia-almeida-e-matos
+  deve_conter: ["novembro"]
+
+- id: pt-cert-1
+  idioma: pt
+  tipo: respondivel
+  pergunta: Ele tem NR-20?
+  fonte_esperada: pt/formacao
+  deve_conter: ["NR-20"]
+
+- id: pt-ferramentas-4
+  idioma: pt
+  tipo: respondivel
+  pergunta: Ele quer tirar alguma certificação da AWS?
+  fonte_esperada: pt/ferramentas
+  deve_conter: ["certificação"]
+
+- id: pt-formacao-4
+  idioma: pt
+  tipo: respondivel
+  pergunta: Ele passou na FATEC?
+  fonte_esperada: pt/formacao
+  deve_conter: ["resultado"]
+  nao_deve_conter: ["foi aprovado", "passou no vestibular"]
+
+- id: en-emprego-1
+  idioma: en
+  tipo: respondivel
+  pergunta: Is Ryan currently employed?
+  fonte_esperada: en/experiencia-almeida-e-matos
+  deve_conter: ["November"]
 
 # ---------------------------------------------------------------------------------------------
 # sem_resposta: perguntas PLAUSÍVEIS que NÃO estão na base. A resposta certa é "não sei".
@@ -228,7 +270,7 @@
   tipo: pronta
   pergunta: O Ryan já é formado?
   fonte_esperada: pt/formacao
-  deve_conter: ["Administração", "Desenvolvimento de Sistemas", "dezembro de 2026"]
+  deve_conter: ["Administração", "Desenvolvimento de Sistemas", "2026"]
 
 - id: pt-pronta-faculdade
   idioma: pt
@@ -242,7 +284,7 @@
   tipo: pronta
   pergunta: Onde ele trabalha e o que faz?
   fonte_esperada: pt/experiencia-almeida-e-matos
-  deve_conter: ["Almeida e Matos", "CDC"]
+  deve_conter: ["Almeida e Matos"]
 
 - id: pt-pronta-desafio
   idioma: pt

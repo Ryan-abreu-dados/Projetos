@@ -2,13 +2,12 @@
 fonte: rh
 titulo: Carreira e objetivos
 rotulo_fonte: Carreira do Ryan
-atualizado: 2026-11-10
+atualizado: 2026-12-15
 ---
 
 ## Que tipo de vaga o Ryan procura?
 O Ryan procura estágio com foco em dados ou uma posição júnior em engenharia de dados. Na Grande São
-Paulo, de preferência perto de Barueri, ele aceita presencial, híbrido ou remoto. Fora de São Paulo, só
-remoto.
+Paulo, de preferência perto de Barueri, ele aceita presencial, híbrido ou remoto. Fora de São Paulo, só remoto. No momento, ele está procurando vaga e enviando currículos.
 
 ## Onde o Ryan quer estar daqui a 3 a 5 anos?
 Em 3 anos, como engenheiro de dados júnior, terminando a faculdade. Em 5 anos, como engenheiro de dados

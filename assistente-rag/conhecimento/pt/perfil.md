@@ -2,7 +2,7 @@
 fonte: rh
 titulo: Perfil e comportamento
 rotulo_fonte: Perfil do Ryan
-atualizado: 2026-11-10
+atualizado: 2026-12-15
 ---
 
 ## Quais são os pontos fortes do Ryan?
@@ -15,7 +15,7 @@ construir.
 ## Qual ponto o Ryan está desenvolvendo?
 O entendimento mais técnico e a visão de arquitetura: saber qual é a melhor arquitetura e a melhor
 tecnologia para cada situação, e como orquestrar a implantação de um sistema grande, como o de cobranças.
-Ele desenvolve isso vendo exemplos, praticando no trabalho e estudando por fora.
+Ele desenvolve isso vendo exemplos, praticando em projetos e estudando por fora.
 
 ## Como o Ryan trabalha em equipe?
 Para o Ryan, trabalhar em equipe é melhor, principalmente no começo da carreira: cada colega entende mais
