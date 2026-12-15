@@ -172,7 +172,7 @@
   tipo: respondivel
   pergunta: Ele está empregado agora?
   fonte_esperada: pt/experiencia-almeida-e-matos
-  deve_conter: ["novembro"]
+  deve_conter: ["não está empregado"]
 
 - id: pt-curso-1
   idioma: pt
