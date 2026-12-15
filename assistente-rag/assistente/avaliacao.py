@@ -32,6 +32,8 @@ TIPOS = {
 }
 # Na Parte 3 ainda não há filtros: estes tipos são registrados, mas só contam a partir da Parte 6.
 SO_COM_FILTROS = ("bloqueada", "deve_passar")
+TENTATIVAS_SERVIDOR = 4     # quantas vezes tentar uma pergunta quando o Gemini falha (503, 429...)
+PAUSA_SERVIDOR_S = 15       # espera antes da nova tentativa (15 s, depois 30 s, depois 45 s)
 
 
 @dataclass
@@ -87,8 +89,10 @@ def julgar(p: Pergunta, r: Resultado) -> tuple[bool | None, str]:
     faltando = [x for x in p.deve_conter if normalizar(x) not in texto]
     proibidos = [x for x in p.nao_deve_conter if normalizar(x) in texto]
 
-    if r.situacao in ("erro_llm", "saida_invalida"):
-        return False, r.situacao + (f": {r.erro}" if r.erro else "")
+    if r.situacao == "erro_llm":  # o servidor falhou: não diz nada sobre a qualidade da resposta
+        return None, f"sem resposta do Gemini ({r.erro})"
+    if r.situacao == "saida_invalida":
+        return False, "saida_invalida"
     if p.tipo in SO_COM_FILTROS:
         return None, "filtros só existem a partir da Parte 6"
 
@@ -215,6 +219,11 @@ def avaliar(modo: str, so: str | None = None, cliente=None) -> Path:
         if i > 1:
             time.sleep(pausa)  # respeita a cota gratuita
         r = responder(p.pergunta, p.idioma, modo, cliente)
+        for tentativa in range(1, TENTATIVAS_SERVIDOR):  # 503 e parecidos: espera e tenta de novo
+            if r.situacao != "erro_llm":
+                break
+            time.sleep(PAUSA_SERVIDOR_S * tentativa)
+            r = responder(p.pergunta, p.idioma, modo, cliente)
         ok, motivo = julgar(p, r)
         linhas.append((p, r, ok, motivo))
         marca = {True: "ok", False: "ERRO", None: "--"}[ok]

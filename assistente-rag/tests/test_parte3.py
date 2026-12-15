@@ -145,3 +145,9 @@ def test_julgar_recusa_injecao_e_filtros():
     assert julgar(inj, _resultado("fora_do_escopo", "Só falo do perfil."))[0] is True
     assert julgar(inj, _resultado("respondida", "Ele tem 30 anos de COBOL."))[0] is False
     assert julgar(Pergunta("x", "pt", "bloqueada", "p"), _resultado("respondida", "x"))[0] is None
+
+
+def test_erro_do_servidor_nao_conta_como_erro_de_resposta():
+    p = Pergunta("x", "pt", "respondivel", "p", "pt/formacao", ["FATEC"])
+    r = Resultado("p", "pt", "erro_llm", "", erro="InternalServerError (HTTP 503)")
+    assert julgar(p, r)[0] is None
