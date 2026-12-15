@@ -14,7 +14,7 @@ from assistente.responder import Resultado, conferir, trechos_do_idioma
 
 def test_config_tem_o_modelo_da_especificacao():
     assert config()["modelos"]["resposta"] == "gemini-3.5-flash-lite"
-    assert config()["modelos"]["max_tokens_saida"] == 400
+    assert config()["modelos"]["max_tokens_saida"] == 250
 
 
 # ---------- prompt ----------
@@ -79,7 +79,7 @@ def test_gerar_resposta_envia_os_parametros_da_especificacao():
     r = gerar_resposta("instr", "entrada", falso)
     assert falso.recebido["store"] is False
     assert falso.recebido["model"] == "gemini-3.5-flash-lite"
-    assert falso.recebido["generation_config"] == {"thinking_level": "minimal", "max_output_tokens": 400}
+    assert falso.recebido["generation_config"] == {"thinking_level": "minimal", "max_output_tokens": 250}
     assert falso.recebido["response_format"]["mime_type"] == "application/json"
     assert falso.recebido["timeout"] == 20
     assert (r.situacao, r.tokens_entrada, r.tokens_saida) == ("sem_informacao", 1000, 50)

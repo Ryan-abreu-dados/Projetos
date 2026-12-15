@@ -8,7 +8,7 @@ resposta = "gemini-3.5-flash-lite"
 embedding = "gemini-embedding-2"
 dimensoes = 768
 raciocinio = "minimal"          # thinking_level
-max_tokens_saida = 400
+max_tokens_saida = 250
 tempo_max_s = 20                # tempo máximo de cada chamada ao Gemini
 
 [busca]
@@ -26,7 +26,7 @@ global_dia = 300
 identificacao_ip_dia = 5
 identificacao_global_dia = 100
 token_dias = 7
-resposta_max = 900
+resposta_max = 600
 
 [aviso]
 versoes_aceitas = ["2026-11-v1"]
