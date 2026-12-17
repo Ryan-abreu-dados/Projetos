@@ -14,7 +14,7 @@ PostgreSQL com pgvector e busca por texto (Supabase) · Vercel.
 | 2 | Chat no site com perguntas prontas | no ar |
 | 3 | Primeira resposta com o Gemini, sem RAG, e conjunto de avaliação | feita, falta a revisão da tabela pelo Ryan |
 | 4 | Embeddings, busca por semelhança e limiar calibrado | feita (17/12/2026) |
-| 5 | Busca híbrida (vetor + texto) no PostgreSQL | em andamento: banco indexado, funções de busca no ar e 3 variações medidas (17/12/2026); **só vetor escolhido pelo Ryan**; falta o exercício do índice |
+| 5 | Busca híbrida (vetor + texto) no PostgreSQL | em andamento: banco indexado, funções de busca no ar e 3 variações medidas (17/12/2026); feita (17/12/2026): só vetor escolhido pelo Ryan, índice HNSW testado e removido |
 | 6 | Filtros, regras e conferência da saída | a fazer |
 | 7 | API no ar | a fazer |
 | 8 | Chat completo no site | a fazer |
@@ -166,3 +166,29 @@ As migrações de `sql/` (001, 002, 003 esqueleto, 004, 005) foram aplicadas em 
 - **Verificadores do Supabase:** segurança, só os 6 avisos informativos "RLS ligado e sem política" (esperados);
   desempenho, 2 chaves estrangeiras sem índice (corrigido em `sql/006_*`) e 1 índice ainda sem uso (normal, não há
   perguntas gravadas). Todas as funções têm `execute` só para a chave secreta (conferido em `pg_proc`).
+
+
+### Exercício do índice HNSW (17/12/2026)
+
+Pergunta: vale criar um índice vetorial (HNSW) em `trechos.embedding`? Medido com `EXPLAIN ANALYZE`, buscando os 5
+trechos mais parecidos entre os 47 de um idioma. O índice foi criado, testado e **removido** (decisão D22).
+
+| Situação | Plano que o banco usou | Tempo de execução |
+|---|---|---|
+| Sem índice | `Seq Scan` (lê as 47 linhas) + ordenação dos 5 melhores | 1,2 ms (a 1ª vez, com o cache frio, 33 ms) |
+| Com o índice, escolha livre do banco | **`Seq Scan` de novo: o banco ignorou o índice** | 1,2 ms |
+| Com o índice, uso forçado (`enable_seqscan = off`) | `Index Scan using trechos_embedding_hnsw_idx` | 0,7 ms |
+
+**Por que o índice não compensa com 94 trechos**
+
+- O banco **sabe** que não compensa: estimou o custo da leitura completa em **12,9** e o do índice em **54 a 66**, e
+  escolheu a leitura completa. Ler 47 linhas leva cerca de 0,1 ms.
+- A diferença de 0,5 ms a favor do índice (quando forçado) some diante do resto: o planejamento da consulta leva de
+  1 a 5 ms, e a ida e volta pela rede até o Supabase leva uns 300 ms.
+- O HNSW é uma busca **aproximada**: pode deixar de achar o vizinho exato. E, com o filtro de idioma, ele pega
+  primeiro um grupo de candidatos e só depois filtra, o que pode devolver **menos** resultados do que o pedido.
+  Para 94 trechos, a busca exata é instantânea e sempre certa.
+- O índice ocupa memória e precisa ser mantido a cada indexação.
+
+Quando valeria: a partir de milhares de trechos, quando ler todos passa a custar milissegundos. Mudaria também a
+decisão sobre a busca híbrida (D21), que deve ser medida de novo se a base crescer.
