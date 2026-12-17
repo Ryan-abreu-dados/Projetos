@@ -40,12 +40,11 @@ screen and WhatsApp alerts, made with n8n, to warn if the replication stops. Wha
 documentation and research before building.
 
 ## Has Ryan led a project or people?
-Yes, one project: during the internship, Ryan led the development of a billing system. It is the first project he has
-led; he says he is learning a lot and wants to do even better on the next ones. He has not managed
+Yes, one project: during the internship, Ryan led the development of a billing system. The system went into production and is recovering overdue installments. It is the first project he has led; he says he is learning a lot and wants to do even better on the next ones. He has not managed
 people yet.
 
 ## Billing system
-Ryan's last challenge during the internship was a billing system integrated by API with the company's financial system. The hard part is the business rules: making something that really works for the finance team. The system was designed to send automatic reminders on the due date of each installment, receive the payment receipt sent by the customer and put it on a screen for the finance team to check and settle, inside a task workflow the company already had.
+Ryan's last challenge during the internship was a billing system integrated by API with the company's financial system. The hard part is the business rules: making something that really works for the finance team. The system sends automatic reminders on the due date of each installment, receives the payment receipt sent by the customer and puts it on a screen for the finance team to check and settle, inside a task workflow the company already had. It stayed in production and is recovering overdue installments.
 
 ## Has Ryan worked with people from other areas?
 Yes, and it is a part of the job he enjoys. For Ryan, the people who know the workflow are the people in

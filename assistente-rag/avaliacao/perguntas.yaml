@@ -190,6 +190,13 @@
   deve_conter: ["White Belt"]
   nao_deve_conter: ["holds the White Belt"]
 
+- id: pt-cobrancas-1
+  idioma: pt
+  tipo: respondivel
+  pergunta: O sistema de cobranças que ele fez está em produção?
+  fonte_esperada: pt/experiencia-almeida-e-matos
+  deve_conter: ["produção"]
+
 - id: pt-ferramentas-4
   idioma: pt
   tipo: respondivel

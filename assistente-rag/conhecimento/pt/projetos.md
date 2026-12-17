@@ -10,7 +10,7 @@ atualizado: 2026-12-15
 O projeto público do Ryan é a replicação incremental com CDC no PostgreSQL, que está no GitHub. Ele
 também criou o organizador de arquivos em Python na Tel Contact Center, o próprio site de portfólio e
 este assistente de IA (RAG), que ainda está em construção. No trabalho, sem números internos, ele fez a
-replicação CDC entre os bancos da empresa, liderou o sistema de cobranças e montou uma
+replicação CDC entre os bancos da empresa, liderou o sistema de cobranças, que está em produção e montou uma
 visão de contatos desqualificados para o time comercial.
 
 ## Replicação incremental com CDC no PostgreSQL (projeto público)

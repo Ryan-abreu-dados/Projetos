@@ -40,11 +40,11 @@ pelo WhatsApp, feitos com n8n, para avisar se a replicação parar. O que ele ap
 e pesquisar antes de construir.
 
 ## O Ryan já liderou algum projeto ou pessoa?
-Sim, um projeto: durante o estágio, o Ryan liderou o desenvolvimento de um sistema de cobranças. Foi a primeira vez que ele liderou um projeto; ele diz que aprendeu bastante e quer fazer melhor nos próximos. Ele ainda
+Sim, um projeto: durante o estágio, o Ryan liderou o desenvolvimento de um sistema de cobranças. O sistema foi colocado em produção e está recuperando valores de parcelas em atraso. Foi a primeira vez que ele liderou um projeto; ele diz que aprendeu bastante e quer fazer melhor nos próximos. Ele ainda
 não liderou pessoas.
 
 ## Sistema de cobranças
-O último desafio do Ryan no estágio foi um sistema de cobranças integrado por API ao sistema financeiro da empresa. A parte difícil é a regra de negócio: fazer algo que funcione de verdade para o time financeiro. O sistema foi pensado para enviar lembretes automáticos no dia de cada parcela, receber o comprovante enviado pelo cliente e colocá-lo numa tela para o financeiro conferir e dar baixa, dentro de um fluxo de tarefas que já existia na empresa.
+O último desafio do Ryan no estágio foi um sistema de cobranças integrado por API ao sistema financeiro da empresa. A parte difícil é a regra de negócio: fazer algo que funcione de verdade para o time financeiro. O sistema envia lembretes automáticos no dia de cada parcela, recebe o comprovante enviado pelo cliente e o coloca numa tela para o financeiro conferir e dar baixa, dentro de um fluxo de tarefas que já existia na empresa. Ele ficou em produção e está recuperando valores de parcelas em atraso.
 
 ## O Ryan já trabalhou com pessoas de outras áreas?
 Sim, e é uma parte do trabalho de que ele gosta. Para o Ryan, quem conhece o fluxo de trabalho são as
