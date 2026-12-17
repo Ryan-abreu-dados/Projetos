@@ -13,7 +13,7 @@ PostgreSQL com pgvector e busca por texto (Supabase) · Vercel.
 | 1 | Base de conhecimento em Markdown e divisão em trechos | feita (12/11/2026) |
 | 2 | Chat no site com perguntas prontas | no ar |
 | 3 | Primeira resposta com o Gemini, sem RAG, e conjunto de avaliação | feita, falta a revisão da tabela pelo Ryan |
-| 4 | Embeddings, busca por semelhança e limiar calibrado | em andamento: busca pronta (acerto 100% nos 3 primeiros); falta calibrar o limiar |
+| 4 | Embeddings, busca por semelhança e limiar calibrado | feita (17/12/2026) |
 | 5 | Busca híbrida (vetor + texto) no PostgreSQL | a fazer |
 | 6 | Filtros, regras e conferência da saída | a fazer |
 | 7 | API no ar | a fazer |
@@ -79,3 +79,51 @@ Resultado completo em `resultados/`.
   mandar só 5 trechos.
 - Na recusa, o modelo escreve a explicação em português mesmo para pergunta em inglês. Na versão final,
   as recusas viram mensagens fixas nos dois idiomas (Parte 6).
+
+
+## Busca por semelhança e limiar (Parte 4)
+
+Cada trecho da base virou um vetor de 768 números (`gemini-embedding-2`, formato de documento
+`title: ... | text: ...`; pergunta no formato `task: question answering | query: ...`). A pergunta vira um
+vetor do mesmo jeito, e a busca devolve os 5 trechos de maior semelhança de cosseno
+(`assistente/busca_local.py`). O índice fica em `indice_local.json`, fora do git.
+
+**A busca acerta.** Em 43 perguntas com resposta (`avaliar --modo busca-local`), o documento esperado ficou
+em 1º lugar em **100%** dos casos, e nos 3 e nos 5 primeiros também 100% (metas: 90% e 95%).
+
+**O limiar** é a nota mínima de semelhança. Abaixo dela, o assistente responde "Não tenho essa informação" e
+**nem chama o Gemini**. Foi medido, não chutado: a semelhança máxima de cada pergunta, em dois grupos.
+
+| Grupo | Menor | Maior |
+|---|---|---|
+| Com resposta na base (43) | 0,690 | 0,877 |
+| Sem resposta na base (11) | 0,536 | 0,806 |
+
+Os grupos se misturam entre 0,69 e 0,81. Efeito de cada limiar:
+
+| Limiar | Com resposta que passam | Sem resposta que o corte segura |
+|---|---|---|
+| 0,68 | 43/43 (100%) | 6/11 |
+| **0,71 (escolhido)** | **41/43 (95%)** | **7/11** |
+| 0,72 | 37/43 (86%) | 8/11 |
+
+Regra usada (`docs/assistente-rag/08-avaliacao.md`): o **maior** valor que deixa passar pelo menos 95% das
+perguntas com resposta. Escolhido pelo Ryan em 17/12/2026.
+
+**Limites do corte, medidos**
+
+- As duas perguntas com resposta que o 0,71 recusa são "Qual o melhor horário para marcar uma entrevista?"
+  (0,690) e "Como funciona o projeto de CDC dele?" (0,707).
+- Perguntas curtas que citam só o nome de uma ferramenta ficam na beira do corte: "Ele trabalha com n8n?"
+  (PT) teve 0,713 e passou; "Does he work with n8n?" (EN) teve 0,704 e foi recusada por engano. Se isso
+  incomodar em produção, baixar para 0,68 (nenhuma recusa errada nas 43, mas segura só 6 de 11 sem resposta).
+- O corte sozinho não recusa tudo: 4 das 11 perguntas sem resposta passam dele. Nesses casos o modelo ainda
+  responde "não sei" pela regra das instruções (como na linha de base da Parte 3).
+- Trocar o modelo de embedding, a dimensão ou o formato do texto exige calibrar de novo.
+
+**Economia, medida em perguntas reais** (`perguntar --modo busca-local`): uma pergunta com resposta
+("Ele já usou n8n?") usou **1.049 tokens de entrada**, contra ~5.200 da linha de base (cerca de 80% a
+menos). Uma pergunta fora da base ("Qual é a capital da Austrália?") usou **0 tokens**, sem chamar o Gemini.
+
+Pendente da Parte 4: comparar o prefixo `question answering` com `search result` (ficou em
+`question answering`; a busca já acerta 100%, então a diferença só apareceria na separação das duas listas).

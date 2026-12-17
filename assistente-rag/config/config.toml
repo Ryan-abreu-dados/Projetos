@@ -15,7 +15,7 @@ tempo_max_s = 20                # tempo máximo de cada chamada ao Gemini
 trechos = 5
 candidatos = 20
 rrf_k = 60
-limiar_similaridade = 0.0       # 0.0 = desligado. O valor real sai da calibração (Parte 4)
+limiar_similaridade = 0.71      # calibrado na Parte 4 (README): deixa passar 41 de 43 perguntas com resposta
 
 [limites]
 pergunta_max = 500
