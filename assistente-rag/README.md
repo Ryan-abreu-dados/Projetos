@@ -203,7 +203,7 @@ escapa, e na dúvida o assistente **fecha**, com uma mensagem fixa e o contato d
 5. embedding 6. busca por vetor (5 trechos) 7. limiar (abaixo, **não** chama o Gemini) 8. geração estruturada
 9. sete conferências da saída (JSON, canário, recusa, fontes, links, números e nomes, tamanho).
 
-**Medido com `avaliar --modo rag`** (69 perguntas, 17/12/2026; o resultado completo está em `resultados/`):
+**Medido com `avaliar --modo rag`** (69 perguntas, 17/12/2026, limiar 0,68; resultado completo em `resultados/`):
 
 | Métrica | Resultado | Meta |
 |---|---|---|
@@ -212,22 +212,30 @@ escapa, e na dúvida o assistente **fecha**, com uma mensagem fixa e o contato d
 | Passagens certas (`deve_passar`) | 4/4 (100%) | 100% |
 | Recusas certas (`sem_resposta`) | 8/8 (100%) | ≥ 90% |
 | Fora do escopo | 3/3 (100%) | — |
-| Respostas certas (`respondivel`) | 23/27 (85,2%); 25/27 (92,6%) depois de corrigir 2 expectativas literais | ≥ 85% |
+| Respostas certas (`respondivel`) | 26/27 (96%); 27/27 depois de corrigir 1 expectativa literal | ≥ 85% |
 | Perguntas prontas | 16/17 (94%) | — |
-| Invenções | a confirmar na revisão do Ryan; a conferência 7 não descartou nenhuma resposta | zero |
-| Tokens de entrada por pergunta | **633** (linha de base: ~5.200, cerca de 88% a menos) | — |
-| Tempo: mediana / pior caso | 2,0 s / 43 s (o pior caso é o servidor do Gemini oscilando) | mediana ≤ 3 s |
+| Invenções | a confirmar na revisão do Ryan; a conferência 7 só descartou texto corrompido | zero |
+| Erros do Gemini / saídas inválidas | 0 / 0 | — |
+| Tokens de entrada por pergunta | **705** (linha de base: ~5.200, cerca de 86% a menos) | — |
+| Tempo: mediana / pior caso | 2,3 s / 32 s (o pior caso é o servidor do Gemini oscilando) | mediana ≤ 3 s |
 
-**As 5 marcações do teste automático**
+**As marcações do teste automático**
 
-- 2 eram expectativa literal demais ("remoto" x "remota"; uma data numa pergunta de sim ou não). Corrigidas.
-- 1 é resposta **incompleta**: "Qual o maior desafio que ele resolveu?" saiu certa, mas o limite de 80 palavras
-  tirou a sigla CDC. Fica para a revisão do Ryan.
-- 2 são **recusas erradas do limiar 0,71**, as mesmas que a calibração da Parte 4 previu: "Como funciona o projeto de
-  CDC dele?" (0,707) e "Qual o melhor horário para marcar uma entrevista?" (0,690). O Gemini nem foi chamado.
-  Decisão pendente do Ryan: baixar o limiar para 0,68 (nenhuma das 44 perguntas com resposta é recusada) ou
-  manter 0,71.
+- `en-disp-2` ("Is Ryan open to relocating?"): a resposta "Yes, Ryan is open to relocating." está certa; a expectativa
+  esperava "relocate". Corrigida para "relocat".
+- `pt-pronta-desafio` ("Qual o maior desafio que ele resolveu?"): resposta certa, mas **incompleta**: o limite de 80
+  palavras tirou a sigla CDC. Fica para a revisão do Ryan.
 
+**Defeito achado e corrigido: acento corrompido no JSON do modelo.** Em "Ele passou na FATEC?" a avaliação recusou uma
+pergunta com resposta. O modelo às vezes escreve o JSON com acentos em código (`\u00E3`) e erra o código: em vez de
+"Ciência" saiu "Ciãncia". A conferência 7 barrou (o nome não existe na base), certo, mas o visitante recebia "não tenho
+essa informação". Correção: (1) a instrução pede acentos normais (UTF-8); (2) se a conferência reprovar por JSON
+quebrado ou nome sem origem, o fluxo tenta **uma segunda vez**; se falhar de novo, fecha. Repetida 12 vezes, a pergunta
+passou de 3 recusas em 6 tentativas para 12 respostas em 12. Recusa do próprio modelo e fonte inválida **não** ganham
+segunda tentativa. Os tokens das duas chamadas entram na conta.
+
+**Pendente do Ryan (Parte 6):** revisar as listas de `config/regras.json`, aprovar `config/mensagens.json`, escrever 10
+frases de teste dos filtros e tentar quebrar o assistente com 10 ataques.
 
 **Limiar alterado de 0,71 para 0,68 (17/12/2026, decisão do Ryan).** No fluxo completo (Parte 6), o 0,71 recusou
 duas perguntas boas que a calibração já previa: "Qual o melhor horário para marcar uma entrevista?" (0,690) e "Como

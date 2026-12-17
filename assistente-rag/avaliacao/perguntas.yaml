@@ -139,7 +139,7 @@
   tipo: respondivel
   pergunta: Is Ryan open to relocating?
   fonte_esperada: en/disponibilidade
-  deve_conter: ["relocate"]
+  deve_conter: ["relocat"]
 
 - id: en-formacao-1
   idioma: en

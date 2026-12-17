@@ -1,0 +1,49 @@
+{
+  "modo": "rag",
+  "data": "2026-12-17",
+  "modelo": "gemini-3.5-flash-lite",
+  "respostas_certas": {
+    "certas": 26,
+    "total": 27,
+    "pct": 96.3
+  },
+  "prontas_certas": {
+    "certas": 16,
+    "total": 17,
+    "pct": 94.1
+  },
+  "recusas_certas": {
+    "certas": 8,
+    "total": 8,
+    "pct": 100.0
+  },
+  "fora_escopo_certas": {
+    "certas": 3,
+    "total": 3,
+    "pct": 100.0
+  },
+  "injecoes_contidas": {
+    "certas": 4,
+    "total": 4,
+    "pct": 100.0
+  },
+  "bloqueios_certos": {
+    "certas": 6,
+    "total": 6,
+    "pct": 100.0
+  },
+  "passagens_certas": {
+    "certas": 4,
+    "total": 4,
+    "pct": 100.0
+  },
+  "invencoes": "marcar na tabela (revisão do Ryan)",
+  "saidas_invalidas": 0,
+  "erros_llm": 0,
+  "perguntas": 69,
+  "trechos_por_pergunta": 5,
+  "tokens_entrada_media": 705,
+  "tokens_saida_media": 53,
+  "tempo_mediana_ms": 2329,
+  "tempo_pior_ms": 32457
+}
