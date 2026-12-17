@@ -80,7 +80,7 @@ def buscar_trechos_vetor(embedding: list[float], idioma: str, limite: int = 5, *
 
 def buscar_trechos_hibrido(embedding: list[float], consulta: str, idioma: str, limite: int = 5,
                            candidatos: int = 20, k: int = 60, funcao: str = "buscar_trechos_hibrido", **kw) -> list[dict]:
-    """`funcao` troca a variação medida na Parte 5 (ex.: "buscar_trechos_hibrido_e", com "E" em vez de "OU")."""
+    """`funcao` troca a variação medida na Parte 5 (a variação com "E" foi medida e removida; ver README)."""
     return chamar(funcao, {
         "p_embedding": embedding, "p_consulta": consulta, "p_idioma": idioma,
         "p_limite": limite, "p_candidatos": candidatos, "p_k": k}, **kw) or []

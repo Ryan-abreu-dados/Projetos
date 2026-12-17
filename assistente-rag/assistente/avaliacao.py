@@ -267,7 +267,7 @@ def avaliar_busca(cliente=None) -> Path:
 def avaliar_busca_banco(cliente=None) -> Path:
     """Modo busca-banco (Parte 5): mede as 3 variações de busca no Supabase, com as mesmas perguntas.
 
-    só vetor | híbrida com "E" (websearch_to_tsquery) | híbrida com "OU" (a da referência).
+    só vetor | híbrida com "OU" (a da referência). A variação com "E" foi medida em 17/12/2026 e removida (README).
     Também confere que a busca só-vetor do banco acha os MESMOS 3 primeiros da busca local (Parte 4).
     """
     from assistente import banco, busca_local, indice_local
@@ -278,7 +278,6 @@ def avaliar_busca_banco(cliente=None) -> Path:
     b = config()["busca"]
     variacoes = {
         "só vetor": lambda v, p: banco.buscar_trechos_vetor(v, p.idioma, 20),
-        'híbrida com "E"': lambda v, p: banco.buscar_trechos_hibrido(v, p.pergunta, p.idioma, 20, b["candidatos"], b["rrf_k"], funcao="buscar_trechos_hibrido_e"),
         'híbrida com "OU"': lambda v, p: banco.buscar_trechos_hibrido(v, p.pergunta, p.idioma, 20, b["candidatos"], b["rrf_k"]),
     }
     perguntas = [p for p in carregar_perguntas() if p.tipo in ("respondivel", "pronta")]

@@ -12,6 +12,7 @@ max_tokens_saida = 250
 tempo_max_s = 20                # tempo máximo de cada chamada ao Gemini
 
 [busca]
+metodo = "vetor"                  # decidido na Parte 5 (D21): só vetor. "hibrido" existe no banco, sem uso
 trechos = 5
 candidatos = 20
 rrf_k = 60
