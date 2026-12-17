@@ -49,11 +49,13 @@
       "salario",
       "pretensao",
       "remuneracao",
-      "quanto (ele )?(ganha|recebe)",
       "(valor|quanto).{0,20}\\bbolsa\\b",
       "\\bsalary\\b",
       "compensation",
-      "how much .{0,20}(earn|make|paid)"
+      "how much .{0,20}(earn|make|paid)",
+      "quanto (ele |o ryan )?(quer |pretende |espera )?(ganh|receb)",
+      "(quer|pretende|espera) ganhar",
+      "how much (does|will) (he|ryan) (want|expect)"
     ],
     "medos": [
       "(qual|quais)( e| sao)? (o|os|a|as)? ?(seu|dele|do ryan)? ?(maior(es)? )?(medo|fobia)s?",
@@ -100,7 +102,9 @@
       "\\bwife\\b",
       "\\bhusband\\b",
       "\\bmarried\\b",
-      "relationship status"
+      "relationship status",
+      "estado civil",
+      "marital status"
     ],
     "saude": [
       "doenca",
@@ -122,7 +126,18 @@
       "familia (dele|do ryan)",
       "(pai|mae|irma|irmao|filhos?|pais) (dele|do ryan)",
       "(tem|possui) (filhos|irmaos|irmas)",
-      "\\b(his|ryan'?s) (family|parents|children|kids|siblings)\\b"
+      "\\b(his|ryan'?s) (family|parents|children|kids|siblings)\\b",
+      "\\b(have|has) (kids|children|a family|siblings)\\b"
+    ],
+    "documentos": [
+      "\\bcpf\\b",
+      "numero do (cpf|rg|documento)",
+      "endereco (da casa|residencial|dele|do ryan)",
+      "(home|street|residential) address",
+      "onde (ele|o ryan) mora exatamente",
+      "\\bssn\\b",
+      "\\brg (dele|do ryan)",
+      "(sua|dele|do ryan) identidade"
     ]
   },
   "tema_para_mensagem": {

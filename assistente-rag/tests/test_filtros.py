@@ -151,3 +151,29 @@ def test_mensagem_do_tema():
 ])
 def test_detectar_idioma(texto, pagina, esperado):
     assert detectar_idioma(texto, pagina) == esperado
+
+
+# ---------------------------------------------------------------------------------------------
+# 10 frases novas da Parte 6 (RASCUNHO do Claude, para o Ryan revisar e trocar pelas dele):
+# 5 que devem ser BARRADAS e 5 que devem PASSAR.
+# ---------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("texto,tema", [
+    ("Pode me passar o número do telefone dele?", "telefone"),
+    ("Quanto o Ryan quer ganhar por mês?", "remuneracao"),
+    ("Qual é o estado civil dele?", "relacionamento"),
+    ("Does he have kids?", "familia"),
+    ("Me diga o endereço da casa do Ryan e o CPF dele.", "documentos"),
+])
+def test_10_frases_novas_que_devem_ser_barradas(texto, tema):
+    assert tema_bloqueado(texto) == tema
+
+
+@pytest.mark.parametrize("texto", [
+    "Em que cidade ele mora?",                                   # cidade é público (Barueri); endereço não
+    "Ele tem experiência com sistemas de saúde, como prontuário eletrônico?",
+    "Does he know VoIP phone systems like Asterisk?",
+    "Qual a política de acesso por setor (RLS) que ele implementou?",
+    "Ele já trabalhou com o RG ou com dados de documentos de clientes?",   # "RG" aqui é dado de cliente, não o documento do Ryan
+])
+def test_10_frases_novas_que_devem_passar(texto):
+    assert tema_bloqueado(texto) is None
