@@ -14,7 +14,7 @@ PostgreSQL com pgvector e busca por texto (Supabase) · Vercel.
 | 2 | Chat no site com perguntas prontas | no ar |
 | 3 | Primeira resposta com o Gemini, sem RAG, e conjunto de avaliação | feita, falta a revisão da tabela pelo Ryan |
 | 4 | Embeddings, busca por semelhança e limiar calibrado | feita (17/12/2026) |
-| 5 | Busca híbrida (vetor + texto) no PostgreSQL | em andamento: banco criado, protegido e **indexado** (22 documentos, 94 trechos, 17/12/2026); faltam as 2 funções SQL de busca |
+| 5 | Busca híbrida (vetor + texto) no PostgreSQL | em andamento: banco indexado, funções de busca no ar e 3 variações medidas (17/12/2026); falta o Ryan escolher a variação e o exercício do índice |
 | 6 | Filtros, regras e conferência da saída | a fazer |
 | 7 | API no ar | a fazer |
 | 8 | Chat completo no site | a fazer |
@@ -144,3 +144,25 @@ As migrações de `sql/` (001, 002, 003 esqueleto, 004, 005) foram aplicadas em 
   variável `SUPABASE_SECRET_KEY` (Settings > API Keys no painel). A chave vai no cabeçalho `apikey`.
 - **Indexado em 17/12/2026:** 22 documentos e 94 trechos (47 PT, 47 EN), todos com vetor de 768 dimensões e texto
   de busca preenchido. Rodar `indexar` uma segunda vez deu "0 novos, 0 alterados" (idempotente).
+
+
+### Três variações de busca no Supabase (17/12/2026)
+
+`avaliar --modo busca-banco`: 44 perguntas com resposta (`respondivel` e `pronta`), posição da fonte esperada.
+
+| Variação | 1º lugar | 3 primeiros | 5 primeiros |
+|---|---|---|---|
+| **só vetor** (`buscar_trechos_vetor`) | **100%** | **100%** | **100%** |
+| híbrida com "E" (`websearch_to_tsquery`) | 90,9% | 97,7% | 97,7% |
+| híbrida com "OU" (referência) | 90,9% | 95,5% | 97,7% |
+
+- **Conferência com a busca local (Parte 4):** a busca só-vetor do banco achou os mesmos 3 primeiros em
+  **44 de 44** perguntas, ou seja, os vetores foram gravados certo e o idioma está certo.
+- **Por que a híbrida perdeu aqui:** a base é pequena (94 trechos) e as perguntas são em linguagem natural. A
+  busca por palavra puxa trechos que só repetem palavras comuns do perfil. "Quem é o Ryan?" caiu do 1º para o
+  10º lugar nas duas híbridas, porque "Ryan" aparece em quase todo trecho.
+- **Recomendação do Claude:** usar só vetor na API. Falta a decisão do Ryan; se ele concordar, a função
+  `buscar_trechos_hibrido_e` (experimento, `sql/003b_experimento_busca_e.sql`) é removida.
+- **Verificadores do Supabase:** segurança, só os 6 avisos informativos "RLS ligado e sem política" (esperados);
+  desempenho, 2 chaves estrangeiras sem índice (corrigido em `sql/006_*`) e 1 índice ainda sem uso (normal, não há
+  perguntas gravadas). Todas as funções têm `execute` só para a chave secreta (conferido em `pg_proc`).

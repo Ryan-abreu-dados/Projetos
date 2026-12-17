@@ -124,3 +124,23 @@ def test_funcoes_python_chamam_as_funcoes_sql_certas(monkeypatch):
     banco.remover_documentos(["pt/a"])
     assert chamadas[0][0] == "buscar_trechos_vetor" and chamadas[0][1]["p_idioma"] == "pt"
     assert chamadas[1] == ("remover_documentos", {"p_ids": ["pt/a"]})
+
+
+def test_uma_nova_tentativa_em_erro_de_rede_e_em_5xx(monkeypatch):
+    monkeypatch.setenv("SUPABASE_SECRET_KEY", "sb_secret_FALSA")
+    respostas = [httpx.ReadTimeout("lento"), httpx.Response(503, json={}), httpx.Response(200, json=["ok"])]
+    chamadas = []
+
+    def tratar(req):
+        chamadas.append(1)
+        r = respostas[len(chamadas) - 1]
+        if isinstance(r, Exception):
+            raise r
+        return r
+    cliente = httpx.Client(transport=httpx.MockTransport(tratar))
+    # 1ª chamada: timeout, depois 503 -> só 2 tentativas e falha (não fica tentando para sempre)
+    with pytest.raises(banco.ErroBanco):
+        banco.chamar("x", cliente=cliente)
+    assert len(chamadas) == 2
+    # 2ª chamada: 200 de primeira
+    assert banco.chamar("x", cliente=cliente) == ["ok"]

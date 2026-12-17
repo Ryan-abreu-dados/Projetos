@@ -264,8 +264,72 @@ def avaliar_busca(cliente=None) -> Path:
     return PASTA_RESULTADOS / f"{nome}.md"
 
 
+def avaliar_busca_banco(cliente=None) -> Path:
+    """Modo busca-banco (Parte 5): mede as 3 variações de busca no Supabase, com as mesmas perguntas.
+
+    só vetor | híbrida com "E" (websearch_to_tsquery) | híbrida com "OU" (a da referência).
+    Também confere que a busca só-vetor do banco acha os MESMOS 3 primeiros da busca local (Parte 4).
+    """
+    from assistente import banco, busca_local, indice_local
+    from assistente.gemini import embed_pergunta
+
+    indice = indice_local.carregar()
+    pausa = config()["avaliacao"]["pausa_embedding_s"]
+    b = config()["busca"]
+    variacoes = {
+        "só vetor": lambda v, p: banco.buscar_trechos_vetor(v, p.idioma, 20),
+        'híbrida com "E"': lambda v, p: banco.buscar_trechos_hibrido(v, p.pergunta, p.idioma, 20, b["candidatos"], b["rrf_k"], funcao="buscar_trechos_hibrido_e"),
+        'híbrida com "OU"': lambda v, p: banco.buscar_trechos_hibrido(v, p.pergunta, p.idioma, 20, b["candidatos"], b["rrf_k"]),
+    }
+    perguntas = [p for p in carregar_perguntas() if p.tipo in ("respondivel", "pronta")]
+    posicoes = {nome: {} for nome in variacoes}          # variação -> id da pergunta -> posição
+    diferentes_do_local = []
+    for i, p in enumerate(perguntas, start=1):
+        if i > 1:
+            time.sleep(pausa)
+        vetor = embed_pergunta(p.pergunta, cliente)
+        for nome, buscar in variacoes.items():
+            achados = buscar(vetor, p)
+            posicoes[nome][p.id] = next((n for n, t in enumerate(achados, start=1) if t["documento_id"] == p.fonte_esperada), None)
+            if nome == "só vetor":
+                local = busca_local.buscar(vetor, indice_local.do_idioma(indice, p.idioma), k=3)
+                no_banco = [(t["documento_id"], t["secao"]) for t in achados[:3]]
+                no_local = [(t["documento_id"], t["secao"]) for _, t in local]
+                if no_banco != no_local:
+                    diferentes_do_local.append(p.id)
+        print(f"[{i}/{len(perguntas)}] {p.id}: " + " | ".join(f"{n} #{posicoes[n][p.id]}" for n in variacoes))
+
+    def acerto(nome, n):
+        pos = posicoes[nome].values()
+        return round(100 * sum(1 for x in pos if x is not None and x <= n) / len(perguntas), 1)
+
+    resumo = {"modo": "busca-banco", "data": date.today().isoformat(), "perguntas": len(perguntas),
+              "variacoes": {nome: {"acerto_1": acerto(nome, 1), "acerto_3": acerto(nome, 3), "acerto_5": acerto(nome, 5)} for nome in variacoes},
+              "so_vetor_diferente_do_local": diferentes_do_local}
+    md = [f"# Avaliação · busca-banco · {resumo['data']}", "",
+          f"{len(perguntas)} perguntas com resposta, no Supabase (94 trechos). Posição da fonte esperada entre os 20 primeiros.", "",
+          "| Variação | 1º | 3 primeiros | 5 primeiros |", "|---|---|---|---|"]
+    md += [f"| {n} | {v['acerto_1']}% | {v['acerto_3']}% | {v['acerto_5']}% |" for n, v in resumo["variacoes"].items()]
+    md += ["", f"Só vetor no banco x busca local (3 primeiros): **{len(perguntas) - len(diferentes_do_local)}/{len(perguntas)} iguais**."]
+    if diferentes_do_local:
+        md += ["", "Diferentes: " + ", ".join(diferentes_do_local)]
+    md += ["", "## Perguntas em que as variações dão posições diferentes", "",
+           "| id | pergunta | " + " | ".join(variacoes) + " |", "|---|---|" + "---|" * len(variacoes)]
+    for p in perguntas:
+        pos = [posicoes[n][p.id] for n in variacoes]
+        if len(set(pos)) > 1:
+            md.append(f"| {p.id} | {_celula(p.pergunta)} | " + " | ".join(str(x) for x in pos) + " |")
+    PASTA_RESULTADOS.mkdir(exist_ok=True)
+    nome = f"{date.today().isoformat()}-busca-banco"
+    (PASTA_RESULTADOS / f"{nome}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (PASTA_RESULTADOS / f"{nome}.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return PASTA_RESULTADOS / f"{nome}.md"
+
+
 def avaliar(modo: str, so: str | None = None, cliente=None) -> Path:
     """Roda a avaliação. `so` filtra por tipo (ex.: 'sem_resposta') para gastar menos cota."""
+    if modo == "busca-banco":
+        return avaliar_busca_banco(cliente)
     if modo == "busca-local":
         return avaliar_busca(cliente)
     perguntas = carregar_perguntas()

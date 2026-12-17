@@ -3,11 +3,13 @@
   listar-trechos   mostra os trechos da base, com documento, seção e tamanho
   perguntar "..." [--modo contexto-completo|busca-local] [--idioma pt|en]
                    faz uma pergunta ao Gemini e mostra situação, resposta, fontes e tokens
-  avaliar [--modo contexto-completo|busca-local] [--so <tipo>]
+  avaliar [--modo contexto-completo|busca-local|busca-banco] [--so <tipo>]
                    roda avaliacao/perguntas.yaml e grava o resultado em resultados/
   indexar-local    gera o vetor (embedding) de cada trecho e grava indice_local.json
   indexar [--conferir]
                    leva a base ao Supabase (só o que mudou); --conferir só mostra o que mudaria
+  buscar-banco "..." [--idioma pt|en] [--hibrido]
+                   a mesma busca, mas feita pelas funções SQL no Supabase (Parte 5)
   buscar "..." [--idioma pt|en]
                    mostra os 5 trechos mais parecidos com a pergunta, com a semelhança de cada um
 """
@@ -56,10 +58,10 @@ def perguntar(args: list[str]) -> None:
 
 def avaliar(args: list[str]) -> None:
     from assistente.avaliacao import TIPOS, avaliar as rodar
-    from assistente.responder import MODOS
+    from assistente.responder import MODOS_AVALIACAO
 
     leitor = argparse.ArgumentParser(prog="python -m assistente avaliar")
-    leitor.add_argument("--modo", choices=MODOS, default="contexto-completo")
+    leitor.add_argument("--modo", choices=MODOS_AVALIACAO, default="contexto-completo")
     leitor.add_argument("--so", choices=list(TIPOS), help="roda só um tipo de pergunta")
     a = leitor.parse_args(args)
     print(f"\nResultado em {rodar(a.modo, a.so)}")
@@ -101,6 +103,34 @@ def indexar_cmd(args: list[str]) -> None:
     indexacao.imprimir(indexacao.indexar(somente_conferir=a.conferir))
 
 
+def buscar_banco_cmd(args: list[str]) -> None:
+    from assistente import banco
+    from assistente.config import config
+    from assistente.gemini import embed_pergunta
+
+    leitor = argparse.ArgumentParser(prog="python -m assistente buscar-banco")
+    leitor.add_argument("pergunta")
+    leitor.add_argument("--idioma", choices=("pt", "en"), default="pt")
+    leitor.add_argument("--hibrido", action="store_true", help="vetor + texto (buscar_trechos_hibrido)")
+    a = leitor.parse_args(args)
+
+    k = config()["busca"]["trechos"]
+    vetor = embed_pergunta(a.pergunta)
+    try:
+        if a.hibrido:
+            b = config()["busca"]
+            achados = banco.buscar_trechos_hibrido(vetor, a.pergunta, a.idioma, k, b["candidatos"], b["rrf_k"])
+        else:
+            achados = banco.buscar_trechos_vetor(vetor, a.idioma, k)
+    except banco.ErroBanco as erro:
+        print(f"O banco devolveu erro: {erro}")
+        return
+    print(f"Pergunta: {a.pergunta}  ({'híbrida' if a.hibrido else 'só vetor'})\n")
+    for n, t in enumerate(achados, start=1):
+        extra = f"  [vetor #{t.get('pos_vetor')}, texto #{t.get('pos_texto')}, score {t.get('score'):.4f}]" if a.hibrido else ""
+        print(f"{n}. [{t['similaridade']:.3f}] {t['rotulo_fonte']} — {t['secao']}{extra}\n      {t['texto'][:90]!r}...")
+
+
 def main() -> None:
     comandos = {
         "listar-trechos": lambda _: listar_trechos(),
@@ -108,6 +138,7 @@ def main() -> None:
         "avaliar": avaliar,
         "indexar-local": indexar_local,
         "indexar": indexar_cmd,
+        "buscar-banco": buscar_banco_cmd,
         "buscar": buscar_cmd,
     }
     if len(sys.argv) < 2 or sys.argv[1] not in comandos:

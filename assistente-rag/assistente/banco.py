@@ -37,13 +37,19 @@ def chamar(nome: str, parametros: dict | None = None, tempo_s: float | None = No
     tempo_s = config()["banco"]["tempo_max_s"] if tempo_s is None else tempo_s
     url = f"{_endereco()}/rest/v1/rpc/{nome}"
     cabecalhos = {"apikey": _chave(), "Content-Type": "application/json"}
-    try:
-        if cliente is not None:
-            r = cliente.post(url, json=parametros or {}, headers=cabecalhos, timeout=tempo_s)
-        else:
-            r = httpx.post(url, json=parametros or {}, headers=cabecalhos, timeout=tempo_s)
-    except httpx.HTTPError as erro:
-        raise ErroBanco(f"{nome}: {type(erro).__name__}") from None
+    for tentativa in (1, 2):          # uma nova tentativa em erro de rede ou de servidor (5xx)
+        try:
+            if cliente is not None:
+                r = cliente.post(url, json=parametros or {}, headers=cabecalhos, timeout=tempo_s)
+            else:
+                r = httpx.post(url, json=parametros or {}, headers=cabecalhos, timeout=tempo_s)
+        except httpx.HTTPError as erro:
+            if tentativa == 1:
+                continue
+            raise ErroBanco(f"{nome}: {type(erro).__name__}") from None
+        if r.status_code >= 500 and tentativa == 1:
+            continue
+        break
     if r.status_code >= 400:
         try:
             detalhe = r.json().get("message", "")
@@ -73,7 +79,8 @@ def buscar_trechos_vetor(embedding: list[float], idioma: str, limite: int = 5, *
 
 
 def buscar_trechos_hibrido(embedding: list[float], consulta: str, idioma: str, limite: int = 5,
-                           candidatos: int = 20, k: int = 60, **kw) -> list[dict]:
-    return chamar("buscar_trechos_hibrido", {
+                           candidatos: int = 20, k: int = 60, funcao: str = "buscar_trechos_hibrido", **kw) -> list[dict]:
+    """`funcao` troca a variação medida na Parte 5 (ex.: "buscar_trechos_hibrido_e", com "E" em vez de "OU")."""
+    return chamar(funcao, {
         "p_embedding": embedding, "p_consulta": consulta, "p_idioma": idioma,
         "p_limite": limite, "p_candidatos": candidatos, "p_k": k}, **kw) or []

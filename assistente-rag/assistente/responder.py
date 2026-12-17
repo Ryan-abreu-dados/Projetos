@@ -11,6 +11,7 @@ from assistente.gemini import RespostaModelo, embed_pergunta, gerar_resposta
 from assistente.prompt import CANARIO, INSTRUCOES, TrechoNumerado, montar_entrada, numerar
 
 MODOS = ("contexto-completo", "busca-local")
+MODOS_AVALIACAO = MODOS + ("busca-banco",)
 
 
 @dataclass
