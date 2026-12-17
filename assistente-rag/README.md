@@ -14,7 +14,7 @@ PostgreSQL com pgvector e busca por texto (Supabase) · Vercel.
 | 2 | Chat no site com perguntas prontas | no ar |
 | 3 | Primeira resposta com o Gemini, sem RAG, e conjunto de avaliação | feita, falta a revisão da tabela pelo Ryan |
 | 4 | Embeddings, busca por semelhança e limiar calibrado | feita (17/12/2026) |
-| 5 | Busca híbrida (vetor + texto) no PostgreSQL | em andamento: banco criado e protegido (17/12/2026); faltam a chave secreta, indexar e as 2 funções SQL de busca |
+| 5 | Busca híbrida (vetor + texto) no PostgreSQL | em andamento: banco criado, protegido e **indexado** (22 documentos, 94 trechos, 17/12/2026); faltam as 2 funções SQL de busca |
 | 6 | Filtros, regras e conferência da saída | a fazer |
 | 7 | API no ar | a fazer |
 | 8 | Chat completo no site | a fazer |
@@ -142,3 +142,5 @@ As migrações de `sql/` (001, 002, 003 esqueleto, 004, 005) foram aplicadas em 
   o corpo é tarefa do Ryan (`sql/003_busca.sql`).
 - `uv run python -m assistente indexar` (e `--conferir`) leva a base ao banco, só o que mudou. Precisa da
   variável `SUPABASE_SECRET_KEY` (Settings > API Keys no painel). A chave vai no cabeçalho `apikey`.
+- **Indexado em 17/12/2026:** 22 documentos e 94 trechos (47 PT, 47 EN), todos com vetor de 768 dimensões e texto
+  de busca preenchido. Rodar `indexar` uma segunda vez deu "0 novos, 0 alterados" (idempotente).
