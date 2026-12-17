@@ -35,6 +35,11 @@ versoes_aceitas = ["2026-11-v1"]
 email = "ryanabreu131065@gmail.com"
 linkedin = "https://www.linkedin.com/in/ryan-abreu-da-silva"
 
+[banco]
+url = "https://ianiyjxjxfafsofvuuto.supabase.co"   # projeto na organização Ryan; não é segredo. A variável SUPABASE_URL tem prioridade
+tempo_max_s = 5                 # tempo máximo de cada chamada ao banco
+tempo_indexar_s = 30            # na indexação, cada documento leva vetores: mais tempo
+
 [avaliacao]
 pausa_s = 4                     # pausa entre perguntas, para não estourar a cota gratuita
 pausa_embedding_s = 1           # pausa entre pedidos de embedding

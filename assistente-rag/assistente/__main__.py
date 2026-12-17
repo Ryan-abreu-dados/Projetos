@@ -6,6 +6,8 @@
   avaliar [--modo contexto-completo|busca-local] [--so <tipo>]
                    roda avaliacao/perguntas.yaml e grava o resultado em resultados/
   indexar-local    gera o vetor (embedding) de cada trecho e grava indice_local.json
+  indexar [--conferir]
+                   leva a base ao Supabase (só o que mudou); --conferir só mostra o que mudaria
   buscar "..." [--idioma pt|en]
                    mostra os 5 trechos mais parecidos com a pergunta, com a semelhança de cada um
 """
@@ -90,12 +92,22 @@ def buscar_cmd(args: list[str]) -> None:
         print(f"{n}. [{semelhanca:.3f}] {t['rotulo_fonte']} — {t['secao']}\n      {inicio}...")
 
 
+def indexar_cmd(args: list[str]) -> None:
+    from assistente import indexacao
+
+    leitor = argparse.ArgumentParser(prog="python -m assistente indexar")
+    leitor.add_argument("--conferir", action="store_true", help="só mostra o que mudaria")
+    a = leitor.parse_args(args)
+    indexacao.imprimir(indexacao.indexar(somente_conferir=a.conferir))
+
+
 def main() -> None:
     comandos = {
         "listar-trechos": lambda _: listar_trechos(),
         "perguntar": perguntar,
         "avaliar": avaliar,
         "indexar-local": indexar_local,
+        "indexar": indexar_cmd,
         "buscar": buscar_cmd,
     }
     if len(sys.argv) < 2 or sys.argv[1] not in comandos:

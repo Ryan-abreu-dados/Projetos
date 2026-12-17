@@ -5,6 +5,7 @@ description = "Assistente de IA do portfólio do Ryan Abreu: RAG com Gemini, Pos
 requires-python = ">=3.12"
 dependencies = [
     "google-genai>=2.3.0",
+    "httpx>=0.29.0",
     "numpy>=2.5.5",
 ]
 

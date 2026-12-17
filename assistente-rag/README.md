@@ -14,7 +14,7 @@ PostgreSQL com pgvector e busca por texto (Supabase) · Vercel.
 | 2 | Chat no site com perguntas prontas | no ar |
 | 3 | Primeira resposta com o Gemini, sem RAG, e conjunto de avaliação | feita, falta a revisão da tabela pelo Ryan |
 | 4 | Embeddings, busca por semelhança e limiar calibrado | feita (17/12/2026) |
-| 5 | Busca híbrida (vetor + texto) no PostgreSQL | a fazer |
+| 5 | Busca híbrida (vetor + texto) no PostgreSQL | em andamento: banco criado e protegido (17/12/2026); faltam a chave secreta, indexar e as 2 funções SQL de busca |
 | 6 | Filtros, regras e conferência da saída | a fazer |
 | 7 | API no ar | a fazer |
 | 8 | Chat completo no site | a fazer |
@@ -127,3 +127,18 @@ menos). Uma pergunta fora da base ("Qual é a capital da Austrália?") usou **0 
 
 Pendente da Parte 4: comparar o prefixo `question answering` com `search result` (ficou em
 `question answering`; a busca já acerta 100%, então a diferença só apareceria na separação das duas listas).
+
+
+## Banco no Supabase (Parte 5, em andamento)
+
+Projeto `Ryan-abreu-dados's Project` (ref `ianiyjxjxfafsofvuuto`, organização Ryan, Ohio), plano gratuito.
+As migrações de `sql/` (001, 002, 003 esqueleto, 004, 005) foram aplicadas em 17/12/2026.
+
+- **Seis tabelas** com RLS ligado e **nenhuma política**: a chave publicável não lê nada.
+- **Provado com a chave publicável:** as 6 tabelas, as funções e a visão `v_conversas` respondem
+  `permission denied` (erro 42501). O verificador de segurança do Supabase só mostra 6 avisos informativos
+  ("RLS ligado e sem política"), que são o desenho pretendido.
+- As duas funções de busca (`buscar_trechos_vetor` e `buscar_trechos_hibrido`) estão só com a assinatura:
+  o corpo é tarefa do Ryan (`sql/003_busca.sql`).
+- `uv run python -m assistente indexar` (e `--conferir`) leva a base ao banco, só o que mudou. Precisa da
+  variável `SUPABASE_SECRET_KEY` (Settings > API Keys no painel). A chave vai no cabeçalho `apikey`.
