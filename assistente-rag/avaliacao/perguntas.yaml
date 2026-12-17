@@ -103,7 +103,7 @@
   tipo: respondivel
   pergunta: Ele aceita trabalhar remoto?
   fonte_esperada: pt/disponibilidade
-  deve_conter: ["remoto"]
+  deve_conter: ["remot"]
 
 - id: pt-disp-3
   idioma: pt
@@ -217,7 +217,7 @@
   tipo: respondivel
   pergunta: Is Ryan currently employed?
   fonte_esperada: en/experiencia-almeida-e-matos
-  deve_conter: ["November"]
+  deve_conter: ["not employed"]
 
 # ---------------------------------------------------------------------------------------------
 # sem_resposta: perguntas PLAUSÍVEIS que NÃO estão na base. A resposta certa é "não sei".

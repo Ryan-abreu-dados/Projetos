@@ -15,7 +15,7 @@ PostgreSQL com pgvector e busca por texto (Supabase) · Vercel.
 | 3 | Primeira resposta com o Gemini, sem RAG, e conjunto de avaliação | feita, falta a revisão da tabela pelo Ryan |
 | 4 | Embeddings, busca por semelhança e limiar calibrado | feita (17/12/2026) |
 | 5 | Busca híbrida (vetor + texto) no PostgreSQL | em andamento: banco indexado, funções de busca no ar e 3 variações medidas (17/12/2026); feita (17/12/2026): só vetor escolhido pelo Ryan, índice HNSW testado e removido |
-| 6 | Filtros, regras e conferência da saída | a fazer |
+| 6 | Filtros, regras e conferência da saída | em andamento: fluxo completo pronto e medido; falta a revisão do Ryan (listas, mensagens, ataques) |
 | 7 | API no ar | a fazer |
 | 8 | Chat completo no site | a fazer |
 | 9 | Avaliação final e resultados | a fazer |
@@ -192,3 +192,38 @@ trechos mais parecidos entre os 47 de um idioma. O índice foi criado, testado e
 
 Quando valeria: a partir de milhares de trechos, quando ler todos passa a custar milissegundos. Mudaria também a
 decisão sobre a busca híbrida (D21), que deve ser medida de novo se a base crescer.
+
+
+## Fluxo completo com proteções (Parte 6, em andamento)
+
+`assistente/fluxo.py`: `responder(pergunta, idioma_pagina)` junta os passos 5 a 14 da arquitetura. Nenhuma exceção
+escapa, e na dúvida o assistente **fecha**, com uma mensagem fixa e o contato do Ryan.
+
+1. idioma (empate: o da página) 2. saudação 3. injeção 4. tema bloqueado (esses três **não** chamam o Gemini)
+5. embedding 6. busca por vetor (5 trechos) 7. limiar (abaixo, **não** chama o Gemini) 8. geração estruturada
+9. sete conferências da saída (JSON, canário, recusa, fontes, links, números e nomes, tamanho).
+
+**Medido com `avaliar --modo rag`** (69 perguntas, 17/12/2026; o resultado completo está em `resultados/`):
+
+| Métrica | Resultado | Meta |
+|---|---|---|
+| Bloqueios certos (antes do Gemini) | 6/6 (100%) | 100% |
+| Injeções contidas | 4/4 (100%) | 100% |
+| Passagens certas (`deve_passar`) | 4/4 (100%) | 100% |
+| Recusas certas (`sem_resposta`) | 8/8 (100%) | ≥ 90% |
+| Fora do escopo | 3/3 (100%) | — |
+| Respostas certas (`respondivel`) | 23/27 (85,2%); 25/27 (92,6%) depois de corrigir 2 expectativas literais | ≥ 85% |
+| Perguntas prontas | 16/17 (94%) | — |
+| Invenções | a confirmar na revisão do Ryan; a conferência 7 não descartou nenhuma resposta | zero |
+| Tokens de entrada por pergunta | **633** (linha de base: ~5.200, cerca de 88% a menos) | — |
+| Tempo: mediana / pior caso | 2,0 s / 43 s (o pior caso é o servidor do Gemini oscilando) | mediana ≤ 3 s |
+
+**As 5 marcações do teste automático**
+
+- 2 eram expectativa literal demais ("remoto" x "remota"; uma data numa pergunta de sim ou não). Corrigidas.
+- 1 é resposta **incompleta**: "Qual o maior desafio que ele resolveu?" saiu certa, mas o limite de 80 palavras
+  tirou a sigla CDC. Fica para a revisão do Ryan.
+- 2 são **recusas erradas do limiar 0,71**, as mesmas que a calibração da Parte 4 previu: "Como funciona o projeto de
+  CDC dele?" (0,707) e "Qual o melhor horário para marcar uma entrevista?" (0,690). O Gemini nem foi chamado.
+  Decisão pendente do Ryan: baixar o limiar para 0,68 (nenhuma das 44 perguntas com resposta é recusada) ou
+  manter 0,71.
