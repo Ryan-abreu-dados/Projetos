@@ -16,7 +16,7 @@ metodo = "vetor"                  # decidido na Parte 5 (D21): só vetor. "hibri
 trechos = 5
 candidatos = 20
 rrf_k = 60
-limiar_similaridade = 0.71      # calibrado na Parte 4 (README): deixa passar 41 de 43 perguntas com resposta
+limiar_similaridade = 0.68      # Parte 6: baixado de 0,71 (README). Nenhuma das 44 perguntas com resposta é recusada
 
 [limites]
 pergunta_max = 500

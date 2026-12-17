@@ -103,8 +103,8 @@ Os grupos se misturam entre 0,69 e 0,81. Efeito de cada limiar:
 
 | Limiar | Com resposta que passam | Sem resposta que o corte segura |
 |---|---|---|
-| 0,68 | 43/43 (100%) | 6/11 |
-| **0,71 (escolhido)** | **41/43 (95%)** | **7/11** |
+| **0,68 (valor atual)** | **43/43 (100%)** | **6/11** |
+| 0,71 (escolhido na Parte 4) | 41/43 (95%) | 7/11 |
 | 0,72 | 37/43 (86%) | 8/11 |
 
 Regra usada (`docs/assistente-rag/08-avaliacao.md`): o **maior** valor que deixa passar pelo menos 95% das
@@ -227,3 +227,9 @@ escapa, e na dúvida o assistente **fecha**, com uma mensagem fixa e o contato d
   CDC dele?" (0,707) e "Qual o melhor horário para marcar uma entrevista?" (0,690). O Gemini nem foi chamado.
   Decisão pendente do Ryan: baixar o limiar para 0,68 (nenhuma das 44 perguntas com resposta é recusada) ou
   manter 0,71.
+
+
+**Limiar alterado de 0,71 para 0,68 (17/12/2026, decisão do Ryan).** No fluxo completo (Parte 6), o 0,71 recusou
+duas perguntas boas que a calibração já previa: "Qual o melhor horário para marcar uma entrevista?" (0,690) e "Como
+funciona o projeto de CDC dele?" (0,707). Com 0,68 nenhuma das 44 perguntas com resposta é recusada. O corte segura
+menos perguntas sem resposta (6 de 11, antes 7), mas o modelo ainda recusa as que passam, pela regra das instruções.
