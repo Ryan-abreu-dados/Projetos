@@ -3,12 +3,12 @@
 Cada trecho da base virou um vetor (uma lista de 768 números que representa o sentido do texto).
 A pergunta também vira um vetor. Textos com sentido parecido têm vetores "apontando para o mesmo lado".
 
->>> TAREFA DO RYAN: implemente as duas funções abaixo, com NumPy. <<<
-Os testes estão em tests/test_busca_local.py. Eles ficam "pulados" (skipped) até você implementar.
-Rode com:  uv run pytest tests/test_busca_local.py -q
+As duas funções abaixo foram escritas pelo Claude a pedido do Ryan (ele preferiu assim para fechar a
+Parte 4 no mesmo dia). Os comentários explicam cada passo, para ele ler e entender.
+Testes: tests/test_busca_local.py  (uv run pytest tests/test_busca_local.py -q)
 """
 
-import numpy as np  # noqa: F401  (você vai usar)
+import numpy as np
 
 
 def semelhanca_cosseno(a, b) -> float:
@@ -22,7 +22,13 @@ def semelhanca_cosseno(a, b) -> float:
 
     Por que dividir pelos tamanhos? Para só comparar a direção, não o tamanho do vetor.
     """
-    raise NotImplementedError("Tarefa do Ryan: semelhanca_cosseno")
+    a = np.asarray(a, dtype=float)    # transforma a lista em um vetor do NumPy, para fazer a conta de uma vez
+    b = np.asarray(b, dtype=float)
+    produto = np.dot(a, b)                           # a · b: multiplica número a número e soma tudo
+    tamanhos = np.linalg.norm(a) * np.linalg.norm(b)  # |a| × |b|: quanto "mede" cada vetor
+    if tamanhos == 0:                                # vetor de zeros não tem direção: evita dividir por zero
+        return 0.0
+    return float(produto / tamanhos)
 
 
 def buscar(vetor_pergunta, indice: list[dict], k: int = 5) -> list[tuple[float, dict]]:
@@ -38,4 +44,9 @@ def buscar(vetor_pergunta, indice: list[dict], k: int = 5) -> list[tuple[float, 
       3. devolva só os k primeiros.
     Dica: sorted(lista, key=..., reverse=True) e fatiar com [:k].
     """
-    raise NotImplementedError("Tarefa do Ryan: buscar")
+    # 1) a semelhança entre a pergunta e cada trecho, guardando o trecho junto: pares (semelhança, trecho)
+    pares = [(semelhanca_cosseno(vetor_pergunta, trecho["vetor"]), trecho) for trecho in indice]
+    # 2) ordena da maior semelhança para a menor (key diz "ordene pelo primeiro item do par")
+    pares.sort(key=lambda par: par[0], reverse=True)
+    # 3) devolve só os k primeiros. Se k for maior que o índice, devolve todos
+    return pares[:k]
