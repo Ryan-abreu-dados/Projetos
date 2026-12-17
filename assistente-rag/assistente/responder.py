@@ -27,7 +27,16 @@ class Resultado:
     tokens_saida: int = 0
     ms: int = 0
     erro: str = ""
-    semelhanca_max: float | None = None   # só no modo busca-local
+    semelhanca_max: float | None = None   # só nos modos com busca
+    # Campos do fluxo completo (assistente/fluxo.py), usados pelo registro no banco
+    fontes_exibidas: list[dict] = field(default_factory=list)   # [{"rotulo": ..., "url": ...}] para o visitante
+    trechos: list[dict] = field(default_factory=list)           # [{"id", "documento_id", "similaridade", "posicao"}]
+    ms_embedding: int = 0
+    ms_busca: int = 0
+    ms_llm: int = 0
+    modelo: str = ""
+    versao_regras: str = ""
+    motivo: str = ""               # por que uma conferência reprovou (só para o registro)
 
 
 def trechos_do_idioma(idioma: str) -> list[TrechoNumerado]:
