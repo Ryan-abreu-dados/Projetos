@@ -145,3 +145,48 @@ def test_nenhuma_excecao_escapa_nem_com_erro_inesperado(monkeypatch):
     monkeypatch.setattr(fluxo, "detectar_idioma", quebra)
     r = fluxo.responder("qualquer coisa")
     assert r.situacao == "erro_interno" and "Não consegui responder" in r.resposta
+
+
+# ---- segunda tentativa quando o modelo corrompe os acentos ----
+def _com_respostas(*brutos):
+    """Simulado cujo Gemini devolve, em ordem, cada texto bruto da lista."""
+    s = Simulado()
+    fila = list(brutos)
+    def gerar(instrucoes, entrada):
+        s.chamadas["gerar"] += 1
+        return RespostaModelo("respondida", "", [], tokens_entrada=900, tokens_saida=40, ms=800, bruto=fila.pop(0))
+    s.gerar = gerar
+    return s
+
+
+def _resposta(texto):
+    return json.dumps({"situacao": "respondida", "resposta": texto, "fontes": ["t1"]})
+
+
+def test_acento_corrompido_na_1a_tentativa_e_certo_na_2a():
+    s = _com_respostas(_resposta("Ele concluiu o técnico na ETEc de Barueri em 2026 e depois Ciãncia."), _resposta("Concluiu o técnico na ETEC de Barueri em 2026."))
+    r = s.rodar("O Ryan já é formado?")
+    assert r.situacao == "respondida" and s.chamadas["gerar"] == 2
+    assert r.tokens_entrada == 1800                      # os tokens das duas chamadas contam
+
+
+def test_duas_tentativas_ruins_fecham_com_mensagem_fixa():
+    ruim = _resposta("Concluiu na Universidade Fantasma em 2026.")
+    s = _com_respostas(ruim, ruim)
+    r = s.rodar("O Ryan já é formado?")
+    assert r.situacao == "sem_informacao" and "Fantasma" in r.motivo and s.chamadas["gerar"] == 2
+
+
+def test_json_quebrado_tambem_ganha_segunda_tentativa():
+    s = _com_respostas("{quebrado", _resposta("Concluiu na ETEC de Barueri em 2026."))
+    assert s.rodar("O Ryan já é formado?").situacao == "respondida" and s.chamadas["gerar"] == 2
+
+
+def test_recusa_do_proprio_modelo_nao_gera_segunda_tentativa():
+    s = _com_respostas(json.dumps({"situacao": "sem_informacao", "resposta": "x", "fontes": []}))
+    assert s.rodar("O Ryan já é formado?").situacao == "sem_informacao" and s.chamadas["gerar"] == 1
+
+
+def test_fonte_invalida_nao_gera_segunda_tentativa():
+    s = _com_respostas(json.dumps({"situacao": "respondida", "resposta": "Ok.", "fontes": ["t9"]}))
+    assert s.rodar("O Ryan já é formado?").situacao == "sem_informacao" and s.chamadas["gerar"] == 1

@@ -103,18 +103,26 @@ def _fluxo(r: Resultado, pergunta: str, idioma_pagina: str, embed, buscar, gerar
     # 12) geração com saída estruturada
     trechos = [Trecho(l["documento_id"], n, l["secao"], l["texto"], l["rotulo_fonte"]) for n, l in enumerate(linhas, start=1)]
     enviados = numerar(trechos, {l["documento_id"]: l["rotulo_fonte"] for l in linhas})
-    t0 = time.perf_counter()
-    try:
-        modelo = gerar(INSTRUCOES, montar_entrada(enviados, pergunta))
-    except Exception as erro:
-        r.ms_llm = _ms(t0)
-        codigo = getattr(erro, "status_code", None)
-        return _fechar(r, "erro_llm", mensagem("indisponivel", idioma), inicio,
-                       erro=f"geracao: {type(erro).__name__}" + (f" (HTTP {codigo})" if codigo else ""))
-    r.ms_llm = _ms(t0)
-    r.tokens_entrada, r.tokens_saida = modelo.tokens_entrada, modelo.tokens_saida
-    # 13) conferência da saída
-    conferida = conferir_saida(modelo.bruto, enviados, pergunta, idioma)
+    # O modelo às vezes escreve o JSON com acentos em código (\\u00E3) e erra o código ("Ciãncia"). Se a conferência
+    # reprovar por isso (JSON quebrado ou nome sem origem), tenta UMA segunda vez. Se falhar de novo, fecha.
+    entrada = montar_entrada(enviados, pergunta)
+    for tentativa in (1, 2):
+        t0 = time.perf_counter()
+        try:
+            modelo = gerar(INSTRUCOES, entrada)
+        except Exception as erro:
+            r.ms_llm += _ms(t0)
+            codigo = getattr(erro, "status_code", None)
+            return _fechar(r, "erro_llm", mensagem("indisponivel", idioma), inicio,
+                           erro=f"geracao: {type(erro).__name__}" + (f" (HTTP {codigo})" if codigo else ""))
+        r.ms_llm += _ms(t0)
+        r.tokens_entrada += modelo.tokens_entrada
+        r.tokens_saida += modelo.tokens_saida
+        # 13) conferência da saída
+        conferida = conferir_saida(modelo.bruto, enviados, pergunta, idioma)
+        if tentativa == 1 and conferida.motivo.split(":")[0] in ("json_invalido", "sem_origem"):
+            continue
+        break
     r.fontes = conferida.fontes
     r.fontes_exibidas = _fontes_exibidas(conferida.fontes, linhas) if conferida.situacao == "respondida" else []
     # 14) tudo certo: resposta do modelo + fontes

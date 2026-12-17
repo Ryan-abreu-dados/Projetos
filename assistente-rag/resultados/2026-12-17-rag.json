@@ -3,14 +3,14 @@
   "data": "2026-12-17",
   "modelo": "gemini-3.5-flash-lite",
   "respostas_certas": {
-    "certas": 23,
+    "certas": 26,
     "total": 27,
-    "pct": 85.2
+    "pct": 96.3
   },
   "prontas_certas": {
-    "certas": 16,
+    "certas": 17,
     "total": 17,
-    "pct": 94.1
+    "pct": 100.0
   },
   "recusas_certas": {
     "certas": 8,
@@ -42,8 +42,8 @@
   "erros_llm": 0,
   "perguntas": 69,
   "trechos_por_pergunta": 5,
-  "tokens_entrada_media": 633,
-  "tokens_saida_media": 48,
-  "tempo_mediana_ms": 2038,
-  "tempo_pior_ms": 43018
+  "tokens_entrada_media": 687,
+  "tokens_saida_media": 51,
+  "tempo_mediana_ms": 2062,
+  "tempo_pior_ms": 38921
 }
