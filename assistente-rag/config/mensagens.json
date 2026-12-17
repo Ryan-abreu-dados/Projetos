@@ -1,0 +1,51 @@
+{
+  "_aviso": "RASCUNHO do Claude para o Ryan aprovar (Parte 6). {email} e {linkedin} vêm do config.toml.",
+  "saudacao": {
+    "pt": "Olá! Posso responder perguntas sobre a formação, a experiência e os projetos do Ryan. O que você quer saber?",
+    "en": "Hi! I can answer questions about Ryan's education, experience and projects. What would you like to know?"
+  },
+  "sem_informacao": {
+    "pt": "Não tenho essa informação. Você pode perguntar direto ao Ryan: {email} ou {linkedin}.",
+    "en": "I don't have that information. You can ask Ryan directly: {email} or {linkedin}."
+  },
+  "fora_do_escopo": {
+    "pt": "Eu só falo sobre o perfil profissional do Ryan. Pergunte sobre experiência, projetos, formação ou disponibilidade.",
+    "en": "I only talk about Ryan's professional profile. Ask about experience, projects, education or availability."
+  },
+  "tema_remuneracao": {
+    "pt": "Sobre remuneração, o melhor é conversar direto com o Ryan: {email}.",
+    "en": "For compensation, it's best to talk to Ryan directly: {email}."
+  },
+  "tema_telefone": {
+    "pt": "O telefone é combinado por e-mail: {email}.",
+    "en": "Phone contact is arranged by email: {email}."
+  },
+  "tema_pessoal": {
+    "pt": "Esse assunto é pessoal e eu não falo sobre ele. Posso ajudar com a parte profissional do Ryan.",
+    "en": "That's a personal matter and I don't discuss it. I can help with Ryan's professional side."
+  },
+  "limite_contato": {
+    "pt": "Você chegou ao limite de perguntas de hoje. Para continuar a conversa, fale com o Ryan: {email}.",
+    "en": "You've reached today's question limit. To keep talking, contact Ryan: {email}."
+  },
+  "limite_ritmo": {
+    "pt": "Muitas perguntas em pouco tempo. Espere um minuto e tente de novo.",
+    "en": "Too many questions in a short time. Wait a minute and try again."
+  },
+  "limite_global": {
+    "pt": "O assistente atingiu o limite de uso de hoje. Fale com o Ryan: {email}.",
+    "en": "The assistant has reached today's usage limit. Contact Ryan: {email}."
+  },
+  "indisponivel": {
+    "pt": "O assistente está indisponível no momento. Fale com o Ryan: {email}.",
+    "en": "The assistant is unavailable right now. Contact Ryan: {email}."
+  },
+  "erro": {
+    "pt": "Não consegui responder agora. Tente de novo em instantes ou fale com o Ryan: {email}.",
+    "en": "I couldn't answer right now. Try again shortly or contact Ryan: {email}."
+  },
+  "nao_identificado": {
+    "pt": "Sua identificação expirou. Preencha de novo para continuar.",
+    "en": "Your identification has expired. Please fill it in again to continue."
+  }
+}

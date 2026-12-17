@@ -35,6 +35,7 @@ versoes_aceitas = ["2026-11-v1"]
 [contato]                       # já é público no site (src/config.ts)
 email = "ryanabreu131065@gmail.com"
 linkedin = "https://www.linkedin.com/in/ryan-abreu-da-silva"
+github = "https://github.com/ryan-abreu-dados"
 
 [banco]
 url = "https://ianiyjxjxfafsofvuuto.supabase.co"   # projeto na organização Ryan; não é segredo. A variável SUPABASE_URL tem prioridade
