@@ -3,7 +3,7 @@
   listar-trechos   mostra os trechos da base, com documento, seção e tamanho
   perguntar "..." [--modo contexto-completo|busca-local] [--idioma pt|en]
                    faz uma pergunta ao Gemini e mostra situação, resposta, fontes e tokens
-  avaliar [--modo contexto-completo|busca-local|busca-banco] [--so <tipo>]
+  avaliar [--modo contexto-completo|busca-local|busca-banco|rag] [--so <tipo>]
                    roda avaliacao/perguntas.yaml e grava o resultado em resultados/
   indexar-local    gera o vetor (embedding) de cada trecho e grava indice_local.json
   indexar [--conferir]
@@ -41,14 +41,20 @@ def perguntar(args: list[str]) -> None:
 
     leitor = argparse.ArgumentParser(prog="python -m assistente perguntar")
     leitor.add_argument("pergunta")
-    leitor.add_argument("--modo", choices=MODOS, default="contexto-completo")
+    leitor.add_argument("--modo", choices=MODOS + ("rag",), default="contexto-completo")
     leitor.add_argument("--idioma", choices=("pt", "en"), default="pt")
     a = leitor.parse_args(args)
 
-    r = responder(a.pergunta, a.idioma, a.modo)
-    print(f"Situação: {r.situacao}" + (f"  ({r.erro})" if r.erro else ""))
+    if a.modo == "rag":
+        from assistente import fluxo
+        r = fluxo.responder(a.pergunta, a.idioma)
+    else:
+        r = responder(a.pergunta, a.idioma, a.modo)
+    print(f"Situação: {r.situacao}" + (f"  ({r.erro})" if r.erro else "") + (f"  [{r.motivo}]" if getattr(r, "motivo", "") else ""))
     print(f"Resposta: {r.resposta or '—'}")
     print("Fontes:   " + (", ".join(f"{f.id} {f.rotulo}" for f in r.fontes) or "—"))
+    if getattr(r, "fontes_exibidas", None):
+        print("Mostradas ao visitante: " + ", ".join(f"{f['rotulo']}" + (f" ({f['url']})" if f.get("url") else "") for f in r.fontes_exibidas))
     if r.fontes_desconhecidas:
         print(f"          ids citados que não existem: {', '.join(r.fontes_desconhecidas)}")
     print(f"Tokens:   {r.tokens_entrada} de entrada, {r.tokens_saida} de saída "
