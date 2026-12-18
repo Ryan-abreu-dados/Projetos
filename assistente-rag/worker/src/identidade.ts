@@ -21,9 +21,9 @@ export const tokenBemFormado = (token: string | null | undefined): boolean => !!
 
 /** Na Cloudflare, `cf-connecting-ip` é o IP real do visitante e não pode ser forjado por quem chama. */
 export function ipDoPedido(h: Headers): string {
-  const cf = h.get("cf-connecting-ip")?.trim();
-  if (cf) return cf;
-  return (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || "desconhecido";
+  // Sem fallback para X-Forwarded-For: quem chama controla esse cabeçalho e poderia trocar de "IP" a cada pedido para
+  // fugir dos limites. Sem o cabeçalho da Cloudflare (não acontece em produção), todos caem no mesmo balde.
+  return h.get("cf-connecting-ip")?.trim() || "desconhecido";
 }
 
 export function hoje(agora = new Date()): string {

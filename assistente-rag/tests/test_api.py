@@ -76,6 +76,7 @@ def test_saude_nao_toca_no_banco(ctx):
 # ---------------- validação de /identificar (regras da tabela do contrato) ----------------
 @pytest.mark.parametrize("campo,valor,motivo", [
     ("nome", "A", "tamanho"), ("nome", "x" * 81, "tamanho"), ("nome", "Ana\nSouza", "formato"),
+    ("nome", "<img src=x onerror=alert(1)>", "formato"), ("empresa", "A<b>", "formato"),
     ("empresa", "X", "tamanho"), ("cargo", "B" * 81, "tamanho"), ("empresa", 5, "tipo"),
     ("email", "sem-arroba", "formato"), ("email", "a@b", "formato"), ("email", "a" * 120 + "@x.com", "tamanho"),
     ("idioma", "fr", "formato"), ("nome", 123, "tipo"),
