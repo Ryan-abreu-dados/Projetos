@@ -11,3 +11,11 @@ O Ryan frequenta eventos de dados e tecnologia fora do trabalho, e mostra as fot
 
 ## Qual foi o TCC do Ryan?
 O TCC final do técnico em Desenvolvimento de Sistemas foi apresentado em 9 de dezembro de 2026, na ETEC Antônio Furlan, em Barueri. O projeto é o OG Karma SkateShop, um e-commerce de streetwear e skate feito em grupo. A parte do Ryan foi a modelagem das tabelas do banco de dados, com Supabase e PostgreSQL, que ele apresentou na banca.
+
+## Em quais eventos de dados e tecnologia o Ryan foi em 2026?
+Entre outubro e dezembro de 2026, o Ryan foi a vários eventos fora do trabalho:
+- Tripothon Brazil, da Tripo AI, em São Paulo, em 11 de outubro: hackathon de criação e modelagem 3D com IA, onde ele foi como visitante para ver as soluções dos competidores e o futuro da produção 3D.
+- PGDay São Paulo, em 17 de outubro, na Oracle: palestras sobre PostgreSQL e sobre a comunidade no início da carreira.
+- Meetup Santander "De Startup a banco global", em 29 de outubro, no Santander Radar: tecnologia, carreira e a escala do Santander Investimentos, com dicas de LinkedIn, um case prático de arquitetura e networking.
+- Data Analytics & AI Community Brazil #10, em 12 de dezembro, no Google: dados e IA juntos virando produto, a democratização do acesso aos dados e ideias para pipelines e automações.
+As fotos estão na página Eventos do site.
