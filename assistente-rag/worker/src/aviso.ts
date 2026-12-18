@@ -32,10 +32,10 @@ export async function enviar(env: Env, assunto: string, texto: string, f: typeof
 }
 
 /** Quem acabou de se identificar no chat. Só o próprio Ryan recebe. */
-export function avisarIdentificacao(env: Env, c: { nome: string; empresa: string; cargo: string; email: string; idioma: string }, novo: boolean, f?: typeof fetch) {
+export function avisarIdentificacao(env: Env, c: { nome: string; empresa: string | null; cargo: string | null; email: string; idioma: string }, novo: boolean, f?: typeof fetch) {
   const situacao = novo ? "Nova identificação" : "Identificação repetida";
-  const texto = `${situacao} no assistente do site.\n\nNome: ${c.nome}\nEmpresa: ${c.empresa}\nCargo: ${c.cargo}\nE-mail: ${c.email}\nIdioma: ${c.idioma}\n\nAs perguntas dessa pessoa ficam na visão v_conversas, no Supabase.`;
-  return enviar(env, `[Assistente] ${situacao}: ${c.nome} (${c.empresa})`, texto, f);
+  const texto = `${situacao} no assistente do site.\n\nNome: ${c.nome}\nInstituição: ${c.empresa ?? "—"}\nCargo: ${c.cargo ?? "—"}\nE-mail: ${c.email}\nIdioma: ${c.idioma}\n\nAs perguntas dessa pessoa ficam na visão v_conversas, no Supabase.`;
+  return enviar(env, `[Assistente] ${situacao}: ${c.nome}${c.empresa ? ` (${c.empresa})` : ""}`, texto, f);
 }
 
 /** D32: o uso do dia passou de `pct`% do teto global. Enviado uma vez por dia, no instante em que cruza. */

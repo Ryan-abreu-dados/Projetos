@@ -127,23 +127,43 @@ def _ip(request: Request) -> str:
 # Validação de /api/identificar (regras da tabela do contrato)
 # ---------------------------------------------------------------------------------------------------------------
 
+# Respostas que significam "não tenho instituição/cargo". Ficam vazias (null) no banco.
+_SEM_INSTITUICAO = re.compile(r"^(n[aã]o tenho|nenhuma?|none|n/?a|-+)$", re.IGNORECASE)
+
+
+def _texto_curto(v: str) -> str:
+    v = v.strip()
+    if _CONTROLE.search(v):
+        raise ValueError("formato")                     # quebra de linha ou caractere de controle
+    if not 2 <= len(v) <= 80:
+        raise ValueError("tamanho")
+    return v
+
+
 class Identificacao(BaseModel):
     model_config = ConfigDict(extra="ignore")
     nome: str
-    empresa: str
-    cargo: str
+    empresa: str | None = None   # "instituição" no formulário (empresa, escola, faculdade). Opcional (D6).
+    cargo: str | None = None     # opcional (D6)
     email: str
     idioma: str
 
-    @field_validator("nome", "empresa", "cargo")
+    @field_validator("nome")
     @classmethod
     def _texto(cls, v: str) -> str:
-        v = v.strip()
-        if _CONTROLE.search(v):
-            raise ValueError("formato")                 # quebra de linha ou caractere de controle
-        if not 2 <= len(v) <= 80:
-            raise ValueError("tamanho")
-        return v
+        return _texto_curto(v)
+
+    @field_validator("empresa", "cargo", mode="before")
+    @classmethod
+    def _opcional(cls, v):
+        """Vazio, só espaços ou "não tenho" viram None. Se veio texto, vale a mesma regra do nome."""
+        if v is None:
+            return None
+        if not isinstance(v, str):
+            raise ValueError("tipo")
+        if not v.strip() or _SEM_INSTITUICAO.match(v.strip()):
+            return None
+        return _texto_curto(v)
 
     @field_validator("email")
     @classmethod

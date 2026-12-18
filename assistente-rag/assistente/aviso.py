@@ -38,13 +38,13 @@ def _enviar(assunto: str, texto: str, cliente: httpx.Client | None = None) -> bo
         return False
 
 
-def avisar_identificacao(nome: str, empresa: str, cargo: str, email: str, idioma: str, novo: bool,
+def avisar_identificacao(nome: str, empresa: str | None, cargo: str | None, email: str, idioma: str, novo: bool,
                          cliente: httpx.Client | None = None) -> bool:
     """Quem acabou de se identificar no chat. Só o próprio Ryan recebe."""
     situacao = "Nova identificação" if novo else "Identificação repetida"
-    texto = (f"{situacao} no assistente do site.\n\nNome: {nome}\nEmpresa: {empresa}\nCargo: {cargo}\n"
+    texto = (f"{situacao} no assistente do site.\n\nNome: {nome}\nInstituição: {empresa or '—'}\nCargo: {cargo or '—'}\n"
              f"E-mail: {email}\nIdioma: {idioma}\n\nAs perguntas dessa pessoa ficam na visão v_conversas, no Supabase.")
-    return _enviar(f"[Assistente] {situacao}: {nome} ({empresa})", texto, cliente)
+    return _enviar(f"[Assistente] {situacao}: {nome}" + (f" ({empresa})" if empresa else ""), texto, cliente)
 
 
 def avisar_cota(usadas: int, teto: int, pct: int, cliente: httpx.Client | None = None) -> bool:

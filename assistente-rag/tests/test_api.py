@@ -76,7 +76,7 @@ def test_saude_nao_toca_no_banco(ctx):
 # ---------------- validação de /identificar (regras da tabela do contrato) ----------------
 @pytest.mark.parametrize("campo,valor,motivo", [
     ("nome", "A", "tamanho"), ("nome", "x" * 81, "tamanho"), ("nome", "Ana\nSouza", "formato"),
-    ("empresa", "", "tamanho"), ("cargo", "B" * 81, "tamanho"),
+    ("empresa", "X", "tamanho"), ("cargo", "B" * 81, "tamanho"), ("empresa", 5, "tipo"),
     ("email", "sem-arroba", "formato"), ("email", "a@b", "formato"), ("email", "a" * 120 + "@x.com", "tamanho"),
     ("idioma", "fr", "formato"), ("nome", 123, "tipo"),
 ])
@@ -86,8 +86,20 @@ def test_identificar_campo_invalido(campo, valor, motivo):
 
 
 def test_identificar_campo_ausente_e_obrigatorio():
-    dados = {k: v for k, v in IDENT_OK.items() if k != "empresa"}
-    assert validar_identificacao(dados)[1] == {"empresa": "obrigatorio"}
+    dados = {k: v for k, v in IDENT_OK.items() if k != "email"}
+    assert validar_identificacao(dados)[1] == {"email": "obrigatorio"}
+
+
+@pytest.mark.parametrize("valor", [None, "", "   ", "Não tenho", "nao tenho", "Nenhuma", "-"])
+def test_instituicao_e_cargo_sao_opcionais(valor):
+    contato, campos = validar_identificacao({**IDENT_OK, "empresa": valor, "cargo": valor})
+    assert not campos and contato.empresa is None and contato.cargo is None
+
+
+def test_instituicao_e_cargo_podem_faltar():
+    dados = {k: v for k, v in IDENT_OK.items() if k not in ("empresa", "cargo")}
+    contato, campos = validar_identificacao(dados)
+    assert not campos and contato.empresa is None and contato.cargo is None
 
 
 def test_email_vira_minusculas_e_espacos_sobram():

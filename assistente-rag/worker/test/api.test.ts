@@ -77,6 +77,23 @@ describe("/api/identificar", () => {
     expect(j.campos.email).toBe("formato");
     expect(j.campos.nome).toBe("tamanho");
   });
+  it("instituição e cargo são opcionais (ausentes, vazios ou 'não tenho' viram null)", async () => {
+    for (const extra of [{ empresa: undefined, cargo: undefined }, { empresa: "", cargo: "  " }, { empresa: "Não tenho", cargo: null }]) {
+      const { f, chamadas } = bancoFalso({ identificar: { ok: true, novo: true } });
+      const r = await tratar(pedido("/api/identificar", "POST", { ...valido, ...extra }), env, ctx(), { fetch: f });
+      expect(r.status).toBe(200);
+      expect(chamadas[0].corpo.p_empresa).toBeNull();
+      expect(chamadas[0].corpo.p_cargo).toBeNull();
+    }
+  });
+  it("instituição curta demais ou de tipo errado, e nome ausente, dão 422", async () => {
+    const { f } = bancoFalso({});
+    const a = await tratar(pedido("/api/identificar", "POST", { ...valido, empresa: "X", cargo: 5 }), env, ctx(), { fetch: f });
+    expect((await a.json() as any).campos).toEqual({ empresa: "tamanho", cargo: "tipo" });
+    const { nome: _n, ...semNome } = valido;
+    const b = await tratar(pedido("/api/identificar", "POST", semNome), env, ctx(), { fetch: f });
+    expect((await b.json() as any).campos).toEqual({ nome: "obrigatorio" });
+  });
   it("campo-isca: responde como sucesso e não grava nada", async () => {
     const { f, chamadas } = bancoFalso({ identificar: { ok: true } });
     const r = await tratar(pedido("/api/identificar", "POST", { ...valido, site: "http://spam" }), env, ctx(), { fetch: f });
