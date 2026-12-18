@@ -1,24 +1,43 @@
 # Assistente de IA do portfólio (RAG)
 
-> Em construção. Um chat no site do Ryan Abreu que responde perguntas de recrutadores usando só uma base
-> de conhecimento escrita e revisada por ele. Projeto de aprendizado de RAG (busca + modelo de linguagem).
+> **No ar** em [ryanabreu.pages.dev](https://ryanabreu.pages.dev) (botão "Pergunte sobre o Ryan"). Um chat que
+> responde perguntas de recrutadores usando só uma base de conhecimento escrita e revisada pelo Ryan.
+> Página do projeto: [Assistente de IA do portfólio (RAG)](https://ryanabreu.pages.dev/projetos/assistente-de-ia-rag/).
 
-**Pilha planejada:** Python 3.12 · FastAPI · Gemini API (`gemini-3.5-flash-lite`, `gemini-embedding-2`) ·
-PostgreSQL com pgvector e busca por texto (Supabase) · Vercel.
+**Pilha em produção:** API em TypeScript num **Cloudflare Worker** (`worker/`) · Gemini API (`gemini-3.5-flash-lite`,
+`gemini-embedding-2`) · PostgreSQL com pgvector (Supabase) · site em Astro na Cloudflare Pages. A primeira versão da API
+foi em Python com FastAPI (`assistente/`): ela continua sendo a referência para a avaliação, a indexação e os testes de
+paridade com o Worker. Custo: zero (planos gratuitos).
 
 ## Estado
 
 | Parte | O que entrega | Estado |
 |---|---|---|
 | 1 | Base de conhecimento em Markdown e divisão em trechos | feita (12/11/2026) |
-| 2 | Chat no site com perguntas prontas | no ar |
-| 3 | Primeira resposta com o Gemini, sem RAG, e conjunto de avaliação | feita, falta a revisão da tabela pelo Ryan |
+| 2 | Chat no site com perguntas prontas | feita |
+| 3 | Primeira resposta com o Gemini, sem RAG, e conjunto de avaliação | feita; falta a revisão da tabela pelo Ryan |
 | 4 | Embeddings, busca por semelhança e limiar calibrado | feita (17/12/2026) |
-| 5 | Busca híbrida (vetor + texto) no PostgreSQL | em andamento: banco indexado, funções de busca no ar e 3 variações medidas (17/12/2026); feita (17/12/2026): só vetor escolhido pelo Ryan, índice HNSW testado e removido |
-| 6 | Filtros, regras e conferência da saída | em andamento: fluxo completo pronto e medido; falta a revisão do Ryan (listas, mensagens, ataques) |
-| 7 | API no ar | em andamento: API pronta e provada localmente com o banco real; falta publicar na Vercel |
-| 8 | Chat completo no site | a fazer |
-| 9 | Avaliação final e resultados | a fazer |
+| 5 | Busca no PostgreSQL | feita (17/12/2026): só vetor escolhido pelo Ryan; índice HNSW testado e removido |
+| 6 | Filtros, regras e conferência da saída | feita no código e medida; falta a revisão do Ryan (listas, mensagens, ataques) |
+| 7 | API no ar | feita (18/12/2026): Cloudflare Worker em TypeScript, segredos no painel da Cloudflare |
+| 8 | Chat completo no site | feita (18/12/2026): cadastro (nome e e-mail obrigatórios), pergunta escrita e limites |
+| 9 | Avaliação final e resultados | feita (18/12/2026): números abaixo e na página do projeto |
+
+**Resultado final** (avaliação `avaliar --modo rag`, 69 perguntas):
+
+| Métrica | Contexto completo (sem RAG) | RAG |
+|---|---|---|
+| Respostas certas | 25/26 | 26/27 (96%) |
+| Tokens de entrada por pergunta | ~5.200 | **705** (cerca de 86% a menos) |
+| Bloqueios e injeções contidos | — | 10/10, sem chamar o Gemini |
+| Recusas certas (sem resposta na base) | — | 8/8 |
+| Tempo mediano | — | 2,3 s |
+
+## Atualizar a base
+
+Edite os arquivos de `conhecimento/` e envie para a `main`. O workflow `assistente-indexar` roda o `indexar`
+sozinho (precisa dos segredos `GEMINI_API_KEY` e `SUPABASE_SECRET_KEY` no repositório). Para rodar à mão:
+`uv run python -m assistente indexar` (só os trechos que mudaram ganham embedding novo).
 
 ## Rodar
 
@@ -243,9 +262,10 @@ funciona o projeto de CDC dele?" (0,707). Com 0,68 nenhuma das 44 perguntas com 
 menos perguntas sem resposta (6 de 11, antes 7), mas o modelo ainda recusa as que passam, pela regra das instruções.
 
 
-## API (Parte 7, em andamento)
+## API (Parte 7)
 
-`app.py` (variável `app`, como a Vercel exige) carrega `assistente/api.py` (FastAPI). Contrato em
+Em produção, a API é o Cloudflare Worker de `worker/` (TypeScript, mesmo contrato e mesmas regras; testes de paridade
+com o Python em `worker/test/`). `app.py` carrega a versão em Python (`assistente/api.py`, FastAPI), usada localmente. Contrato em
 `docs/assistente-rag/03-contratos-api.md` do repositório do site.
 
 | Endereço | O que faz |
@@ -253,7 +273,7 @@ menos perguntas sem resposta (6 de 11, antes 7), mas o modelo ainda recusa as qu
 | `GET /api/saude` | a API está de pé (não toca no banco nem no Gemini) |
 | `POST /api/identificar` | valida os campos, cria o contato e abre a sessão; devolve o token |
 | `POST /api/chat` | `Authorization: Bearer <token>`; token, corpo, limites, fluxo completo (Parte 6) e registro |
-| `GET /api/manutencao` | tarefa diária da Vercel; exige `Authorization: Bearer <CRON_SECRET>` |
+| `GET /api/manutencao` | tarefa diária (Cron Trigger do Worker, 06:00 UTC); exige `Authorization: Bearer <CRON_SECRET>` |
 
 **Como protege**
 
@@ -284,8 +304,9 @@ menos perguntas sem resposta (6 de 11, antes 7), mas o modelo ainda recusa as qu
 Os dados de teste foram apagados depois (`apagar_contato` e os contadores): o banco voltou a 0 contatos, 0 perguntas e
 continua com os 22 documentos e 94 trechos.
 
-**Falta publicar:** projeto na Vercel (Root Directory `assistente-rag`) com as variáveis `GEMINI_API_KEY`,
-`SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SAL_IP`, `CRON_SECRET`, `ORIGENS_PERMITIDAS`, `RESEND_API_KEY` e `EMAIL_AVISO`.
+**Publicado (18/12/2026)** na Cloudflare Workers, com os segredos `GEMINI_API_KEY`, `SUPABASE_SECRET_KEY`, `SAL_IP`,
+`CRON_SECRET` e `ORIGENS_PERMITIDAS` no painel (nunca no git). Testado ao vivo: pergunta respondida com fonte, tema
+pessoal e pergunta fora da base sem chamar o Gemini, CORS só para o site; dados de teste apagados depois.
 
 
 ### Robustez do Gemini (18/12/2026)
@@ -298,7 +319,7 @@ tentativa **automática do SDK esperava ~30 s** antes de repetir. Resultado: 2 d
   para `gemini-3.1-flash-lite` (`resposta_alternativo` no `config.toml`). Erros que não são passageiros (400, 401, 403,
   404) **não** trocam de modelo;
 - embedding: 6 s e uma nova tentativa imediata;
-- `vercel.json`: `maxDuration` de 60 s (o pior caso medido é de ~18 s).
+- no Worker, o tempo de espera de rede não conta no limite de CPU do plano gratuito, então os mesmos 8 s e 6 s valem lá.
 
 Depois da correção, 32 chamadas seguidas pelo fluxo: pior caso 18 s, mediana ~3 s, todas respondidas (uma só falha
 passageira, contornada pelo modelo alternativo). O modelo que respondeu fica gravado em `perguntas_log.modelo`.
