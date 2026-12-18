@@ -1,0 +1,46 @@
+# Reindexa a base do assistente quando um texto de conhecimento muda na main.
+# Só os trechos alterados ganham embedding novo (o comando compara com o banco).
+# Segredos (Settings → Secrets and variables → Actions): GEMINI_API_KEY e SUPABASE_SECRET_KEY.
+name: assistente-indexar
+
+on:
+  push:
+    branches: [main]
+    paths: ["assistente-rag/conhecimento/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: assistente-indexar
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: assistente-rag
+
+jobs:
+  indexar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: uv sync --no-dev
+
+      - name: O que vai mudar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: uv run --no-dev python -m assistente indexar --conferir
+
+      - name: Indexar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: uv run --no-dev python -m assistente indexar
