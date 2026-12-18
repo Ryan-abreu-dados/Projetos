@@ -107,12 +107,17 @@ const iso = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, "Z");
 // ---------------------------------------------------------------------------------------------------------------
 // Validação de /api/identificar (regras da tabela do contrato)
 // ---------------------------------------------------------------------------------------------------------------
-export interface Contato { nome: string; empresa: string; cargo: string; email: string; idioma: string }
+// `empresa` é a "instituição" do formulário (empresa, escola, faculdade). Ela e o cargo são opcionais (D6).
+export interface Contato { nome: string; empresa: string | null; cargo: string | null; email: string; idioma: string }
+
+/** Respostas que significam "não tenho instituição/cargo". Ficam vazias (null) no banco. */
+const SEM_INSTITUICAO = /^(n[aã]o tenho|nenhuma?|none|n\/?a|-+)$/i;
+const textoCurto = (v: string) => { const s = v.trim(); return CONTROLE.test(s) ? "formato" : s.length < 2 || s.length > 80 ? "tamanho" : null; };
 
 /** Devolve {contato, campos}. `campos` = {"campo": "motivo"} com motivos: obrigatorio, tipo, tamanho, formato. */
 export function validarIdentificacao(d: Record<string, unknown>): { contato: Contato | null; campos: Record<string, string> } {
   const campos: Record<string, string> = {};
-  const lido: Record<string, string> = {};
+  const lido: Record<string, string | null> = {};
   const texto = (campo: string, fn: (v: string) => string | null) => {
     const v = d[campo];
     if (v === undefined) { campos[campo] = "obrigatorio"; return; }
@@ -120,8 +125,13 @@ export function validarIdentificacao(d: Record<string, unknown>): { contato: Con
     const erro = fn(v);
     if (erro) campos[campo] = erro; else lido[campo] = campo === "email" ? v.trim().toLowerCase() : v.trim();
   };
-  for (const campo of ["nome", "empresa", "cargo"]) {
-    texto(campo, (v) => { const s = v.trim(); return CONTROLE.test(s) ? "formato" : s.length < 2 || s.length > 80 ? "tamanho" : null; });
+  texto("nome", textoCurto);
+  for (const campo of ["empresa", "cargo"]) { // opcionais: ausente, null, vazio ou "não tenho" viram null
+    const v = d[campo];
+    if (v === undefined || v === null) { lido[campo] = null; continue; }
+    if (typeof v !== "string") { campos[campo] = "tipo"; continue; }
+    if (!v.trim() || SEM_INSTITUICAO.test(v.trim())) { lido[campo] = null; continue; }
+    texto(campo, textoCurto);
   }
   texto("email", (v) => { const s = v.trim().toLowerCase(); return s.length > 120 ? "tamanho" : !EMAIL.test(s) || CONTROLE.test(s) ? "formato" : null; });
   texto("idioma", (v) => (v === "pt" || v === "en" ? null : "formato"));
