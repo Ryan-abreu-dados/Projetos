@@ -27,3 +27,6 @@ O Vozes do Tempo foi a apresentação final do Jovem Aprendiz do Ryan no Senac S
 
 ## Quando foi o n8n Meetup e o que o Ryan viu lá?
 O Ryan foi ao n8n Meetup São Paulo, "Café, Pizza & Workflows", no início de dezembro de 2026. O evento falou de automação visual com n8n, integrações, programação assistida, bancos de dados, a parceria com a SAP e cases reais. O n8n é uma das ferramentas que o Ryan usa no trabalho.
+
+## Que evento foi o TechMind Experience?
+O TechMind Experience 2026 foi um evento no Mackenzie, em São Paulo, em 14 de novembro de 2026, que o Ryan frequentou. Falou de dados e IA em vendas, marketing, produto e RH, com governança, privacidade, cibersegurança, automação e engenharia.
