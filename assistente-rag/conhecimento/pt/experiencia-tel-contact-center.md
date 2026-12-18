@@ -3,7 +3,7 @@ fonte: site
 titulo: Jovem aprendiz na Tel Contact Center
 rotulo_fonte: Experiência · Tel Contact Center
 url: /experiencia/
-atualizado: 2026-11-10
+atualizado: 2026-12-15
 ---
 
 ## O que o Ryan fez na Tel Contact Center?

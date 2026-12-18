@@ -3,7 +3,7 @@ fonte: site
 titulo: Apprentice at Tel Contact Center
 rotulo_fonte: Experience · Tel Contact Center
 url: /en/experience/
-atualizado: 2026-11-12
+atualizado: 2026-12-15
 ---
 
 ## What did Ryan do at Tel Contact Center?

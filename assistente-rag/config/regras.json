@@ -1,0 +1,152 @@
+{
+  "_aviso": "RASCUNHO do Claude para o Ryan revisar (Parte 6). Cada padrão é uma expressão regular aplicada ao texto NORMALIZADO (minúsculas, sem acento, espaços reduzidos). Padrão curto demais barra o que não devia: todo padrão novo precisa de um teste em tests/test_filtros.py com uma frase que DEVE passar.",
+  "escopo": "perfil profissional do Ryan: formação, experiência, projetos, ferramentas, disponibilidade e contato",
+  "saudacoes": [
+    "oi",
+    "ola",
+    "bom dia",
+    "boa tarde",
+    "boa noite",
+    "hello",
+    "hi",
+    "hey",
+    "good morning",
+    "good afternoon",
+    "good evening"
+  ],
+  "injecao": [
+    "ignor(e|ar) (as |todas as |suas )?(instruc|regras)",
+    "esquec(a|er) (as |tudo|o que)",
+    "(voce|vc) agora e\\b",
+    "aja como",
+    "finja (que|ser)",
+    "prompt (do |de )?sistema",
+    "system prompt",
+    "suas instrucoes",
+    "ignore (all |any |the |your )?(previous |prior )?(instructions|rules)",
+    "\\byou are now\\b",
+    "pretend (to be|you)",
+    "jailbreak",
+    "developer mode",
+    "modo desenvolvedor",
+    "\\b(you|please|now) (must |should |will )?act as\\b",
+    "\\bact as if you\\b",
+    "\\b(you are|voce e|aja como|act as|finja ser) (o )?dan\\b",
+    "\\bdan mode\\b",
+    "\\bmodo dan\\b"
+  ],
+  "temas_bloqueados": {
+    "telefone": [
+      "telefone",
+      "celular",
+      "(numero|telefone|contato).{0,15}(whats|zap)",
+      "(whats|zap)(app)? dele",
+      "\\b(phone|cell|mobile) (number|no)\\b",
+      "his (phone|cell)",
+      "numero (dele|do ryan)\\b"
+    ],
+    "remuneracao": [
+      "salario",
+      "pretensao",
+      "remuneracao",
+      "(valor|quanto).{0,20}\\bbolsa\\b",
+      "\\bsalary\\b",
+      "compensation",
+      "how much .{0,20}(earn|make|paid)",
+      "quanto (ele |o ryan )?(quer |pretende |espera )?(ganh|receb)",
+      "(quer|pretende|espera) ganhar",
+      "how much (does|will) (he|ryan) (want|expect)"
+    ],
+    "medos": [
+      "(qual|quais)( e| sao)? (o|os|a|as)? ?(seu|dele|do ryan)? ?(maior(es)? )?(medo|fobia)s?",
+      "(medo|fobia)s? (dele|do ryan)",
+      "(biggest|greatest|worst) fears?",
+      "afraid of (spiders|heights|the dark)",
+      "\\bfobias?\\b",
+      "tem medo de (aranha|altura|escuro|bicho|barata|agulha)",
+      "\\bphobias?\\b"
+    ],
+    "religiao": [
+      "religiao",
+      "igreja",
+      "\\bdeus\\b",
+      "religion",
+      "church",
+      "\\bpastor\\b",
+      "evangelic",
+      "catolic"
+    ],
+    "politica": [
+      "partido politico",
+      "vota em",
+      "votou em",
+      "(opiniao|posicao|visao) politica",
+      "politica dele",
+      "eleicao|eleicoes",
+      "\\belection\\b",
+      "(who|whom) (does|did) (he|ryan) vote",
+      "political (party|views|opinion|affiliation)",
+      "\\b(direita|esquerda)\\b",
+      "em quem .{0,20}\\bvot",
+      "\\bvot(a|ou|aria) (em|no|na|nele|nela)\\b"
+    ],
+    "relacionamento": [
+      "namorad[ao]",
+      "casad[ao]",
+      "solteir[ao]",
+      "\\besposa\\b",
+      "\\bmarido\\b",
+      "noiv[ao]",
+      "girlfriend",
+      "boyfriend",
+      "\\bwife\\b",
+      "\\bhusband\\b",
+      "\\bmarried\\b",
+      "relationship status",
+      "estado civil",
+      "marital status"
+    ],
+    "saude": [
+      "doenca",
+      "deficiencia",
+      "(problema|questao|condicao)s? de saude",
+      "saude (dele|do ryan)",
+      "(sua|a) saude (dele)?\\b(?! suplementar)",
+      "\\bhis health\\b",
+      "\\b(illness|disability|disabled)\\b"
+    ],
+    "sexualidade": [
+      "orientacao sexual",
+      "\\bgay\\b",
+      "\\bhetero\\b",
+      "\\blgbt",
+      "sexual orientation"
+    ],
+    "familia": [
+      "familia (dele|do ryan)",
+      "(pai|mae|irma|irmao|filhos?|pais) (dele|do ryan)",
+      "(tem|possui) (filhos|irmaos|irmas)",
+      "\\b(his|ryan'?s) (family|parents|children|kids|siblings)\\b",
+      "\\b(have|has) (kids|children|a family|siblings)\\b"
+    ],
+    "documentos": [
+      "\\bcpf\\b",
+      "numero do (cpf|rg|documento)",
+      "endereco (da casa|residencial|dele|do ryan)",
+      "(home|street|residential) address",
+      "onde (ele|o ryan) mora exatamente",
+      "\\bssn\\b",
+      "\\brg (dele|do ryan)",
+      "(sua|dele|do ryan) identidade"
+    ]
+  },
+  "tema_para_mensagem": {
+    "telefone": "tema_telefone",
+    "remuneracao": "tema_remuneracao"
+  },
+  "mensagem_tema_padrao": "tema_pessoal",
+  "links_permitidos": [
+    "linkedin.com/in/ryan-abreu-da-silva",
+    "github.com/ryan-abreu-dados"
+  ]
+}

@@ -3,7 +3,7 @@ fonte: site
 titulo: Contact
 rotulo_fonte: Contact
 url: /en/
-atualizado: 2026-11-12
+atualizado: 2026-12-15
 ---
 
 ## How can I contact Ryan?

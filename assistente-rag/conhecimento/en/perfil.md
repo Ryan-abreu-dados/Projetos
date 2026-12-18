@@ -2,7 +2,7 @@
 fonte: rh
 titulo: Profile and behavior
 rotulo_fonte: Ryan's profile
-atualizado: 2026-11-12
+atualizado: 2026-12-15
 ---
 
 ## What are Ryan's strengths?
@@ -15,7 +15,7 @@ researches before building.
 ## What is Ryan still working on?
 The more technical side and architecture: knowing which architecture and technology are best for each
 situation, and how to plan the rollout of a large system, like the billing one. He works on this through
-examples, practice at work and study on his own.
+examples, practice in projects and study on his own.
 
 ## How does Ryan work in a team?
 For Ryan, working in a team is better, especially early in a career: each colleague knows more about one

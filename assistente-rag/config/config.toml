@@ -1,0 +1,48 @@
+# Configuração do assistente. Muda sem mexer em código.
+# Especificação: docs/assistente-rag/06-regras-e-prompt.md (repositório do site).
+
+versao_regras = "1"
+
+[modelos]
+resposta = "gemini-3.5-flash-lite"
+embedding = "gemini-embedding-2"
+dimensoes = 768
+raciocinio = "minimal"          # thinking_level
+max_tokens_saida = 250
+tempo_max_s = 20                # tempo máximo de cada chamada ao Gemini
+
+[busca]
+metodo = "vetor"                  # decidido na Parte 5 (D21): só vetor. "hibrido" existe no banco, sem uso
+trechos = 5
+candidatos = 20
+rrf_k = 60
+limiar_similaridade = 0.68      # Parte 6: baixado de 0,71 (README). Nenhuma das 44 perguntas com resposta é recusada
+
+[limites]
+pergunta_max = 500
+contato_dia = 10
+ip_minuto = 5
+ip_dia = 30
+global_dia = 300
+identificacao_ip_dia = 5
+identificacao_global_dia = 100
+token_dias = 7
+resposta_max = 600
+aviso_global_pct = 80         # e-mail ao Ryan quando o uso do dia passa disto do teto global (D32)
+
+[aviso]
+versoes_aceitas = ["2026-11-v1"]
+
+[contato]                       # já é público no site (src/config.ts)
+email = "ryanabreu131065@gmail.com"
+linkedin = "https://www.linkedin.com/in/ryan-abreu-da-silva"
+github = "https://github.com/ryan-abreu-dados"
+
+[banco]
+url = "https://ianiyjxjxfafsofvuuto.supabase.co"   # projeto na organização Ryan; não é segredo. A variável SUPABASE_URL tem prioridade
+tempo_max_s = 5                 # tempo máximo de cada chamada ao banco
+tempo_indexar_s = 30            # na indexação, cada documento leva vetores: mais tempo
+
+[avaliacao]
+pausa_s = 4                     # pausa entre perguntas, para não estourar a cota gratuita
+pausa_embedding_s = 1           # pausa entre pedidos de embedding

@@ -3,7 +3,7 @@ fonte: site
 titulo: Desenvolvedor freelancer
 rotulo_fonte: Experiência · Freelance
 url: /experiencia/
-atualizado: 2026-11-10
+atualizado: 2026-12-15
 ---
 
 ## O Ryan trabalha como freelancer?

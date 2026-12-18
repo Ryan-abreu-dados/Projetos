@@ -3,12 +3,11 @@ fonte: site
 titulo: Estágio na Almeida e Matos
 rotulo_fonte: Experiência · Almeida e Matos
 url: /experiencia/
-atualizado: 2026-11-10
+atualizado: 2026-12-15
 ---
 
 ## Onde o Ryan trabalha hoje?
-Desde maio de 2026, o Ryan é estagiário com foco em dados na Almeida e Matos Sociedade de Advogados, em
-Alphaville (Barueri/SP). Ele trabalha com engenharia de dados em produção, com PostgreSQL e Supabase.
+No momento, o Ryan não está empregado: o estágio dele terminou em novembro de 2026 e ele está enviando currículos. De maio a novembro de 2026, foi estagiário com foco em dados na Almeida e Matos Sociedade de Advogados, em Alphaville (Barueri/SP), onde trabalhou com engenharia de dados em produção, com PostgreSQL e Supabase.
 
 ## Replicação incremental (CDC)
 O Ryan desenvolveu a primeira versão da replicação incremental entre o banco transacional e o banco
@@ -18,7 +17,7 @@ tabelas, com recuperação de falhas e reconciliação de divergências.
 ## Cargas incrementais e consultas mais rápidas
 O Ryan trocou um refresh completo, que estourava o tempo limite, por cargas incrementais idempotentes
 (watermark, upsert e deduplicação), e fez um SCD tipo 2 incremental no passo mais pesado do orquestrador.
-Ele também otimiza consultas e painéis com EXPLAIN ANALYZE, índices covering e manutenção de autovacuum.
+Ele também otimizou consultas e painéis com EXPLAIN ANALYZE, índices covering e manutenção de autovacuum.
 
 ## Qualidade, monitoramento e segurança dos dados
 O Ryan criou checagens automáticas de qualidade que reprovam de verdade e alertam por e-mail (com n8n), e
@@ -28,7 +27,7 @@ controle de acesso por setor no banco (RLS) e autorização, pensando na LGPD.
 ## Integrações e telas
 O Ryan fez a sincronização semanal de milhares de arquivos e conversas para o Google Drive (com
 paginação, nova tentativa e deduplicação), a identificação de clientes pela API do WhatsApp (Meta) e um
-executor de fluxos no n8n. Também desenvolve telas em React e TypeScript, ligadas a funções em PL/pgSQL e
+executor de fluxos no n8n. Também desenvolveu telas em React e TypeScript, ligadas a funções em PL/pgSQL e
 Edge Functions do Supabase.
 
 ## Qual foi o maior desafio que o Ryan já resolveu no trabalho?
@@ -41,16 +40,11 @@ pelo WhatsApp, feitos com n8n, para avisar se a replicação parar. O que ele ap
 e pesquisar antes de construir.
 
 ## O Ryan já liderou algum projeto ou pessoa?
-Sim, um projeto: o Ryan está liderando um sistema de cobranças, ainda em andamento. É a primeira vez que
-ele lidera um projeto; ele diz que está aprendendo bastante e quer fazer melhor nos próximos. Ele ainda
+Sim, um projeto: durante o estágio, o Ryan liderou o desenvolvimento de um sistema de cobranças. O sistema foi colocado em produção e está recuperando valores de parcelas em atraso. Foi a primeira vez que ele liderou um projeto; ele diz que aprendeu bastante e quer fazer melhor nos próximos. Ele ainda
 não liderou pessoas.
 
-## Sistema de cobranças (em andamento)
-O desafio atual do Ryan é um sistema de cobranças integrado por API ao sistema financeiro da empresa. A
-parte difícil é a regra de negócio: fazer algo que funcione de verdade para o time financeiro. O sistema
-envia lembretes automáticos no dia de cada parcela, recebe o comprovante enviado pelo cliente e o coloca
-numa tela para o financeiro conferir e dar baixa. Ele se encaixa num fluxo de tarefas que já existia na
-empresa.
+## Sistema de cobranças
+O último desafio do Ryan no estágio foi um sistema de cobranças integrado por API ao sistema financeiro da empresa. A parte difícil é a regra de negócio: fazer algo que funcione de verdade para o time financeiro. O sistema envia lembretes automáticos no dia de cada parcela, recebe o comprovante enviado pelo cliente e o coloca numa tela para o financeiro conferir e dar baixa, dentro de um fluxo de tarefas que já existia na empresa. Ele ficou em produção e está recuperando valores de parcelas em atraso.
 
 ## O Ryan já trabalhou com pessoas de outras áreas?
 Sim, e é uma parte do trabalho de que ele gosta. Para o Ryan, quem conhece o fluxo de trabalho são as

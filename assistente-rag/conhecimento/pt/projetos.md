@@ -3,14 +3,14 @@ fonte: site
 titulo: Projetos do Ryan
 rotulo_fonte: Projetos
 url: /projetos/
-atualizado: 2026-11-10
+atualizado: 2026-12-15
 ---
 
 ## Quais projetos o Ryan já fez?
 O projeto público do Ryan é a replicação incremental com CDC no PostgreSQL, que está no GitHub. Ele
 também criou o organizador de arquivos em Python na Tel Contact Center, o próprio site de portfólio e
 este assistente de IA (RAG), que ainda está em construção. No trabalho, sem números internos, ele fez a
-replicação CDC entre os bancos da empresa, lidera o sistema de cobranças (em andamento) e montou uma
+replicação CDC entre os bancos da empresa, liderou o sistema de cobranças, que está em produção e montou uma
 visão de contatos desqualificados para o time comercial.
 
 ## Replicação incremental com CDC no PostgreSQL (projeto público)
@@ -36,3 +36,6 @@ O projeto tem 11 testes cobrindo as falhas e roda com Docker e GitHub Actions.
 WAL retido é o custo de um destino parado e, sem limite, enche o disco da origem. No destino, chave
 estrangeira não protege nada que venha da replicação. E replicação "verde" não quer dizer dado certo:
 conferir o conteúdo é outro trabalho.
+
+## Assistente de IA do site (projeto RAG, em construção)
+O Ryan está construindo um chat para o próprio site que responde perguntas de recrutadores usando só uma base de conhecimento escrita e revisada por ele. É um projeto de aprendizado de RAG: o sistema busca os trechos certos da base e entrega só eles ao modelo de linguagem, que responde com base neles. A pilha planejada é Python, FastAPI, Gemini API, PostgreSQL com pgvector (Supabase) e Vercel. Já estão prontos a base de conhecimento e uma primeira versão com avaliação por perguntas de teste; a busca, o banco, a API e o chat completo ainda estão em construção. O código fica no GitHub, no repositório Projetos.

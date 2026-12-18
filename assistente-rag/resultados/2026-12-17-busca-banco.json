@@ -1,0 +1,23 @@
+{
+  "modo": "busca-banco",
+  "data": "2026-12-17",
+  "perguntas": 44,
+  "variacoes": {
+    "só vetor": {
+      "acerto_1": 100.0,
+      "acerto_3": 100.0,
+      "acerto_5": 100.0
+    },
+    "híbrida com \"E\"": {
+      "acerto_1": 90.9,
+      "acerto_3": 97.7,
+      "acerto_5": 97.7
+    },
+    "híbrida com \"OU\"": {
+      "acerto_1": 90.9,
+      "acerto_3": 95.5,
+      "acerto_5": 97.7
+    }
+  },
+  "so_vetor_diferente_do_local": []
+}

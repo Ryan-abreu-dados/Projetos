@@ -3,14 +3,14 @@ fonte: site
 titulo: Ryan's projects
 rotulo_fonte: Projects
 url: /en/projects/
-atualizado: 2026-11-12
+atualizado: 2026-12-15
 ---
 
 ## What projects has Ryan built?
 Ryan's public project is incremental replication with CDC in PostgreSQL, available on GitHub. He also
 built the Python file organizer at Tel Contact Center, his own portfolio site and this AI assistant
 (RAG), still in progress. At work, without internal numbers, he built the CDC replication between the
-company's databases, leads the billing system (in progress) and built a view of disqualified leads for
+company's databases, led the billing system, which is in production and built a view of disqualified leads for
 the sales team.
 
 ## Incremental replication with CDC in PostgreSQL (public project)
@@ -38,3 +38,6 @@ GitHub Actions.
 Retained WAL is the cost of a stopped target and, with no limit, it fills the source's disk. At the
 target, foreign keys protect nothing that comes from replication. And "green" replication does not mean
 correct data: checking the content is a separate job.
+
+## AI assistant for the site (RAG project, in progress)
+Ryan is building a chat for his own site that answers recruiters' questions using only a knowledge base written and reviewed by him. It is a RAG learning project: the system finds the right pieces of the base and hands only those to the language model, which answers based on them. The planned stack is Python, FastAPI, the Gemini API, PostgreSQL with pgvector (Supabase) and Vercel. The knowledge base and a first version with an evaluation made of test questions are ready; the search, the database, the API and the full chat are still in progress. The code is on GitHub, in the Projetos repository.
