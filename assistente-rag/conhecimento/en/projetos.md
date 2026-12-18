@@ -3,14 +3,14 @@ fonte: site
 titulo: Ryan's projects
 rotulo_fonte: Projects
 url: /en/projects/
-atualizado: 2026-12-15
+atualizado: 2026-12-18
 ---
 
 ## What projects has Ryan built?
 Ryan's public project is incremental replication with CDC in PostgreSQL, available on GitHub. He also
 built the Python file organizer at Tel Contact Center, his own portfolio site and this AI assistant
-(RAG), still in progress. At work, without internal numbers, he built the CDC replication between the
-company's databases, led the billing system, which is in production and built a view of disqualified leads for
+(RAG), which is now live. At work, without internal numbers, he built the CDC replication between the
+company's databases, built the automated billing pipeline with his manager, which is in production, and built a view of disqualified leads for
 the sales team.
 
 ## Incremental replication with CDC in PostgreSQL (public project)
@@ -39,5 +39,8 @@ Retained WAL is the cost of a stopped target and, with no limit, it fills the so
 target, foreign keys protect nothing that comes from replication. And "green" replication does not mean
 correct data: checking the content is a separate job.
 
-## AI assistant for the site (RAG project, in progress)
-Ryan is building a chat for his own site that answers recruiters' questions using only a knowledge base written and reviewed by him. It is a RAG learning project: the system finds the right pieces of the base and hands only those to the language model, which answers based on them. The planned stack is Python, FastAPI, the Gemini API, PostgreSQL with pgvector (Supabase) and Vercel. The knowledge base and a first version with an evaluation made of test questions are ready; the search, the database, the API and the full chat are still in progress. The code is on GitHub, in the Projetos repository.
+## AI assistant for the site (RAG project, live)
+Ryan built a chat for his own site that answers recruiters' questions using only a knowledge base written and reviewed by him. It is a RAG project: the system finds the right pieces of the base and hands only those to the language model, which answers based on them. The stack is TypeScript on a Cloudflare Worker (the first version was Python with FastAPI), the Gemini API, PostgreSQL with pgvector (Supabase) and the Astro site on Cloudflare. It has usage limits, answer checks and an evaluation made of test questions. The code is on GitHub, in the Projetos repository.
+
+## Automated billing pipeline (internship project)
+The law firm handles cases such as sickness and accident benefits; when clients win, they pay the firm's fees, but some clients paid late. Together with his manager, Ryan built a system that integrates the Conta Azul API (the financial system) with the firm's database to know who owes and since when. The system sends a WhatsApp reminder on the due date and after that only to overdue clients, with a daily sending limit. If the client replies, the conversation goes to the person in charge of billing; if they send a receipt, it is saved so the finance team can settle it in Conta Azul. There is a dashboard for the manager (how much was recovered and how much is still open), a screen to edit the message and choose who receives it, and a screen for the billing team to see who gets a message that day. The system went into production, recovering overdue payments and reducing delinquency. The numbers and the clients are internal to the company and are not disclosed. The project page is on the site, under Projects.

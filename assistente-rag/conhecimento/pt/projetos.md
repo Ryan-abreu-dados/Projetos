@@ -3,14 +3,14 @@ fonte: site
 titulo: Projetos do Ryan
 rotulo_fonte: Projetos
 url: /projetos/
-atualizado: 2026-12-15
+atualizado: 2026-12-18
 ---
 
 ## Quais projetos o Ryan já fez?
 O projeto público do Ryan é a replicação incremental com CDC no PostgreSQL, que está no GitHub. Ele
 também criou o organizador de arquivos em Python na Tel Contact Center, o próprio site de portfólio e
-este assistente de IA (RAG), que ainda está em construção. No trabalho, sem números internos, ele fez a
-replicação CDC entre os bancos da empresa, liderou o sistema de cobranças, que está em produção e montou uma
+este assistente de IA (RAG), que já está no ar. No trabalho, sem números internos, ele fez a
+replicação CDC entre os bancos da empresa, criou com o gestor o pipeline de cobrança automatizada, que está em produção, e montou uma
 visão de contatos desqualificados para o time comercial.
 
 ## Replicação incremental com CDC no PostgreSQL (projeto público)
@@ -37,5 +37,8 @@ WAL retido é o custo de um destino parado e, sem limite, enche o disco da orige
 estrangeira não protege nada que venha da replicação. E replicação "verde" não quer dizer dado certo:
 conferir o conteúdo é outro trabalho.
 
-## Assistente de IA do site (projeto RAG, em construção)
-O Ryan está construindo um chat para o próprio site que responde perguntas de recrutadores usando só uma base de conhecimento escrita e revisada por ele. É um projeto de aprendizado de RAG: o sistema busca os trechos certos da base e entrega só eles ao modelo de linguagem, que responde com base neles. A pilha planejada é Python, FastAPI, Gemini API, PostgreSQL com pgvector (Supabase) e Vercel. Já estão prontos a base de conhecimento e uma primeira versão com avaliação por perguntas de teste; a busca, o banco, a API e o chat completo ainda estão em construção. O código fica no GitHub, no repositório Projetos.
+## Assistente de IA do site (projeto RAG, no ar)
+O Ryan construiu um chat para o próprio site que responde perguntas de recrutadores usando só uma base de conhecimento escrita e revisada por ele. É um projeto de RAG: o sistema busca os trechos certos da base e entrega só eles ao modelo de linguagem, que responde com base neles. A pilha é TypeScript num Cloudflare Worker (a primeira versão foi em Python com FastAPI), Gemini API, PostgreSQL com pgvector (Supabase) e o site em Astro na Cloudflare. Tem limites de uso, conferência das respostas e avaliação por perguntas de teste. O código fica no GitHub, no repositório Projetos.
+
+## Pipeline de cobrança automatizada (projeto do estágio)
+O escritório atua em processos como auxílio-doença e auxílio-acidente; quando o cliente ganha, paga os honorários, mas parte dos clientes atrasava. Junto com o gestor, o Ryan criou um sistema que integra a API do Conta Azul (o sistema financeiro) com o banco de dados do escritório para saber quem deve e desde quando. O sistema manda lembrete pelo WhatsApp na data do pagamento e depois só para os atrasados, com limite de envios por dia. Se o cliente responde, a conversa vai para a pessoa responsável pela cobrança; se manda o comprovante, ele fica salvo para o financeiro dar baixa no Conta Azul. Há um painel para a gestora (quanto foi recuperado e quanto falta), uma tela para editar a mensagem e escolher quem recebe e uma tela para a equipe de cobrança ver quem recebe mensagem no dia. O sistema ficou em produção, recuperando valores em atraso e reduzindo a inadimplência. Os números e os clientes são internos da empresa e não são divulgados. A página do projeto está no site, em Projetos.
