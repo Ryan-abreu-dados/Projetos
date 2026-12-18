@@ -30,7 +30,7 @@ from assistente.regras import mensagem
 log = logging.getLogger("assistente.api")
 VERSAO_API = "1.0.0"
 LIMITE_CORPO = 4096
-_CONTROLE = re.compile(r"[\x00-\x1f\x7f]")
+_CONTROLE = re.compile(r"[\x00-\x1f\x7f<>]")   # controle e < > (HTML) são recusados
 _EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 

@@ -29,6 +29,30 @@ const pedido = (caminho: string, metodo = "GET", corpo?: unknown, cab: Record<st
   new Request(`https://api.exemplo${caminho}`, { method: metodo, headers: { "content-type": "application/json", ...cab }, body: corpo === undefined ? undefined : typeof corpo === "string" ? corpo : JSON.stringify(corpo) });
 const valido = { nome: "Ana Souza", empresa: "Acme", cargo: "Recrutadora", email: "ana@acme.com", idioma: "pt", consentimento: true, versao_aviso: "2026-11-v1" };
 
+describe("segurança", () => {
+  it("toda resposta leva cabeçalhos de segurança e não vai para o cache", async () => {
+    for (const r of [await tratar(pedido("/api/saude"), env, ctx()), await tratar(pedido("/nada"), env, ctx())]) {
+      expect(r.headers.get("x-content-type-options")).toBe("nosniff");
+      expect(r.headers.get("cache-control")).toBe("no-store");
+      expect(r.headers.get("content-security-policy")).toContain("default-src 'none'");
+    }
+  });
+  it("nome, instituição e cargo com < ou > são recusados", async () => {
+    const { f, chamadas } = bancoFalso({ identificar: { ok: true, novo: true } });
+    const r = await tratar(pedido("/api/identificar", "POST", { ...valido, nome: "<img src=x onerror=alert(1)>", empresa: "A<b>", cargo: "x>y" }), env, ctx(), { fetch: f });
+    expect(r.status).toBe(422);
+    expect((await r.json() as any).campos).toEqual({ nome: "formato", empresa: "formato", cargo: "formato" });
+    expect(chamadas).toHaveLength(0);
+  });
+  it("X-Forwarded-For forjado não muda o IP usado nos limites", async () => {
+    const { f, chamadas } = bancoFalso({ identificar: { ok: true, novo: true } });
+    for (const xff of ["1.1.1.1", "2.2.2.2"]) {
+      await tratar(pedido("/api/identificar", "POST", valido, { "x-forwarded-for": xff }), env, ctx(), { fetch: f });
+    }
+    expect(chamadas[0].corpo.p_ip_hash).toBe(chamadas[1].corpo.p_ip_hash);
+  });
+});
+
 describe("rotas básicas", () => {
   it("saúde", async () => {
     const r = await tratar(pedido("/api/saude"), env, ctx());

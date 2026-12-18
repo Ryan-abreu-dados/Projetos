@@ -14,7 +14,7 @@ import { mensagem } from "./regras";
 
 export const VERSAO_API = "1.0.0";
 const LIMITE_CORPO = 4096;
-const CONTROLE = /[\x00-\x1f\x7f]/;
+const CONTROLE = /[\x00-\x1f\x7f<>]/; // quebra de linha, caractere de controle e < > (HTML) são recusados em nome, e-mail etc.
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const ROTAS: Record<string, string> = { "/api/saude": "GET", "/api/identificar": "POST", "/api/chat": "POST", "/api/manutencao": "GET" };
 
@@ -32,8 +32,17 @@ class ErroApi extends Error {
   }
 }
 
+// Cabeçalhos de segurança em toda resposta da API: não adivinhar o tipo, não guardar em cache (tem token e dado
+// pessoal), não ser embutida em outro site e nada de script (a API só devolve JSON).
+const SEGURANCA = {
+  "X-Content-Type-Options": "nosniff",
+  "Cache-Control": "no-store",
+  "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "Referrer-Policy": "no-referrer",
+};
 const json = (corpo: unknown, status = 200, cab: HeadersInit = {}) =>
-  new Response(JSON.stringify(corpo), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...cab } });
+  new Response(JSON.stringify(corpo), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...SEGURANCA, ...cab } });
 const erroResposta = (status: number, codigo: string, chave: string, idioma = "pt", extra: Record<string, unknown> = {}) =>
   json({ erro: codigo, mensagem: mensagem(chave, idioma), ...extra }, status);
 
