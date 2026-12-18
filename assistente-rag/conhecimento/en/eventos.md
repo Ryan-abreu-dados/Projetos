@@ -19,5 +19,11 @@ Between October and December 2026, Ryan attended several events outside of work:
 - Santander meetup "From Startup to global bank", on October 29, at Santander Radar: technology, careers and the scale of Santander Investimentos, with LinkedIn tips, a practical architecture case and networking.
 - Data Analytics & AI Community Brazil #10, on December 12, at Google: data and AI together becoming a product, democratizing access to data, and ideas for pipelines and automations.
 - SouJava, on November 13, at the Oracle Auditorium, in São Paulo: a Java community meetup, with Oracle APEX, spec-driven development with AI and the partner communities.
-- n8n Meetup São Paulo "Café, Pizza & Workflows": visual automation with n8n, integrations, assisted programming, databases, the SAP partnership and real cases.
+- n8n Meetup São Paulo "Café, Pizza & Workflows", in early December 2026: visual automation with n8n, integrations, assisted programming, databases, the SAP partnership and real cases.
 The photos are on the Events page of the site.
+
+## What was Vozes do Tempo?
+Vozes do Tempo was Ryan's final presentation to complete the Young Apprentice program at Senac São Paulo, in late 2025. The project, done as a group, was an experience about longevity, collaboration and shared learning. The photos are on the Events page of the site.
+
+## When was the n8n Meetup and what did Ryan see there?
+Ryan went to the n8n Meetup São Paulo, "Café, Pizza & Workflows", in early December 2026. The event covered visual automation with n8n, integrations, assisted programming, databases, the SAP partnership and real cases. n8n is one of the tools Ryan uses at work.
