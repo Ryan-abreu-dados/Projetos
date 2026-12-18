@@ -16,7 +16,7 @@ PostgreSQL com pgvector e busca por texto (Supabase) · Vercel.
 | 4 | Embeddings, busca por semelhança e limiar calibrado | feita (17/12/2026) |
 | 5 | Busca híbrida (vetor + texto) no PostgreSQL | em andamento: banco indexado, funções de busca no ar e 3 variações medidas (17/12/2026); feita (17/12/2026): só vetor escolhido pelo Ryan, índice HNSW testado e removido |
 | 6 | Filtros, regras e conferência da saída | em andamento: fluxo completo pronto e medido; falta a revisão do Ryan (listas, mensagens, ataques) |
-| 7 | API no ar | a fazer |
+| 7 | API no ar | em andamento: API pronta e provada localmente com o banco real; falta publicar na Vercel |
 | 8 | Chat completo no site | a fazer |
 | 9 | Avaliação final e resultados | a fazer |
 
@@ -241,3 +241,48 @@ frases de teste dos filtros e tentar quebrar o assistente com 10 ataques.
 duas perguntas boas que a calibração já previa: "Qual o melhor horário para marcar uma entrevista?" (0,690) e "Como
 funciona o projeto de CDC dele?" (0,707). Com 0,68 nenhuma das 44 perguntas com resposta é recusada. O corte segura
 menos perguntas sem resposta (6 de 11, antes 7), mas o modelo ainda recusa as que passam, pela regra das instruções.
+
+
+## API (Parte 7, em andamento)
+
+`app.py` (variável `app`, como a Vercel exige) carrega `assistente/api.py` (FastAPI). Contrato em
+`docs/assistente-rag/03-contratos-api.md` do repositório do site.
+
+| Endereço | O que faz |
+|---|---|
+| `GET /api/saude` | a API está de pé (não toca no banco nem no Gemini) |
+| `POST /api/identificar` | valida os campos, cria o contato e abre a sessão; devolve o token |
+| `POST /api/chat` | `Authorization: Bearer <token>`; token, corpo, limites, fluxo completo (Parte 6) e registro |
+| `GET /api/manutencao` | tarefa diária da Vercel; exige `Authorization: Bearer <CRON_SECRET>` |
+
+**Como protege**
+
+- O token é sorteado no servidor e o banco guarda só o **resumo SHA-256**. O IP vira `HMAC-SHA256(ip + data, SAL_IP)`:
+  muda a cada dia e nunca é gravado.
+- Campo-isca preenchido: devolve 200 com **token falso** e não grava nada.
+- Corpo de até 4 KB (413 acima). Erros sempre `{"erro", "mensagem"}`, no idioma do pedido, sem detalhe interno.
+- Limites no **banco** (a função serverless não guarda memória): 5 perguntas por minuto por IP, 10 por dia por contato,
+  30 por dia por IP, 300 por dia no total (e-mail ao Ryan quando passa de 80%, D32).
+- E-mail de aviso pelo Resend (plano gratuito: 100 por dia; sem domínio próprio, o remetente `onboarding@resend.dev`
+  só envia para o e-mail da própria conta, que é o do Ryan). Tempo máximo de 3 s; qualquer falha é ignorada.
+
+**Provado em 18/12/2026** (284 testes, mais um roteiro contra a API local com o banco e o Gemini reais):
+
+| Verificação | Resultado |
+|---|---|
+| Pergunta respondida | 200, `respondida`, com a fonte certa (`Projetos`, `/projetos/`) |
+| Pergunta bloqueada, saudação, injeção, fora da base | 200 com a mensagem fixa; **0 tokens** gastos |
+| 6ª pergunta no mesmo minuto | 429 `ip_minuto` |
+| 11ª pergunta do dia | 429 `contato_dia`, com o e-mail do Ryan |
+| Pedido sem token / segredo da manutenção errado | 401 |
+| Origem não permitida (CORS) | sem liberação |
+| Campo-isca | 200 com token falso; **nenhum contato gravado** |
+| Registro no banco | 10 perguntas ligadas ao contato; só as 5 respondidas com tokens |
+| IP em lugar nenhum | nenhum contador com IP puro; token só como resumo de 64 caracteres |
+| Manutenção com o segredo | 200 com as contagens |
+
+Os dados de teste foram apagados depois (`apagar_contato` e os contadores): o banco voltou a 0 contatos, 0 perguntas e
+continua com os 22 documentos e 94 trechos.
+
+**Falta publicar:** projeto na Vercel (Root Directory `assistente-rag`) com as variáveis `GEMINI_API_KEY`,
+`SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SAL_IP`, `CRON_SECRET`, `ORIGENS_PERMITIDAS`, `RESEND_API_KEY` e `EMAIL_AVISO`.
