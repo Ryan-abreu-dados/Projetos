@@ -25,8 +25,10 @@ export const CONFIG = {
     tokenDias: 7,
     respostaMax: 600,
     avisoGlobalPct: 80,
+    newsletterIpDia: 5,
+    newsletterGlobalDia: 200,
   },
-  aviso: { versoesAceitas: ["2026-11-v1"] },
+  aviso: { versoesAceitas: ["2026-11-v1"], versoesNewsletter: ["2026-12-v1"] },
   contato: {
     email: "ryanabreu131065@gmail.com",
     linkedin: "https://www.linkedin.com/in/ryan-abreu-da-silva",
