@@ -1,0 +1,18 @@
+# Cloudflare Worker da API do assistente. Segredos (GEMINI_API_KEY, SUPABASE_SECRET_KEY, SAL_IP, CRON_SECRET,
+# RESEND_API_KEY) NUNCA ficam aqui: são cadastrados no painel da Cloudflare (Settings > Variables and Secrets).
+name = "assistente-ryan-api"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+workers_dev = true
+keep_vars = true            # não apaga as variáveis cadastradas no painel a cada publicação
+
+[triggers]
+crons = ["0 6 * * *"]       # uma vez por dia, 06:00 UTC (03:00 em São Paulo): mantém o Supabase em uso
+
+[observability]
+enabled = true
+
+[vars]
+SUPABASE_URL = "https://ianiyjxjxfafsofvuuto.supabase.co"
+EMAIL_AVISO = "ryanabreu131065@gmail.com"
+# ORIGENS_PERMITIDAS (endereço do site, sem barra no fim) é cadastrada no painel.
