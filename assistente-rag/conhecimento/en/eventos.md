@@ -18,4 +18,6 @@ Between October and December 2026, Ryan attended several events outside of work:
 - PGDay São Paulo, on October 17, at Oracle: talks about PostgreSQL and about the community at the start of a career.
 - Santander meetup "From Startup to global bank", on October 29, at Santander Radar: technology, careers and the scale of Santander Investimentos, with LinkedIn tips, a practical architecture case and networking.
 - Data Analytics & AI Community Brazil #10, on December 12, at Google: data and AI together becoming a product, democratizing access to data, and ideas for pipelines and automations.
+- SouJava, on November 13, at the Oracle Auditorium, in São Paulo: a Java community meetup, with Oracle APEX, spec-driven development with AI and the partner communities.
+- n8n Meetup São Paulo "Café, Pizza & Workflows": visual automation with n8n, integrations, assisted programming, databases, the SAP partnership and real cases.
 The photos are on the Events page of the site.
