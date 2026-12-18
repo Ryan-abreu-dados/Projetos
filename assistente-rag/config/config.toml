@@ -28,6 +28,7 @@ identificacao_ip_dia = 5
 identificacao_global_dia = 100
 token_dias = 7
 resposta_max = 600
+aviso_global_pct = 80         # e-mail ao Ryan quando o uso do dia passa disto do teto global (D32)
 
 [aviso]
 versoes_aceitas = ["2026-11-v1"]

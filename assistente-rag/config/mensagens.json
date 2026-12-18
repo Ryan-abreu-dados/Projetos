@@ -47,5 +47,29 @@
   "nao_identificado": {
     "pt": "Sua identificação expirou. Preencha de novo para continuar.",
     "en": "Your identification has expired. Please fill it in again to continue."
+  },
+  "campos_invalidos": {
+    "pt": "Confira os campos destacados e tente de novo.",
+    "en": "Please check the highlighted fields and try again."
+  },
+  "sem_consentimento": {
+    "pt": "Para continuar, é preciso aceitar o aviso de privacidade.",
+    "en": "To continue, you need to accept the privacy notice."
+  },
+  "corpo_grande": {
+    "pt": "O pedido é grande demais. Escreva uma pergunta mais curta.",
+    "en": "The request is too large. Please write a shorter question."
+  },
+  "limite_identificacao": {
+    "pt": "Muitas identificações por aqui hoje. Tente de novo amanhã ou fale com o Ryan: {email}.",
+    "en": "Too many sign-ups from here today. Try again tomorrow or contact Ryan: {email}."
+  },
+  "nao_encontrado": {
+    "pt": "Endereço não encontrado.",
+    "en": "Address not found."
+  },
+  "metodo_nao_permitido": {
+    "pt": "Método não permitido.",
+    "en": "Method not allowed."
   }
 }

@@ -4,13 +4,19 @@ version = "0.1.0"
 description = "Assistente de IA do portfólio do Ryan Abreu: RAG com Gemini, PostgreSQL (pgvector) e FastAPI"
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.168.3",
     "google-genai>=2.3.0",
     "httpx>=0.29.0",
     "numpy>=2.5.5",
+    "pyyaml>=6.0.3",
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "pyyaml>=6"]
+dev = [
+    "pytest>=8",
+    "pyyaml>=6",
+    "uvicorn>=0.58.0",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
