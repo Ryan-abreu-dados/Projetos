@@ -30,10 +30,13 @@ identificacao_ip_dia = 5
 identificacao_global_dia = 100
 token_dias = 7
 resposta_max = 600
+newsletter_ip_dia = 5         # inscrições na newsletter por IP por dia
+newsletter_global_dia = 200   # inscrições na newsletter por dia, no total
 aviso_global_pct = 80         # e-mail ao Ryan quando o uso do dia passa disto do teto global (D32)
 
 [aviso]
 versoes_aceitas = ["2026-11-v1"]
+versoes_newsletter = ["2026-12-v1"]   # texto do consentimento da newsletter (aviso de artigo novo por e-mail)
 
 [contato]                       # já é público no site (src/config.ts)
 email = "ryanabreu131065@gmail.com"

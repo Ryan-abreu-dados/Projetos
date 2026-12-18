@@ -16,7 +16,7 @@ export const VERSAO_API = "1.0.0";
 const LIMITE_CORPO = 4096;
 const CONTROLE = /[\x00-\x1f\x7f<>]/; // quebra de linha, caractere de controle e < > (HTML) são recusados em nome, e-mail etc.
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const ROTAS: Record<string, string> = { "/api/saude": "GET", "/api/identificar": "POST", "/api/chat": "POST", "/api/manutencao": "GET" };
+const ROTAS: Record<string, string> = { "/api/saude": "GET", "/api/identificar": "POST", "/api/assinar": "POST", "/api/chat": "POST", "/api/manutencao": "GET" };
 
 export interface Contexto {
   waitUntil(p: Promise<unknown>): void;
@@ -190,6 +190,34 @@ async function identificar(req: Request, env: Env, ctx: Contexto, dep: Dependenc
   return json({ token, expira_em: expira });
 }
 
+/** Inscrição na newsletter (aviso de artigo novo por e-mail). Entra como NÃO confirmada: a confirmação é o primeiro e-mail
+ *  que será enviado quando o envio estiver ligado (domínio verificado). */
+async function assinar(req: Request, env: Env, _ctx: Contexto, dep: Dependencias): Promise<Response> {
+  const dados = await lerJson(req);
+  const idioma = idiomaDe(dados);
+  const email = typeof dados.email === "string" ? dados.email.trim().toLowerCase() : "";
+  if (email.length > 120 || !EMAIL.test(email) || CONTROLE.test(email)) {
+    throw new ErroApi(422, "campos_invalidos", "campos_invalidos", idioma, { campos: { email: email ? "formato" : "obrigatorio" } });
+  }
+  if (dados.consentimento !== true || !(CONFIG.aviso.versoesNewsletter as readonly string[]).includes(dados.versao_aviso as string)) {
+    throw new ErroApi(422, "sem_consentimento", "sem_consentimento", idioma);
+  }
+  if (String(dados.site ?? "").trim()) return json({ ok: true }); // campo-isca: responde sucesso e não grava nada
+  const lim = CONFIG.limites;
+  let r: any;
+  try {
+    r = await banco(env, "assinar_newsletter", {
+      p_email: email, p_idioma: idioma, p_versao: dados.versao_aviso,
+      p_ip_hash: await resumoDoIp(ipDoPedido(req.headers), env.SAL_IP),
+      p_max_ip_dia: lim.newsletterIpDia, p_max_global_dia: lim.newsletterGlobalDia,
+    }, dep.fetch);
+  } catch {
+    throw new ErroApi(503, "indisponivel", "indisponivel", idioma);
+  }
+  if (!r?.ok) throw new ErroApi(429, "limite", r?.motivo === "global_dia" ? "limite_global" : "limite_identificacao", idioma, { motivo: r?.motivo });
+  return json({ ok: true });
+}
+
 async function chat(req: Request, env: Env, ctx: Contexto, dep: Dependencias): Promise<Response> {
   // 2) token presente e bem formado
   const token = bearer(req);
@@ -261,6 +289,7 @@ export async function tratar(req: Request, env: Env, ctx: Contexto, dep: Depende
     let resp: Response;
     if (url.pathname === "/api/saude") resp = json({ ok: true, versao: VERSAO_API });
     else if (url.pathname === "/api/identificar") resp = await identificar(req, env, ctx, dep);
+    else if (url.pathname === "/api/assinar") resp = await assinar(req, env, ctx, dep);
     else if (url.pathname === "/api/chat") resp = await chat(req, env, ctx, dep);
     else resp = await manutencao(req, env, ctx, dep);
     return comCors(resp, req, env);

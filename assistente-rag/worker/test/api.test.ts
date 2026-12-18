@@ -138,6 +138,37 @@ describe("/api/identificar", () => {
   });
 });
 
+describe("/api/assinar (newsletter)", () => {
+  const ok = { email: "  Ana@Exemplo.COM ", idioma: "pt", consentimento: true, versao_aviso: "2026-12-v1" };
+  it("grava o e-mail em minúsculas, com o IP só em resumo", async () => {
+    const { f, chamadas } = bancoFalso({ assinar_newsletter: { ok: true, novo: true } });
+    const r = await tratar(pedido("/api/assinar", "POST", ok, { "cf-connecting-ip": "203.0.113.7" }), env, ctx(), { fetch: f });
+    expect(r.status).toBe(200);
+    expect(chamadas[0].corpo.p_email).toBe("ana@exemplo.com");
+    expect(JSON.stringify(chamadas[0].corpo)).not.toContain("203.0.113.7");
+  });
+  it("recusa e-mail ruim e falta de consentimento", async () => {
+    const { f, chamadas } = bancoFalso({ assinar_newsletter: { ok: true } });
+    expect((await tratar(pedido("/api/assinar", "POST", { ...ok, email: "sem-arroba" }), env, ctx(), { fetch: f })).status).toBe(422);
+    expect((await tratar(pedido("/api/assinar", "POST", { ...ok, email: "a@b.com\nBcc: x@y.com" }), env, ctx(), { fetch: f })).status).toBe(422);
+    expect((await tratar(pedido("/api/assinar", "POST", { ...ok, consentimento: false }), env, ctx(), { fetch: f })).status).toBe(422);
+    expect((await tratar(pedido("/api/assinar", "POST", { ...ok, versao_aviso: "2026-11-v1" }), env, ctx(), { fetch: f })).status).toBe(422);
+    expect(chamadas).toHaveLength(0);
+  });
+  it("campo-isca: sucesso falso e nada gravado", async () => {
+    const { f, chamadas } = bancoFalso({ assinar_newsletter: { ok: true } });
+    const r = await tratar(pedido("/api/assinar", "POST", { ...ok, site: "http://spam" }), env, ctx(), { fetch: f });
+    expect(r.status).toBe(200);
+    expect(chamadas).toHaveLength(0);
+  });
+  it("429 no limite e 503 se o banco cair", async () => {
+    const lim = bancoFalso({ assinar_newsletter: { ok: false, motivo: "ip_dia" } });
+    expect((await tratar(pedido("/api/assinar", "POST", ok), env, ctx(), { fetch: lim.f })).status).toBe(429);
+    const cai = (async () => { throw new Error("rede"); }) as unknown as typeof fetch;
+    expect((await tratar(pedido("/api/assinar", "POST", ok), env, ctx(), { fetch: cai })).status).toBe(503);
+  });
+});
+
 describe("/api/chat", () => {
   const auth = { Authorization: `Bearer ${TOKEN}` };
   it("401 sem token ou com token malformado", async () => {
