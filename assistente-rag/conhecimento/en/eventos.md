@@ -27,3 +27,6 @@ Vozes do Tempo was Ryan's final presentation to complete the Young Apprentice pr
 
 ## When was the n8n Meetup and what did Ryan see there?
 Ryan went to the n8n Meetup São Paulo, "Café, Pizza & Workflows", in early December 2026. The event covered visual automation with n8n, integrations, assisted programming, databases, the SAP partnership and real cases. n8n is one of the tools Ryan uses at work.
+
+## What was the TechMind Experience event?
+TechMind Experience 2026 was an event at Mackenzie, in São Paulo, on November 14, 2026, which Ryan attended. It covered data and AI in sales, marketing, product and HR, with governance, privacy, cybersecurity, automation and engineering.
