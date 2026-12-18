@@ -118,6 +118,7 @@ def _fluxo(r: Resultado, pergunta: str, idioma_pagina: str, embed, buscar, gerar
         r.ms_llm += _ms(t0)
         r.tokens_entrada += modelo.tokens_entrada
         r.tokens_saida += modelo.tokens_saida
+        r.modelo = getattr(modelo, "modelo_usado", "") or r.modelo
         # 13) conferência da saída
         conferida = conferir_saida(modelo.bruto, enviados, pergunta, idioma)
         if tentativa == 1 and conferida.motivo.split(":")[0] in ("json_invalido", "sem_origem"):

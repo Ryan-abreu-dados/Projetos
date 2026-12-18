@@ -286,3 +286,19 @@ continua com os 22 documentos e 94 trechos.
 
 **Falta publicar:** projeto na Vercel (Root Directory `assistente-rag`) com as variáveis `GEMINI_API_KEY`,
 `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SAL_IP`, `CRON_SECRET`, `ORIGENS_PERMITIDAS`, `RESEND_API_KEY` e `EMAIL_AVISO`.
+
+
+### Robustez do Gemini (18/12/2026)
+
+Medido ao testar a API: em cerca de 1 de cada 5 chamadas o Gemini gratuito devolve uma falha passageira, e a nova
+tentativa **automática do SDK esperava ~30 s** antes de repetir. Resultado: 2 de 5 respostas levavam 33 a 39 s. Corrigido:
+
+- o cliente usa `attempts=1` (sem a espera do SDK), e o **projeto** decide o que fazer;
+- geração: tempo máximo de 8 s no modelo principal e, em falha passageira (429, 5xx, tempo esgotado), troca na hora
+  para `gemini-3.1-flash-lite` (`resposta_alternativo` no `config.toml`). Erros que não são passageiros (400, 401, 403,
+  404) **não** trocam de modelo;
+- embedding: 6 s e uma nova tentativa imediata;
+- `vercel.json`: `maxDuration` de 60 s (o pior caso medido é de ~18 s).
+
+Depois da correção, 32 chamadas seguidas pelo fluxo: pior caso 18 s, mediana ~3 s, todas respondidas (uma só falha
+passageira, contornada pelo modelo alternativo). O modelo que respondeu fica gravado em `perguntas_log.modelo`.

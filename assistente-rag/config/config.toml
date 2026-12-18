@@ -9,7 +9,9 @@ embedding = "gemini-embedding-2"
 dimensoes = 768
 raciocinio = "minimal"          # thinking_level
 max_tokens_saida = 250
-tempo_max_s = 20                # tempo máximo de cada chamada ao Gemini
+tempo_max_s = 8                 # tempo máximo de cada chamada de geração ao Gemini
+tempo_embedding_s = 6           # tempo máximo de cada pedido de embedding
+resposta_alternativo = "gemini-3.1-flash-lite"   # usado só quando o modelo principal falha (429, 5xx ou tempo esgotado)
 
 [busca]
 metodo = "vetor"                  # decidido na Parte 5 (D21): só vetor. "hibrido" existe no banco, sem uso
