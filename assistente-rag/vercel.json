@@ -3,7 +3,7 @@
   "crons": [{ "path": "/api/manutencao", "schedule": "0 6 * * *" }],
   "functions": {
     "app.py": {
-      "maxDuration": 30,
+      "maxDuration": 60,
       "excludeFiles": "{tests/**,avaliacao/**,resultados/**,conhecimento/**,sql/**}"
     }
   }
