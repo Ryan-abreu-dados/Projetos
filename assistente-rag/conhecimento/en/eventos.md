@@ -11,3 +11,11 @@ Ryan attends data and technology events outside of work, and shows the photos on
 
 ## What was Ryan's final project (TCC)?
 The final project (TCC) of the technical degree in Systems Development was presented on December 9, 2026, at ETEC Antônio Furlan, in Barueri. The project is OG Karma SkateShop, a streetwear and skate e-commerce built as a group. Ryan's part was the database table modeling, with Supabase and PostgreSQL, which he presented to the panel.
+
+## Which data and technology events did Ryan attend in 2026?
+Between October and December 2026, Ryan attended several events outside of work:
+- Tripothon Brazil, by Tripo AI, in São Paulo, on October 11: a hackathon on 3D creation and modeling with AI, where he went as a visitor to see the competitors' solutions and the future of 3D production.
+- PGDay São Paulo, on October 17, at Oracle: talks about PostgreSQL and about the community at the start of a career.
+- Santander meetup "From Startup to global bank", on October 29, at Santander Radar: technology, careers and the scale of Santander Investimentos, with LinkedIn tips, a practical architecture case and networking.
+- Data Analytics & AI Community Brazil #10, on December 12, at Google: data and AI together becoming a product, democratizing access to data, and ideas for pipelines and automations.
+The photos are on the Events page of the site.
