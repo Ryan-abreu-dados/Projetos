@@ -19,5 +19,11 @@ Entre outubro e dezembro de 2026, o Ryan foi a vários eventos fora do trabalho:
 - Meetup Santander "De Startup a banco global", em 29 de outubro, no Santander Radar: tecnologia, carreira e a escala do Santander Investimentos, com dicas de LinkedIn, um case prático de arquitetura e networking.
 - Data Analytics & AI Community Brazil #10, em 12 de dezembro, no Google: dados e IA juntos virando produto, a democratização do acesso aos dados e ideias para pipelines e automações.
 - SouJava, em 13 de novembro, no Auditório Oracle, em São Paulo: encontro da comunidade Java, com Oracle APEX, spec-driven development com IA e as comunidades parceiras.
-- n8n Meetup São Paulo "Café, Pizza & Workflows": automação visual com n8n, integrações, programação assistida, bancos de dados, a parceria com a SAP e cases reais.
+- n8n Meetup São Paulo "Café, Pizza & Workflows", no início de dezembro de 2026: automação visual com n8n, integrações, programação assistida, bancos de dados, a parceria com a SAP e cases reais.
 As fotos estão na página Eventos do site.
+
+## O que foi o Vozes do Tempo?
+O Vozes do Tempo foi a apresentação final do Jovem Aprendiz do Ryan no Senac São Paulo, no final de 2025. O projeto, feito em grupo, foi uma experiência de longevidade, colaboração e aprendizado compartilhado. As fotos estão na página Eventos do site.
+
+## Quando foi o n8n Meetup e o que o Ryan viu lá?
+O Ryan foi ao n8n Meetup São Paulo, "Café, Pizza & Workflows", no início de dezembro de 2026. O evento falou de automação visual com n8n, integrações, programação assistida, bancos de dados, a parceria com a SAP e cases reais. O n8n é uma das ferramentas que o Ryan usa no trabalho.
