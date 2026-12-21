@@ -18,6 +18,13 @@ with failure recovery and reconciliation of mismatches.
 Ryan replaced a full refresh that hit the timeout with idempotent incremental loads (watermark, upsert
 and deduplication), and built an incremental SCD type 2 in the orchestrator's heaviest step. He also optimized queries and dashboards with EXPLAIN ANALYZE, covering indexes and autovacuum maintenance.
 
+## Does Ryan know the Medallion architecture?
+Yes, and he used it in his internship, together with the CDC project. The analytical database followed the
+bronze, silver and gold layers: bronze held all tables from the main database, with the same information;
+silver held some already-cleaned, heavily used tables (messages, conversations, opportunities, business hours);
+and gold kept only the dashboard answers, such as how many opportunities were disqualified that day. So the
+managers' screens read a ready value and opened in milliseconds, instead of running a big SQL query on every open.
+
 ## Data quality, monitoring and security
 Ryan built automated quality checks that actually fail and alert by email (with n8n), and automatic
 detection of schema changes (schema drift), with tests. On security, he implemented access control by

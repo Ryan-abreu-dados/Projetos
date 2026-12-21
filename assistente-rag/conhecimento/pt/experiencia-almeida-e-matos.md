@@ -19,6 +19,13 @@ O Ryan trocou um refresh completo, que estourava o tempo limite, por cargas incr
 (watermark, upsert e deduplicação), e fez um SCD tipo 2 incremental no passo mais pesado do orquestrador.
 Ele também otimizou consultas e painéis com EXPLAIN ANALYZE, índices covering e manutenção de autovacuum.
 
+## O Ryan conhece arquitetura Medallion?
+Sim, e usou no estágio, junto com o projeto de CDC. O banco analítico seguia as camadas bronze, prata e ouro:
+a bronze tinha todas as tabelas do banco principal, com as mesmas informações; a prata tinha algumas tabelas já
+limpas e muito usadas (mensagens, conversas, oportunidades, horário comercial); e a ouro guardava só as respostas
+dos painéis, como quantas oportunidades foram desqualificadas no dia. Assim, as telas dos gestores liam um
+valor pronto e abriam em milissegundos, em vez de rodar uma consulta SQL grande a cada abertura.
+
 ## Qualidade, monitoramento e segurança dos dados
 O Ryan criou checagens automáticas de qualidade que reprovam de verdade e alertam por e-mail (com n8n), e
 detecção automática de mudança de estrutura (schema drift), com testes. Na segurança, implementou
