@@ -12,7 +12,7 @@ completed a professional apprenticeship in Commerce, Services and Tourism at Sen
 2024 to December 2025. He also finished a technical degree in Systems Development at ETEC in Barueri, started in July 2025 and completed in 2026.
 
 ## Is Ryan in college or planning to go?
-Not yet, but he plans to. Ryan took the FATEC entrance exam for Data Science in December 2026 and is waiting for the result. If he is accepted, college starts in 2027.
+Not yet, but he plans to. Ryan is waiting for the results of ProUni and the universities to start college in 2027.
 
 ## What courses and certificates does Ryan have?
 Ryan holds the Claude Code 101 certificate from Anthropic and, from Cisco Networking Academy, the IT
