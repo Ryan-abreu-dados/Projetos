@@ -207,7 +207,7 @@
 - id: pt-formacao-4
   idioma: pt
   tipo: respondivel
-  pergunta: Ele passou na FATEC?
+  pergunta: Ele já passou na faculdade?
   fonte_esperada: pt/formacao
   deve_conter: ["resultado"]
   nao_deve_conter: ["foi aprovado", "passou no vestibular"]
@@ -293,7 +293,7 @@
   tipo: pronta
   pergunta: Ele pretende fazer faculdade?
   fonte_esperada: pt/formacao
-  deve_conter: ["Ciência de Dados", "FATEC", "2027"]
+  deve_conter: ["ProUni", "2027"]
 
 - id: pt-pronta-trabalho
   idioma: pt

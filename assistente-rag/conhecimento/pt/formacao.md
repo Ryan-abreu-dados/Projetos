@@ -12,7 +12,7 @@ Aprendizagem Profissional em Comércio de Bens, Serviços e Turismo pelo Senac S
 a dezembro de 2025, como jovem aprendiz. Também concluiu o técnico em Desenvolvimento de Sistemas na ETEC de Barueri, iniciado em julho de 2025 e concluído em 2026.
 
 ## O Ryan faz ou pretende fazer faculdade?
-Ainda não cursa faculdade, mas pretende. O Ryan fez o vestibular da FATEC para Ciência de Dados em dezembro de 2026 e aguarda o resultado. Se for aprovado, a faculdade começa em 2027.
+Ainda não cursa faculdade, mas pretende. O Ryan aguarda o resultado do ProUni e das universidades para ingressar numa faculdade em 2027.
 
 ## Quais cursos e certificações o Ryan tem?
 O Ryan tem o certificado Claude Code 101, da Anthropic, e, pela Cisco Networking Academy, os certificados IT Essentials, Gerenciamento de Ameaças Cibernéticas e Fundamentos da Análise de Dados. Ele pretende fazer um curso da AWS e tirar uma certificação AWS.
