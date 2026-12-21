@@ -24,3 +24,6 @@ engineering, data and artificial intelligence.
 
 ## Is Ryan taking any course right now?
 Yes. Ryan is taking the White Belt certification course in Lean Six Sigma, from Escola EDTI. He does not have that certificate yet, because the course is in progress.
+
+## What does Ryan plan to study next?
+After the Lean Six Sigma White Belt, Ryan plans to take ClickHouse Academy's free course (real-time analytics) and the ClickHouse Certified Developer certification. He also plans to take an AWS course and certification. The site has a data Roadmap page, with what he has already used in production or in projects, what he is studying and what comes next, and each topic comes with study materials.

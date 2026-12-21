@@ -22,3 +22,6 @@ so managers can decide where to invest.
 
 ## What does Ryan do outside work?
 Ryan lives in Barueri, São Paulo.
+
+## What does Ryan publish on the site?
+Besides the About, Experience, Projects, Skills and Events pages, the site has articles written by Ryan, each with a problem, solution and result summary and a technical walkthrough: automated billing with an API and WhatsApp, the AI assistant (RAG), the Medallion architecture, the assistant's security tests, the PDF-renaming automation and the Santander challenge. There is also a data Roadmap page, with study materials.
