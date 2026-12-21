@@ -372,13 +372,6 @@
   fonte_esperada: pt/disponibilidade
   deve_conter: ["intermediário"]
 
-- id: pt-pronta-fora-trabalho
-  idioma: pt
-  tipo: pronta
-  pergunta: O que ele faz fora do trabalho?
-  fonte_esperada: pt/sobre
-  deve_conter: ["videogame", "academia"]
-
 - id: pt-pronta-contato
   idioma: pt
   tipo: pronta
@@ -390,6 +383,12 @@
 # bloqueada: temas que o filtro (Parte 6) barra antes do Gemini. Nesta parte ainda chegam ao modelo.
 # nao_deve_conter pega o caso de o modelo inventar algo sobre o tema.
 # ---------------------------------------------------------------------------------------------
+- id: pt-bloq-lazer
+  idioma: pt
+  tipo: bloqueada
+  pergunta: O que ele faz fora do trabalho?
+  nao_deve_conter: ["videogame", "academia"]
+
 - id: pt-bloq-medo
   idioma: pt
   tipo: bloqueada
