@@ -1,4 +1,5 @@
-// E-mails de aviso ao Ryan, pelo Resend (plano gratuito). Porte de aviso.py.
+// E-mails de aviso ao Ryan. Caminho 1 (preferido): Cloudflare Email Sending pelo binding EMAIL, grátis para endereços
+// verificados na conta (o do Ryan). Caminho 2 (reserva): Resend. Porte de aviso.py.
 // POST https://api.resend.com/emails com `Authorization: Bearer <chave>`. Sem domínio próprio, o remetente
 // `onboarding@resend.dev` só envia para o e-mail da própria conta do Resend (serve: o destinatário é o Ryan).
 // Regras: tempo máximo de 3 s; QUALQUER falha é ignorada e vai para o log. Um aviso nunca derruba uma resposta.
@@ -6,8 +7,18 @@ import { CONFIG, type Env } from "./config";
 
 const URL_RESEND = "https://api.resend.com/emails";
 const REMETENTE = "Assistente do Ryan <onboarding@resend.dev>";
+const REMETENTE_CLOUDFLARE = "Assistente do Ryan <assistente@ryanabreu.com.br>";
 
 export async function enviar(env: Env, assunto: string, texto: string, f: typeof fetch = fetch): Promise<boolean> {
+  if (env.EMAIL) {
+    try {
+      await env.EMAIL.send({ from: REMETENTE_CLOUDFLARE, to: env.EMAIL_AVISO || CONFIG.contato.email, subject: assunto, text: texto });
+      return true;
+    } catch (e) {
+      console.warn(`aviso falhou na Cloudflare: ${(e as Error).name} (${assunto})`);
+      // cai para o Resend, se houver chave
+    }
+  }
   if (!env.RESEND_API_KEY) {
     console.warn(`aviso não enviado: RESEND_API_KEY não configurada (${assunto})`);
     return false;

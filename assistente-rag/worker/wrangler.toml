@@ -12,6 +12,9 @@ crons = ["0 6 * * *"]       # uma vez por dia, 06:00 UTC (03:00 em São Paulo): 
 [ai]
 binding = "AI"           # Workers AI: plano B gratuito da geração (10.000 neurons por dia grátis)
 
+[[send_email]]
+name = "EMAIL"          # Cloudflare Email Sending: avisos ao Ryan (grátis para o endereço verificado)
+
 [observability]
 enabled = true
 
