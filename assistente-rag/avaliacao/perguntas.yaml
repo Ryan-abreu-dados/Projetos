@@ -349,7 +349,7 @@
   tipo: pronta
   pergunta: Que tipo de vaga ele procura?
   fonte_esperada: pt/carreira
-  deve_conter: ["estágio", "júnior"]
+  deve_conter: ["júnior", "assistente"]
 
 - id: pt-pronta-5-anos
   idioma: pt
