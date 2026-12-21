@@ -48,3 +48,9 @@ A Prova Real é um plugin de código aberto do Ryan para o Claude Code, com lice
 
 ## Como instalar a Prova Real
 No Claude Code, a Prova Real se instala com dois comandos: `/plugin marketplace add Ryan-abreu-dados/prova-real` e depois `/plugin install prova-real@prova-real`. Para usar, o comando é `/prova-real:validar` seguido da ideia, e `/prova-real:plano` para o plano de ação. Também dá para usar sem instalar nada: copie o arquivo PROMPT.md do repositório e cole no Claude, no ChatGPT ou em outra IA.
+
+## WorkKit (site de ferramentas gratuitas)
+O WorkKit é um site gratuito e sem cadastro, criado pelo Ryan, que reúne 17 ferramentas do dia a dia em três áreas: Administrativo (conversor de texto, contador de palavras, Word para PDF e outras), Financeiro (calculadoras de porcentagem, desconto, parcelas, juros compostos e ROI) e RH / Pessoal (conversor de unidades, calculadora de horas, gerador de senhas, timer Pomodoro e gerador de QR Code). Ele nasceu porque, para cada tarefa simples, a pessoa pesquisa e pula entre vários sites; o Ryan quis juntar tudo num site só. É feito em React, TypeScript, Vite, Tailwind CSS e Supabase, e as ferramentas rodam no navegador, sem enviar o texto ou o arquivo a servidor nenhum. O endereço é workkit.com.br e a página do projeto está no site, em Projetos.
+
+## Desafio Santander (ledger, Kafka e idempotência)
+Num meetup de tecnologia do Santander, o Ryan viu um case sobre como manter o saldo de uma conta de investimentos certo mesmo com falhas, atrasos e eventos duplicados. Além do diagrama de arquitetura pedido, ele montou um MVP com Python, Kafka e MySQL em Docker, com 16 testes de ponta a ponta. A solução usa um ledger imutável (nunca há UPDATE, só estornos), idempotência por id de evento e reserva do dinheiro antes da compra. A plataforma, o back-office e a B3 são simulados, e os dados são fictícios. Ele contou o caso num artigo e num vídeo, e o código está no GitHub, no repositório Desafio-Santander-.

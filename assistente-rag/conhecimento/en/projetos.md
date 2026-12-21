@@ -50,3 +50,9 @@ Prova Real is an open source Claude Code plugin by Ryan, under the MIT license, 
 
 ## How to install Prova Real
 In Claude Code, Prova Real is installed with two commands: `/plugin marketplace add Ryan-abreu-dados/prova-real` and then `/plugin install prova-real@prova-real`. To use it, the command is `/prova-real:validar` followed by the idea, and `/prova-real:plano` for the action plan. You can also use it without installing anything: copy the PROMPT.md file from the repository and paste it into Claude, ChatGPT or another AI.
+
+## WorkKit (free tools site)
+WorkKit is a free site, with no sign-up, built by Ryan, that gathers 17 everyday tools in three areas: Administrative (text converter, word counter, Word to PDF and others), Financial (percentage, discount, installment, compound interest and ROI calculators) and HR / Personal (unit converter, hours calculator, password generator, Pomodoro timer and QR code generator). It started because, for each simple task, people search and jump between several sites; Ryan wanted to put everything on one site. It is built with React, TypeScript, Vite, Tailwind CSS and Supabase, and the tools run in the browser, sending no text or file to any server. The address is workkit.com.br and the project page is on this site, under Projects.
+
+## Santander challenge (ledger, Kafka and idempotency)
+At a Santander tech meetup, Ryan saw a case about keeping an investment account's balance right even with failures, delays and duplicate events. Besides the architecture diagram asked for, he built an MVP with Python, Kafka and MySQL in Docker, with 16 end-to-end tests. The solution uses an immutable ledger (no UPDATE ever, only reversals), idempotency by event id and reserving the money before the purchase. The platform, the back-office and the B3 are simulated, and the data is fictional. He told the story in an article and a video, and the code is on GitHub, in the Desafio-Santander- repository.

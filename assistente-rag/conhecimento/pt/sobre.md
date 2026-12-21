@@ -22,3 +22,6 @@ resultado, para que os gestores decidam onde investir.
 
 ## O que o Ryan faz fora do trabalho?
 O Ryan mora em Barueri, São Paulo.
+
+## O que o Ryan publica no site?
+Além das páginas Sobre, Experiência, Projetos, Skills e Eventos, o site tem artigos escritos pelo Ryan, cada um com um resumo de problema, solução e resultado e um passo a passo técnico: a cobrança automática com API e WhatsApp, o assistente de IA (RAG), a arquitetura Medallion, os testes de segurança do assistente, a automação de renomeação de PDFs e o desafio Santander. Há também a página Roadmap de dados, com materiais de estudo.

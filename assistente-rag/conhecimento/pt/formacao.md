@@ -23,3 +23,6 @@ de dados, dados e inteligência artificial.
 
 ## O Ryan está fazendo algum curso agora?
 Sim. O Ryan está fazendo o curso de certificação White Belt em Lean Seis Sigma, da Escola EDTI. Ele ainda não tem esse certificado, porque o curso está em andamento.
+
+## O que o Ryan pretende estudar a seguir?
+Depois do White Belt em Lean Seis Sigma, o Ryan pretende fazer o curso gratuito da ClickHouse Academy (análise em tempo real) e a certificação ClickHouse Certified Developer. Ele também pretende fazer um curso e uma certificação da AWS. O site tem uma página de Roadmap de dados, com o que ele já usou em produção ou em projetos, o que está estudando e o que vem a seguir, e cada tópico traz materiais de estudo.
