@@ -22,7 +22,7 @@ export const CONFIG = {
     ipDia: 30,
     globalDia: 300,
     identificacaoIpDia: 5,
-    identificacaoGlobalDia: 100,
+    identificacaoGlobalDia: 200,
     tokenDias: 7,
     respostaMax: 600,
     avisoGlobalPct: 80,
