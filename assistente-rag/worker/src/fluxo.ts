@@ -69,6 +69,12 @@ const novo = (pergunta: string, idioma: string): Resultado => ({
   modelo: CONFIG.modelos.resposta, versaoRegras: CONFIG.versaoRegras, motivo: "", erro: "",
 });
 
+/** Resposta em português sem nenhum acento, mas com palavras que levam acento: o modelo escreveu "nao", "formacao"... */
+export function semAcentos(texto: string): boolean {
+  if (texto.length < 40 || /[áàâãéêíóôõúç]/i.test(texto)) return false;
+  return /\b(nao|sao|tambem|voce|formacao|experiencia|areas?|programacao|solucao|ciencia|e um|e uma)\b/i.test(texto);
+}
+
 export async function responder(pergunta: string, idiomaPagina: string, deps: Deps): Promise<Resultado> {
   const inicio = Date.now();
   const r = novo(pergunta, idiomaPagina);
@@ -135,12 +141,13 @@ async function fluxo(r: Resultado, pergunta: string, idiomaPagina: string, deps:
   const rotulos = Object.fromEntries(linhas.map((l) => [l.documento_id, l.rotulo_fonte]));
   const enviados = numerar(trechos, rotulos);
   const entrada = montarEntrada(enviados, pergunta);
+  let entradaAtual = entrada;
   let conferida = conferirSaida("", enviados, pergunta, idioma);
   for (const tentativa of [1, 2]) {
     t0 = Date.now();
     let modelo: RespostaModelo;
     try {
-      modelo = await deps.gerar(INSTRUCOES, entrada);
+      modelo = await deps.gerar(INSTRUCOES, entradaAtual);
     } catch (e) {
       r.msLlm += Date.now() - t0;
       const status = (e as { status?: number | null }).status;
@@ -153,6 +160,11 @@ async function fluxo(r: Resultado, pergunta: string, idiomaPagina: string, deps:
     // 13) conferência da saída
     conferida = conferirSaida(modelo.bruto, enviados, pergunta, idioma);
     if (tentativa === 1 && ["json_invalido", "sem_origem"].includes(conferida.motivo.split(":")[0])) continue;
+    // O modelo às vezes responde em português sem acentos ("nao", "formacao"). Pede de novo, com o aviso explícito.
+    if (tentativa === 1 && conferida.situacao === "respondida" && idioma === "pt" && semAcentos(conferida.resposta)) {
+      entradaAtual = `${entrada}\n\nIMPORTANTE: escreva a resposta com a acentuação correta do português (é, ã, ç, ô...).`;
+      continue;
+    }
     break;
   }
   r.fontes = conferida.fontes;
