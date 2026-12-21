@@ -47,6 +47,7 @@ export interface Env {
   CRON_SECRET: string;
   ORIGENS_PERMITIDAS?: string;
   RESEND_API_KEY?: string;
+  DEPLOY_HOOK_URL?: string; // gatilho de deploy do Pages (secreto): publica os artigos programados
   EMAIL_AVISO?: string;
   AI?: { run(modelo: string, entrada: unknown): Promise<any> }; // Workers AI (plano B da geração)
 }
