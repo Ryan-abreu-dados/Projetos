@@ -6,7 +6,7 @@ atualizado: 2026-12-15
 ---
 
 ## Que tipo de vaga o Ryan procura?
-O Ryan procura uma vaga júnior ou de assistente em análise de dados ou engenharia de dados. Na Grande São
+O Ryan procura uma vaga de júnior ou assistente em análise de dados ou engenharia de dados. Na Grande São
 Paulo, de preferência perto de Barueri, ele aceita presencial, híbrido ou remoto. Fora de São Paulo, só remoto. No momento, ele está procurando vaga e enviando currículos.
 
 ## Onde o Ryan quer estar daqui a 3 a 5 anos?
