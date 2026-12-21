@@ -6,7 +6,7 @@ atualizado: 2026-12-15
 ---
 
 ## What kind of role is Ryan looking for?
-Ryan is looking for a data-focused internship or a junior data engineering position. In Greater São
+Ryan is looking for a junior or assistant position in data analysis or data engineering. In Greater São
 Paulo, preferably near Barueri, he accepts on-site, hybrid or remote work. Outside São Paulo, remote only. He is looking for a job right now and sending out his résumé.
 
 ## Where does Ryan want to be in 3 to 5 years?
