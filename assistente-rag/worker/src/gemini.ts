@@ -60,6 +60,40 @@ async function postar(env: Env, caminho: string, corpo: unknown, tempoS: number,
   }
 }
 
+/** Plano B gratuito: Workers AI (Cloudflare), sem chave. Só a GERAÇÃO usa; a busca (embedding) continua no Gemini.
+ *  Medido em 21/12/2026: com response_format o Gemma enche a saída de espaços e corta o JSON; sem ele, com o formato
+ *  pedido nas instruções, devolve JSON válido (~2 neurons por pergunta; cota grátis: 10.000 neurons por dia). */
+const INSTRUCAO_JSON =
+  "\n\nFORMATO DA SAÍDA: responda SOMENTE um objeto JSON em uma linha, sem markdown, com as chaves " +
+  'situacao ("respondida", "sem_informacao" ou "fora_do_escopo"), resposta (texto) e fontes (lista de textos).';
+
+async function gerarComWorkersAI(env: Env, instrucoes: string, entrada: string, inicio: number): Promise<RespostaModelo> {
+  const m = CONFIG.modelos;
+  if (!env.AI) throw new ErroGemini(null, "Workers AI não configurado");
+  let r: any;
+  try {
+    r = await Promise.race([
+      env.AI.run(m.respostaReserva, {
+        messages: [{ role: "system", content: instrucoes + INSTRUCAO_JSON }, { role: "user", content: entrada }],
+        max_tokens: m.maxTokensSaida,
+        temperature: 0,
+        chat_template_kwargs: { enable_thinking: false },
+      }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("tempo")), m.tempoMaxS * 1000)),
+    ]);
+  } catch (e) {
+    throw new ErroGemini(null, `workers-ai: ${(e as Error).message}`);
+  }
+  const texto: string = r?.choices?.[0]?.message?.content ?? r?.response ?? "";
+  return {
+    bruto: String(texto).trim(),
+    tokensEntrada: r?.usage?.prompt_tokens ?? 0,
+    tokensSaida: r?.usage?.completion_tokens ?? 0,
+    ms: Date.now() - inicio,
+    modeloUsado: m.respostaReserva,
+  };
+}
+
 /** Envia as instruções e a entrada ao Gemini: modelo principal e, se falhar de um jeito passageiro, o alternativo. */
 export async function gerarResposta(env: Env, instrucoes: string, entrada: string, f: Buscador = fetch): Promise<RespostaModelo> {
   const m = CONFIG.modelos;
@@ -93,7 +127,12 @@ export async function gerarResposta(env: Env, instrucoes: string, entrada: strin
       if (!valeTentarDeNovo(e)) throw e;
     }
   }
-  throw ultimo;
+  // Falha passageira nos dois modelos do Gemini (ex.: cota esgotada, 429): tenta o plano B gratuito.
+  try {
+    return await gerarComWorkersAI(env, instrucoes, entrada, inicio);
+  } catch {
+    throw ultimo;
+  }
 }
 
 export const formatarPergunta = (pergunta: string) => `task: question answering | query: ${pergunta}`;

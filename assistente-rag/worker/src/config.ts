@@ -6,6 +6,7 @@ export const CONFIG = {
   modelos: {
     resposta: "gemini-3.5-flash-lite",
     respostaAlternativo: "gemini-3.1-flash-lite", // usado só quando o principal falha de um jeito passageiro
+    respostaReserva: "@cf/google/gemma-4-26b-a4b-it", // plano B gratuito (Workers AI), só quando os dois do Gemini falham
     embedding: "gemini-embedding-2",
     dimensoes: 768,
     raciocinio: "minimal",
@@ -47,4 +48,5 @@ export interface Env {
   ORIGENS_PERMITIDAS?: string;
   RESEND_API_KEY?: string;
   EMAIL_AVISO?: string;
+  AI?: { run(modelo: string, entrada: unknown): Promise<any> }; // Workers AI (plano B da geração)
 }

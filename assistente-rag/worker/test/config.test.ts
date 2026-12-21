@@ -18,6 +18,7 @@ describe("config.ts x config.toml", () => {
   });
   it("modelos", () => {
     expect(CONFIG.modelos.resposta).toBe(toml.modelos.resposta);
+    expect(CONFIG.modelos.respostaReserva).toBe(toml.modelos.resposta_reserva);
     expect(CONFIG.modelos.embedding).toBe(toml.modelos.embedding);
     expect(CONFIG.modelos.dimensoes).toBe(toml.modelos.dimensoes);
   });
