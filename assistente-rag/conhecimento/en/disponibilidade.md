@@ -16,5 +16,5 @@ Right away. Ryan is not employed at the moment and has no notice period to serve
 Yes, Ryan is available to travel and to relocate.
 
 ## How good is Ryan's English?
-Intermediate. Ryan understands it well; for conversation, he just needs more practice. He has no
-proficiency certificate.
+Basic to intermediate. Ryan understands it well; for conversation, he just needs more practice. He has no
+proficiency certificate. He also has basic Spanish.

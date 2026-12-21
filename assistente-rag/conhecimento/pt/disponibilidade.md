@@ -16,5 +16,5 @@ Imediatamente. O Ryan não está empregado no momento e não tem aviso para cump
 Sim, o Ryan tem disponibilidade para viajar e para mudar de cidade.
 
 ## Qual o nível de inglês do Ryan?
-Intermediário. O Ryan entende bem; para conversar, falta só o hábito de praticar. Ele não tem certificado
-de proficiência.
+Básico a intermediário. O Ryan entende bem; para conversar, falta só o hábito de praticar. Ele não tem
+certificado de proficiência. Também tem espanhol básico.
