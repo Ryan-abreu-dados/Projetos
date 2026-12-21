@@ -9,6 +9,9 @@ keep_vars = true            # não apaga as variáveis cadastradas no painel a c
 [triggers]
 crons = ["0 6 * * *"]       # uma vez por dia, 06:00 UTC (03:00 em São Paulo): mantém o Supabase em uso
 
+[ai]
+binding = "AI"           # Workers AI: plano B gratuito da geração (10.000 neurons por dia grátis)
+
 [observability]
 enabled = true
 

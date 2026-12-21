@@ -11,6 +11,7 @@ raciocinio = "minimal"          # thinking_level
 max_tokens_saida = 250
 tempo_max_s = 8                 # tempo máximo de cada chamada de geração ao Gemini
 tempo_embedding_s = 6           # tempo máximo de cada pedido de embedding
+resposta_reserva = "@cf/google/gemma-4-26b-a4b-it"   # plano B gratuito (Workers AI) se os dois do Gemini falharem
 resposta_alternativo = "gemini-3.1-flash-lite"   # usado só quando o modelo principal falha (429, 5xx ou tempo esgotado)
 
 [busca]
