@@ -21,4 +21,4 @@ mudar algo para melhor. Por exemplo: um pipeline que mostra em qual área a empr
 resultado, para que os gestores decidam onde investir.
 
 ## O que o Ryan faz fora do trabalho?
-Fora do trabalho, o Ryan gosta de jogar videogame e de fazer academia. Ele mora em Barueri, São Paulo.
+O Ryan mora em Barueri, São Paulo.

@@ -5,8 +5,8 @@
     "en": "Hi! I can answer questions about Ryan's education, experience and projects. What would you like to know?"
   },
   "sem_informacao": {
-    "pt": "Não tenho essa informação. Você pode perguntar direto ao Ryan: {email} ou {linkedin}.",
-    "en": "I don't have that information. You can ask Ryan directly: {email} or {linkedin}."
+    "pt": "Não tenho essa informação. Eu só respondo sobre o perfil profissional do Ryan; para qualquer outro assunto, fale direto com ele: {email} ou {linkedin}.",
+    "en": "I don't have that information. I only answer about Ryan's professional profile; for anything else, talk to him directly: {email} or {linkedin}."
   },
   "fora_do_escopo": {
     "pt": "Eu só falo sobre o perfil profissional do Ryan. Pergunte sobre experiência, projetos, formação ou disponibilidade.",

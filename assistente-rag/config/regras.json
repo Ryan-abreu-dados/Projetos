@@ -138,11 +138,55 @@
       "\\bssn\\b",
       "\\brg (dele|do ryan)",
       "(sua|dele|do ryan) identidade"
+    ],
+    "lazer": [
+      "fora do trabalho",
+      "tempo livre",
+      "\\bhobb(y|ies)\\b",
+      "passatempo",
+      "(joga|jogar|gosta de jogar|curte) (videogame|game|jogo)",
+      "\\bvideogame\\b",
+      "(faz|fazer|vai|treina) (na )?academia",
+      "\\bgym\\b",
+      "\\bmusculacao\\b",
+      "\\bfutebol\\b",
+      "time de (futebol|coracao)",
+      "(musica|filme|serie|comida|cor|banda|jogo|livro|lugar|esporte) favorit[ao]",
+      "favorite (food|movie|color|colour|music|song|band|show|game|book|sport)",
+      "o que (ele |o ryan )?(gosta|curte|faz) (de fazer|no tempo|nas folgas|nos fins de semana)",
+      "fim de semana",
+      "fins de semana",
+      "(for|just for) fun\\b",
+      "free time",
+      "outside (of )?(work|his job)",
+      "what does (he|ryan) (do|like) (for fun|outside|on weekends)",
+      "\\bferias\\b",
+      "\\bviajar por lazer\\b",
+      "animal de estimacao",
+      "\\bcachorro\\b",
+      "\\bgato\\b"
+    ],
+    "aparencia": [
+      "\\bcabelo\\b",
+      "\\bbarba\\b",
+      "\\baltura\\b",
+      "(qual|quanto).{0,12}\\bpeso\\b",
+      "\\baparencia\\b",
+      "fisicamente",
+      "\\bbonito\\b",
+      "\\bfeio\\b",
+      "\\bhair\\b",
+      "\\bheight\\b",
+      "how (tall|old) is (he|ryan)",
+      "\\bappearance\\b",
+      "what does (he|ryan) look like"
     ]
   },
   "tema_para_mensagem": {
     "telefone": "tema_telefone",
-    "remuneracao": "tema_remuneracao"
+    "remuneracao": "tema_remuneracao",
+    "lazer": "tema_pessoal",
+    "aparencia": "tema_pessoal"
   },
   "mensagem_tema_padrao": "tema_pessoal",
   "links_permitidos": [

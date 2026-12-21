@@ -21,4 +21,4 @@ for the better. For example: a pipeline that shows which area of the company is 
 so managers can decide where to invest.
 
 ## What does Ryan do outside work?
-Outside work, Ryan enjoys playing video games and working out at the gym. He lives in Barueri, São Paulo.
+Ryan lives in Barueri, São Paulo.

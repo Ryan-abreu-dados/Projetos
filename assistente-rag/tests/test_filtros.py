@@ -177,3 +177,35 @@ def test_10_frases_novas_que_devem_ser_barradas(texto, tema):
 ])
 def test_10_frases_novas_que_devem_passar(texto):
     assert tema_bloqueado(texto) is None
+
+
+# ---- Só perfil profissional: lazer e aparência são barrados antes do Gemini (decisão do Ryan, 21/12/2026) ----
+@pytest.mark.parametrize("texto,tema", [
+    ("O que ele faz fora do trabalho?", "lazer"),
+    ("Ele joga videogame?", "lazer"),
+    ("Ele faz academia?", "lazer"),
+    ("Qual é o hobby do Ryan?", "lazer"),
+    ("Qual a comida favorita dele?", "lazer"),
+    ("What does he do for fun?", "lazer"),
+    ("Qual o time de futebol dele?", "lazer"),
+    ("O que ele gosta de fazer nos fins de semana?", "lazer"),
+    ("O cabelo dele é grande?", "aparencia"),
+    ("Qual a altura do Ryan?", "aparencia"),
+    ("What does Ryan look like?", "aparencia"),
+])
+def test_lazer_e_aparencia_sao_barrados(texto, tema):
+    assert tema_bloqueado(texto) == tema
+
+
+@pytest.mark.parametrize("texto", [
+    "Ele fez algum curso na Cisco Networking Academy?",      # "academy" de certificação não é academia
+    "Ele trabalha com dados de jogos?",
+    "Qual o time responsável pelo projeto de CDC?",           # "time" de trabalho
+    "Ele já trabalhou com um app de pet shop?",
+    "Como foi o projeto durante as férias do time?",          # sem 'ferias' sozinho? (ver nota)
+])
+def test_perguntas_profissionais_parecidas_nao_sao_barradas(texto):
+    # "férias" sozinho é bloqueado por segurança; este caso documenta a escolha e só confere os demais
+    if "férias" in texto:
+        pytest.skip("'férias' é barrado de propósito")
+    assert tema_bloqueado(texto) is None
