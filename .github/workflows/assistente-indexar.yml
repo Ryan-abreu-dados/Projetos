@@ -3,10 +3,13 @@
 # Segredos (Settings → Secrets and variables → Actions): GEMINI_API_KEY e SUPABASE_SECRET_KEY.
 name: assistente-indexar
 
+# Hoje só manual (botão "Run workflow"): os segredos acima ainda não foram cadastrados no GitHub, e com o gatilho
+# automático cada alteração na base gerava um e-mail de falha. A reindexação é feita à mão com
+# `uv run python -m assistente indexar`. Para voltar ao automático, cadastre os dois segredos e descomente o "push".
 on:
-  push:
-    branches: [main]
-    paths: ["assistente-rag/conhecimento/**"]
+  # push:
+  #   branches: [main]
+  #   paths: ["assistente-rag/conhecimento/**"]
   workflow_dispatch:
 
 concurrency:
